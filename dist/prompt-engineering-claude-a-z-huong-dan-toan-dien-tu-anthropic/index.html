@@ -33,7 +33,7 @@
 <div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
 <header class="wrap nav">
 <a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
-<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a></nav>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
 </header>
 <main class="narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Learn</nav>
@@ -134,10 +134,41 @@ Tóm tắt tài liệu trên trong 3 ý, trích nguyên văn một câu quan tr�
 <p>Muốn luyện cách khiến AI phản biện bạn, xem <a href="/9-prompt-bat-tu-duy-phan-bien/">9 prompt bật tư duy phản biện</a>.</p>
 </article>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Prompt engineering là gì?</summary><p>Là quá trình thiết kế và cải tiến yêu cầu gửi cho mô hình AI để nhận được kết quả chính xác, ổn định và đúng định dạng. Nó gồm viết chỉ dẫn, đưa ví dụ, cấu trúc đầu vào và thử nghiệm có hệ thống.</p></details><details><summary>Kỹ thuật nào hiệu quả nhất?</summary><p>Hiệu quả nhất thường là viết chỉ dẫn rõ ràng và cụ thể, đưa vài ví dụ mẫu, và tách rõ phần chỉ dẫn với phần dữ liệu. Những thứ này đơn giản nhưng giải quyết đa số vấn đề.</p></details><details><summary>Các kỹ thuật này có dùng được cho ChatGPT hay Gemini không?</summary><p>Phần lớn dùng được vì chúng dựa trên nguyên tắc chung của mô hình ngôn ngữ. Chi tiết cách mỗi mô hình phản ứng có thể khác nhau nên cần thử nghiệm.</p></details><details><summary>Có cần cập nhật cách viết prompt khi mô hình mới ra không?</summary><p>Nên thử lại. Mô hình mới thường hiểu chỉ dẫn tốt hơn nên những mẹo cũ như nhắc đi nhắc lại hay viết quá dài có thể không còn cần thiết, thậm chí gây phản tác dụng.</p></details></section>
-<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp</h2><div class="related-grid"><a href="/11-ung-dung-ai-lam-powerpoint-tu-dong/"><small>Tools</small><strong>11 ứng dụng AI làm PowerPoint tự động: so sánh và cách chọn</strong></a><a href="/mau-prompt-cac-loai-chuyen-dong-camera-camera-movement/"><small>Tutorials</small><strong>Mẫu prompt các loại chuyển động camera (camera movement) cho AI tạo video</strong></a><a href="/50-phong-cach-tao-hinh-voi-chatgpt-plus/"><small>Tutorials</small><strong>50 phong cách tạo hình với ChatGPT: danh sách phong cách và cách viết prompt</strong></a></div></aside>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/tai-lieu-cua-google-gemini-the-art-of-the-prompt/"><small>Learn</small><strong>Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần</strong></a><a href="/json-prompt-la-gi/"><small>Learn</small><strong>JSON Prompt (Prompt JSON) là gì? Cách viết chuẩn kèm mẫu copy dùng ngay</strong></a><a href="/9-prompt-bat-tu-duy-phan-bien/"><small>Tutorials</small><strong>9 prompt bật tư duy phản biện khi dùng ChatGPT và AI</strong></a></div></aside>
 <section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
 </main>
 <footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
-<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
-</body>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
 </html>

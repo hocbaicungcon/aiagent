@@ -341,6 +341,65 @@ def f_text_to_cad():
     )
 
 
+def f_dreamina():
+    return vflow(
+        "dreamina", "Quy trình tạo ảnh và cố định nhân vật trong Dreamina AI",
+        [("Mô tả nhân vật gốc", "Ngoại hình, trang phục, ánh sáng, phong cách"),
+         ("Tạo ảnh chuẩn đầu tiên", "Chọn bản rõ mặt, đúng tỷ lệ khung hình"),
+         ("Dùng ảnh làm tham chiếu", "Khóa đặc điểm khuôn mặt hoặc nhân vật cho cảnh mới"),
+         ("Thay bối cảnh và góc máy", "Giữ nguyên mô tả nhân vật, chỉ đổi hành động và nền"),
+         ("Chỉnh chi tiết hoặc xuất video", "Inpaint chỗ lỗi, nâng độ nét hoặc tạo chuyển động")],
+        accent={2}, loop=(3, 2),
+    )
+
+
+def f_openai_300():
+    return vflow(
+        "openai-300", "Cách dùng hiệu quả thư viện 300 prompt mẫu của OpenAI",
+        [("Chọn đúng nhóm công việc", "Văn phòng, bán hàng, nhân sự, sản phẩm, kỹ thuật"),
+         ("Thay chỗ trống bằng dữ liệu thật", "Bối cảnh công ty, tệp khách hàng, ràng buộc riêng"),
+         ("Chạy thử trên 1 việc nhỏ", "So sánh đầu ra với tiêu chuẩn chất lượng của bạn"),
+         ("Lưu thành mẫu nội bộ dùng lại", "Chuẩn hóa định dạng để cả nhóm dùng nhất quán")],
+        accent={1}, loop=(2, 1),
+    )
+
+
+def f_gemini_prompt():
+    n = "gemini-prompt"
+    parts = [
+        ("1. Vai trò (Persona)", "AI đóng vai ai?", ""),
+        ("2. Nhiệm vụ (Task)", "Cần làm hành động gì?", "a"),
+        ("3. Ngữ cảnh (Context)", "Dữ liệu, đối tượng, giới hạn", "b"),
+        ("4. Định dạng (Format)", "Bảng, gạch đầu dòng, JSON...", ""),
+    ]
+    pos = [(20, 16), (290, 16), (20, 112), (290, 112)]
+    inner = ""
+    for (t, sb, k), (x, y) in zip(parts, pos):
+        inner += box(x, y, 250, 74, t, [sb], k)
+    inner += arrow(n, [(270, 53), (288, 53)])
+    inner += arrow(n, [(415, 90), (415, 110)])
+    inner += arrow(n, [(290, 149), (272, 149)])
+    return svg(n, "Công thức bốn thành phần viết prompt theo tài liệu Google Gemini", 204, inner)
+
+
+def f_gpt_oss():
+    n = "gpt-oss"
+    inner = box(16, 16, 250, 174, "Mô hình mã nguồn mở", ["Tải trọng số về máy / server", "Dữ liệu ở lại nội bộ", "Tự chịu phí phần cứng", "Tùy biến sâu (fine-tune)"], "b")
+    inner += box(294, 16, 250, 174, "Mô hình qua API đám mây", ["Gọi API trả theo token", "Triển khai ngay trong vài phút", "Không cần quản trị GPU", "Cập nhật mẫu mới tự động"], "")
+    return svg(n, "So sánh chạy mô hình mã nguồn mở tự host với gọi API đám mây", 206, inner)
+
+
+def f_transformer():
+    return vflow(
+        "transformer", "Quy trình tạo ảnh và video xe biến hình Transformer ổn định",
+        [("Chốt mẫu xe và tông màu", "Ghi rõ hãng/dáng xe, màu sơn, bối cảnh đường phố"),
+         ("Tạo khung hình đầu (dạng xe)", "Góc máy cố định, ánh sáng rõ ràng"),
+         ("Tạo khung hình biến hình / robot", "Giữ nguyên màu sơn, đèn xe, chi tiết thân vỏ"),
+         ("Nối chuyển động bằng AI video", "Dùng Start/End frame và mô tả cơ khí chuyển khớp")],
+        accent={2}, loop=(3, 1),
+    )
+
+
 FIGS = {
     "vong-lap": f_vong_lap, "chatbot-agent": f_chatbot_agent, "mcp-kien-truc": f_mcp_kien_truc, "mcp-mxn": f_mcp_mxn,
     "luong-tu-dong": f_luong_tu_dong, "luong-email": f_luong_email, "bay-buoc": f_bay_buoc, "cay-quyet-dinh": f_cay_quyet_dinh,
@@ -348,4 +407,7 @@ FIGS = {
     "phuc-che": f_phuc_che, "lo-trinh": f_lo_trinh,
     "plus-api": f_plus_api, "vong-cai-thien": f_vong_cai_thien, "nhom-slide": f_nhom_slide, "camera": f_camera,
     "nhom-phong-cach": f_nhom_phong_cach, "text-to-cad": f_text_to_cad,
+    "dreamina": f_dreamina, "openai-300": f_openai_300, "gemini-prompt": f_gemini_prompt,
+    "gpt-oss": f_gpt_oss, "transformer": f_transformer,
 }
+

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở | AI Agent Việt Nam</title>
+<meta name="description" content="Giải thích dễ hiểu về mô hình GPT-OSS (open-weight) của OpenAI: khác gì so với ChatGPT API, yêu cầu phần cứng, ưu nhược điểm và khi nào doanh nghiệp nên tự triển khai.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/mo-hinh-gpt-oss-la-gi/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở | AI Agent Việt Nam">
+<meta property="og:description" content="Giải thích dễ hiểu về mô hình GPT-OSS (open-weight) của OpenAI: khác gì so với ChatGPT API, yêu cầu phần cứng, ưu nhược điểm và khi nào doanh nghiệp nên tự triển khai.">
+<meta property="og:url" content="https://aiagent.vn/mo-hinh-gpt-oss-la-gi/">
+<meta property="og:image" content="https://aiagent.vn/og/mo-hinh-gpt-oss-la-gi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/mo-hinh-gpt-oss-la-gi.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở", "description": "Giải thích dễ hiểu về mô hình GPT-OSS (open-weight) của OpenAI: khác gì so với ChatGPT API, yêu cầu phần cứng, ưu nhược điểm và khi nào doanh nghiệp nên tự triển khai.", "inLanguage": "vi-VN", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://aiagent.vn/mo-hinh-gpt-oss-la-gi/", "image": "https://aiagent.vn/og/mo-hinh-gpt-oss-la-gi.png", "keywords": "mô hình gpt-oss là gì, gpt-oss, mô hình ai mã nguồn mở, chạy ai cục bộ", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở", "item": "https://aiagent.vn/mo-hinh-gpt-oss-la-gi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-OSS có miễn phí hoàn toàn không?", "acceptedAnswer": {"@type": "Answer", "text": "Trọng số (weights) của mô hình được phát hành theo giấy phép mở cho phép tải về sử dụng và tùy biến, nhưng bạn vẫn phải trả chi phí máy chủ, GPU, điện năng và công vận hành để chạy mô hình."}}, {"@type": "Question", "name": "Máy tính cá nhân có chạy được GPT-OSS không?", "acceptedAnswer": {"@type": "Answer", "text": "Phiên bản kích thước nhỏ có thể chạy cục bộ trên máy tính có RAM/VRAM lớn (ví dụ máy trạm hoặc Apple Silicon bộ nhớ cao) thông qua các trình chạy như Ollama, vLLM hay LM Studio. Bản lớn cần GPU chuyên dụng trên máy chủ."}}, {"@type": "Question", "name": "Doanh nghiệp nhỏ nên dùng GPT-OSS hay gọi API?", "acceptedAnswer": {"@type": "Answer", "text": "Nếu bạn mới thử nghiệm hoặc lưu lượng chưa lớn, gọi API đám mây thường rẻ và nhanh hơn nhiều. Chỉ nên tự host mô hình mở khi có yêu cầu chặt về dữ liệu nội bộ, cần tùy biến sâu hoặc lưu lượng rất lớn."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Learn</nav>
+<header class="article-head"><span class="kicker">Learn</span><h1>Mô hình GPT-OSS là gì? Cách hoạt động và khi nào nên dùng AI mã nguồn mở</h1>
+<p class="lede">Giải thích dễ hiểu về mô hình GPT-OSS (open-weight) của OpenAI: khác gì so với ChatGPT API, yêu cầu phần cứng, ưu nhược điểm và khi nào doanh nghiệp nên tự triển khai.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-02">2/12/2026</time></span><span>Cập nhật <time datetime="2026-12-02">2/12/2026</time></span><span>7 phút đọc</span></div></header>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#open-weight">Hiểu đúng về mô hình "mở trọng số" (Open-Weight)</a></li><li><a href="#so-sanh">So sánh chạy mô hình GPT-OSS tự host với gọi API</a></li><li><a href="#ung-dung">Ứng dụng thực tế của GPT-OSS khi xây AI Agent</a></li><li><a href="#cach-bat-dau">Cách thử nghiệm nhanh mà không tốn chi phí lớn</a></li></ol></nav>
+<article class="prose">
+<p><strong>GPT-OSS</strong> là tên gọi dòng <strong>mô hình ngôn ngữ mở trọng số (open-weight)</strong> do OpenAI phát hành, cho phép lập trình viên và doanh nghiệp tải mô hình về tự triển khai trên máy chủ riêng hoặc chạy cục bộ thay vì phụ thuộc hoàn toàn vào dịch vụ đám mây. Đây là bước ngoặt giúp hệ sinh thái AI mã nguồn mở có thêm lựa chọn mạnh về suy luận và gọi công cụ cho <a href="/ai-agent-la-gi-khac-chatbot-the-nao/">AI Agent</a>.</p>
+
+<h2 id="open-weight">Hiểu đúng về mô hình "mở trọng số" (Open-Weight)</h2>
+<p>Khi bạn dùng ChatGPT trên web hoặc gọi API, toàn bộ mô hình chạy trên máy chủ của nhà cung cấp. Với mô hình mở trọng số như GPT-OSS (hay các dòng mở phổ biến khác như Llama, Qwen, DeepSeek):</p>
+<ul>
+<li>Bạn có thể <strong>tải tệp trọng số</strong> về máy tính cá nhân hoặc máy chủ nội bộ của công ty.</li>
+<li>Dữ liệu gửi vào mô hình <strong>không rời khỏi hạ tầng của bạn</strong> — điểm cực kỳ quan trọng với ngân hàng, y tế, pháp lý hoặc tài liệu mật.</li>
+<li>Bạn có quyền <strong>tinh chỉnh (fine-tune)</strong> mô hình theo thuật ngữ ngành và phong cách trả lời riêng.</li>
+</ul>
+
+<h2 id="so-sanh">So sánh chạy mô hình GPT-OSS tự host với gọi API</h2>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 206" role="img" aria-label="So sánh chạy mô hình mã nguồn mở tự host với gọi API đám mây" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-gpt-oss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="16" y="16" width="250" height="174" rx="14" class="box b"/><text x="141.0" y="69.5" class="t b" text-anchor="middle">Mô hình mã nguồn mở</text><text x="141.0" y="86.5" class="s b" text-anchor="middle">Tải trọng số về máy / server</text><text x="141.0" y="105.5" class="s b" text-anchor="middle">Dữ liệu ở lại nội bộ</text><text x="141.0" y="124.5" class="s b" text-anchor="middle">Tự chịu phí phần cứng</text><text x="141.0" y="143.5" class="s b" text-anchor="middle">Tùy biến sâu (fine-tune)</text><rect x="294" y="16" width="250" height="174" rx="14" class="box "/><text x="419.0" y="69.5" class="t " text-anchor="middle">Mô hình qua API đám mây</text><text x="419.0" y="86.5" class="s " text-anchor="middle">Gọi API trả theo token</text><text x="419.0" y="105.5" class="s " text-anchor="middle">Triển khai ngay trong vài phút</text><text x="419.0" y="124.5" class="s " text-anchor="middle">Không cần quản trị GPU</text><text x="419.0" y="143.5" class="s " text-anchor="middle">Cập nhật mẫu mới tự động</text></svg><figcaption>Lựa chọn giữa tự vận hành mô hình mở và gọi API phụ thuộc vào bảo mật dữ liệu, lưu lượng và đội ngũ kỹ thuật.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Tiêu chí</th><th>Tự chạy GPT-OSS (Self-host)</th><th>Gọi API đám mây (ChatGPT / Claude API)</th></tr></thead>
+<tbody>
+<tr><td>Quyền kiểm soát dữ liệu</td><td>Tuyệt đối trong mạng nội bộ</td><td>Đi qua máy chủ nhà cung cấp (theo chính sách API)</td></tr>
+<tr><td>Chi phí ban đầu</td><td>Cao (thuê/mua GPU, thiết lập hệ thống)</td><td>Rất thấp, trả đúng theo lượng token sử dụng</td></tr>
+<tr><td>Tốc độ triển khai</td><td>Cần kỹ sư cài đặt, tối ưu và giám sát</td><td>Có thể chạy thử trong vài phút</td></tr>
+<tr><td>Khả năng tùy biến</td><td>Tinh chỉnh sâu trọng số, không lo đổi phiên bản đột ngột</td><td>Chủ yếu qua prompt, công cụ và fine-tune giới hạn</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ung-dung">Ứng dụng thực tế của GPT-OSS khi xây AI Agent</h2>
+<ol>
+<li><strong>Trợ lý tra cứu tài liệu nội bộ (RAG):</strong> đọc hợp đồng, quy trình vận hành, báo cáo tài chính mà không phải gửi tệp ra ngoài Internet.</li>
+<li><strong>Agent xử lý tác vụ lặp lại khối lượng lớn:</strong> phân loại hàng chục nghìn phản hồi khách hàng, trích xuất dữ liệu hóa đơn sang JSON với chi phí cố định theo máy chủ.</li>
+<li><strong>Môi trường phát triển và kiểm thử cục bộ:</strong> lập trình viên chạy thử vòng lặp agent ngay trên máy cá nhân trước khi đưa lên môi trường thật.</li>
+</ol>
+
+<h2 id="cach-bat-dau">Cách thử nghiệm nhanh mà không tốn chi phí lớn</h2>
+<p>Trước khi đầu tư mua GPU đắt tiền, hãy đi theo ba bước an toàn:</p>
+<ul>
+<li><strong>Bước 1 — Chạy thử trên máy cá nhân hoặc GPU thuê theo giờ:</strong> dùng các công cụ phổ biến như <code>Ollama</code>, <code>LM Studio</code> hoặc <code>vLLM</code> để kiểm tra chất lượng trả lời tiếng Việt và khả năng gọi công cụ.</li>
+<li><strong>Bước 2 — Đo tốc độ và chất lượng trên 30 câu hỏi thật:</strong> so sánh trực tiếp đầu ra của mô hình mở với một mô hình API mạnh trên đúng dữ liệu doanh nghiệp của bạn.</li>
+<li><strong>Bước 3 — Tính tổng chi phí sở hữu (TCO):</strong> cộng tiền thuê GPU chạy 24/7 và công bảo trì, rồi so với hóa đơn API hàng tháng để ra quyết định khách quan.</li>
+</ul>
+
+<div class="callout"><p><strong>Bài viết liên quan:</strong> xem <a href="/so-sanh-chatgpt-plus-va-chatgpt-api/">So sánh ChatGPT Plus và ChatGPT API</a> để hiểu cách tính phí API, và <a href="/cach-chon-cong-cu-xay-dung-ai-agent/">Cách chọn công cụ xây dựng AI Agent</a> cho hệ thống của bạn.</p></div>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>GPT-OSS có miễn phí hoàn toàn không?</summary><p>Trọng số (weights) của mô hình được phát hành theo giấy phép mở cho phép tải về sử dụng và tùy biến, nhưng bạn vẫn phải trả chi phí máy chủ, GPU, điện năng và công vận hành để chạy mô hình.</p></details><details><summary>Máy tính cá nhân có chạy được GPT-OSS không?</summary><p>Phiên bản kích thước nhỏ có thể chạy cục bộ trên máy tính có RAM/VRAM lớn (ví dụ máy trạm hoặc Apple Silicon bộ nhớ cao) thông qua các trình chạy như Ollama, vLLM hay LM Studio. Bản lớn cần GPU chuyên dụng trên máy chủ.</p></details><details><summary>Doanh nghiệp nhỏ nên dùng GPT-OSS hay gọi API?</summary><p>Nếu bạn mới thử nghiệm hoặc lưu lượng chưa lớn, gọi API đám mây thường rẻ và nhanh hơn nhiều. Chỉ nên tự host mô hình mở khi có yêu cầu chặt về dữ liệu nội bộ, cần tùy biến sâu hoặc lưu lượng rất lớn.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/ai-agent-la-gi-khac-chatbot-the-nao/"><small>Learn</small><strong>AI Agent là gì? Khác chatbot thông thường ở điểm nào? (Có ví dụ &amp; bảng so sánh)</strong></a><a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/"><small>Learn</small><strong>Khi nào nên (và KHÔNG nên) dùng AI Agent cho doanh nghiệp?</strong></a><a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/"><small>Tools</small><strong>MCP là gì? Giao thức Model Context Protocol và ứng dụng cho doanh nghiệp</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

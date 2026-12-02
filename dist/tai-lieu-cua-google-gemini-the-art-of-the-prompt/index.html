@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần | AI Agent Việt Nam</title>
+<meta name="description" content="Tóm tắt dễ hiểu tài liệu chính thức của Google về kỹ thuật viết prompt cho Gemini (ebook Prompting Guide): công thức Persona–Task–Context–Format, mẹo lặp lại và mẫu tiếng Việt.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/tai-lieu-cua-google-gemini-the-art-of-the-prompt/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần | AI Agent Việt Nam">
+<meta property="og:description" content="Tóm tắt dễ hiểu tài liệu chính thức của Google về kỹ thuật viết prompt cho Gemini (ebook Prompting Guide): công thức Persona–Task–Context–Format, mẹo lặp lại và mẫu tiếng Việt.">
+<meta property="og:url" content="https://aiagent.vn/tai-lieu-cua-google-gemini-the-art-of-the-prompt/">
+<meta property="og:image" content="https://aiagent.vn/og/tai-lieu-cua-google-gemini-the-art-of-the-prompt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/tai-lieu-cua-google-gemini-the-art-of-the-prompt.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần", "description": "Tóm tắt dễ hiểu tài liệu chính thức của Google về kỹ thuật viết prompt cho Gemini (ebook Prompting Guide): công thức Persona–Task–Context–Format, mẹo lặp lại và mẫu tiếng Việt.", "inLanguage": "vi-VN", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://aiagent.vn/tai-lieu-cua-google-gemini-the-art-of-the-prompt/", "image": "https://aiagent.vn/og/tai-lieu-cua-google-gemini-the-art-of-the-prompt.png", "keywords": "tài liệu google gemini, ebook gemini, the art of the prompt, cách viết prompt gemini", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần", "item": "https://aiagent.vn/tai-lieu-cua-google-gemini-the-art-of-the-prompt/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tài liệu Prompting Guide của Google Gemini có gì khác biệt?", "acceptedAnswer": {"@type": "Answer", "text": "Google tập trung vào cách viết prompt tự nhiên cho công việc văn phòng hằng ngày (Gmail, Docs, Sheets, Slides) xoay quanh công thức 4 phần: Vai trò, Nhiệm vụ, Ngữ cảnh và Định dạng."}}, {"@type": "Question", "name": "Một prompt tốt theo Google dài khoảng bao nhiêu từ?", "acceptedAnswer": {"@type": "Answer", "text": "Google lưu ý các prompt mang lại kết quả tốt thường rõ ràng, đủ ngữ cảnh (trung bình khoảng 20 từ trở lên) thay vì những câu cụt lủn 3–5 từ."}}, {"@type": "Question", "name": "Công thức 4 phần của Google có bắt buộc đủ cả 4 yếu tố mọi lúc không?", "acceptedAnswer": {"@type": "Answer", "text": "Không bắt buộc. Nhiệm vụ (Task) luôn cần có, còn Vai trò, Ngữ cảnh và Định dạng thêm vào tùy độ phức tạp của yêu cầu."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Learn</nav>
+<header class="article-head"><span class="kicker">Learn</span><h1>Tài liệu Google Gemini: The Art of the Prompt — Công thức viết prompt 4 phần</h1>
+<p class="lede">Tóm tắt dễ hiểu tài liệu chính thức của Google về kỹ thuật viết prompt cho Gemini (ebook Prompting Guide): công thức Persona–Task–Context–Format, mẹo lặp lại và mẫu tiếng Việt.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-02">2/12/2026</time></span><span>Cập nhật <time datetime="2026-12-02">2/12/2026</time></span><span>7 phút đọc</span></div></header>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#cong-thuc-4-phan">Công thức viết prompt 4 thành phần của Google</a></li><li><a href="#prompt-mau">So sánh prompt yếu và prompt theo chuẩn Google Gemini</a></li><li><a href="#nam-nguyen-tac">Năm nguyên tắc thực hành nổi bật trong tài liệu</a></li><li><a href="#ap-dung">Khi nào nên nâng cấp từ prompt đơn sang quy trình tự động?</a></li></ol></nav>
+<article class="prose">
+<p>Bộ tài liệu hướng dẫn viết prompt chính thức từ Google cho Gemini (thường được cộng đồng tìm với tên <strong>ebook Gemini</strong> hay <em>The Art of the Prompt / Prompting Guide 101</em>) đúc kết cách làm việc hiệu quả với AI không cần kỹ thuật phức tạp. Cốt lõi của toàn bộ tài liệu gói gọn trong <strong>công thức 4 thành phần</strong> và thói quen tinh chỉnh theo vòng lặp.</p>
+
+<h2 id="cong-thuc-4-phan">Công thức viết prompt 4 thành phần của Google</h2>
+<p>Theo Google, khi câu lệnh quá ngắn (ví dụ <em>"Viết email xin lỗi khách"</em>), AI buộc phải tự đoán bối cảnh nên văn phong thường sáo rỗng. Thay vào đó, hãy ghép tối đa bốn mảnh sau:</p>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 204" role="img" aria-label="Công thức bốn thành phần viết prompt theo tài liệu Google Gemini" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-gemini-prompt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="16" width="250" height="74" rx="14" class="box "/><text x="145.0" y="48.0" class="t " text-anchor="middle">1. Vai trò (Persona)</text><text x="145.0" y="65.0" class="s " text-anchor="middle">AI đóng vai ai?</text><rect x="290" y="16" width="250" height="74" rx="14" class="box a"/><text x="415.0" y="48.0" class="t a" text-anchor="middle">2. Nhiệm vụ (Task)</text><text x="415.0" y="65.0" class="s a" text-anchor="middle">Cần làm hành động gì?</text><rect x="20" y="112" width="250" height="74" rx="14" class="box b"/><text x="145.0" y="144.0" class="t b" text-anchor="middle">3. Ngữ cảnh (Context)</text><text x="145.0" y="161.0" class="s b" text-anchor="middle">Dữ liệu, đối tượng, giới hạn</text><rect x="290" y="112" width="250" height="74" rx="14" class="box "/><text x="415.0" y="144.0" class="t " text-anchor="middle">4. Định dạng (Format)</text><text x="415.0" y="161.0" class="s " text-anchor="middle">Bảng, gạch đầu dòng, JSON...</text><path d="M270 53 L288 53" class="arr" marker-end="url(#ah-gemini-prompt)"/><path d="M415 90 L415 110" class="arr" marker-end="url(#ah-gemini-prompt)"/><path d="M290 149 L272 149" class="arr" marker-end="url(#ah-gemini-prompt)"/></svg><figcaption>Bốn thành phần trong tài liệu hướng dẫn viết prompt của Google Gemini.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Thành phần</th><th>Câu hỏi tự đặt</th><th>Ví dụ cụ thể</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Vai trò (Persona)</strong></td><td>Bạn muốn AI đứng ở góc nhìn của ai?</td><td><em>"Bạn là quản lý chăm sóc khách hàng của một cửa hàng nội thất..."</em></td></tr>
+<tr><td><strong>2. Nhiệm vụ (Task)</strong></td><td>Hành động chính AI phải thực hiện là gì?</td><td><em>"Hãy viết email thông báo giao hàng chậm 2 ngày và đề xuất mã giảm giá 10%."</em></td></tr>
+<tr><td><strong>3. Ngữ cảnh (Context)</strong></td><td>Khách là ai, sự việc xảy ra thế nào, giới hạn gì?</td><td><em>"Khách đã đặt bàn làm việc gỗ sồi, lỗi do đơn vị vận chuyển gặp mưa lớn. Giữ giọng chân thành, không đổ lỗi."</em></td></tr>
+<tr><td><strong>4. Định dạng (Format)</strong></td><td>Kết quả hiển thị theo kiểu nào?</td><td><em>"Dưới 150 từ, có tiêu đề email rõ ràng và 1 câu chốt xác nhận lịch giao mới."</em></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="prompt-mau">So sánh prompt yếu và prompt theo chuẩn Google Gemini</h2>
+
+<p><strong>Prompt quá chung chung:</strong></p>
+<pre>Lập kế hoạch học AI cho nhân viên văn phòng.</pre>
+
+<p><strong>Prompt áp dụng công thức 4 phần:</strong></p>
+<pre>Vai trò: Bạn là chuyên gia đào tạo ứng dụng AI cho doanh nghiệp vừa và nhỏ.
+Nhiệm vụ: Thiết kế lộ trình thực hành 4 tuần giúp nhóm văn phòng 10 người dùng AI để viết báo cáo, tóm tắt họp và xử lý bảng tính.
+Ngữ cảnh: Học viên không biết lập trình, mỗi tuần chỉ có 2 giờ học và cần áp dụng ngay vào công việc tuần đó.
+Định dạng: Trình bày dạng bảng gồm 4 cột: Tuần | Mục tiêu | Bài thực hành 30 phút | Sản phẩm đầu ra cần nộp.</pre>
+
+<h2 id="nam-nguyen-tac">Năm nguyên tắc thực hành nổi bật trong tài liệu</h2>
+<ol>
+<li><strong>Viết tự nhiên như giao việc cho đồng nghiệp:</strong> dùng câu hoàn chỉnh, rõ động từ, tránh từ viết tắt tối nghĩa.</li>
+<li><strong>Chia nhỏ tác vụ lớn thành nhiều lượt hỏi:</strong> thay vì bắt AI làm từ A đến Z trong 1 lần, hãy yêu cầu lập dàn ý trước, duyệt dàn ý rồi mới viết chi tiết từng phần.</li>
+<li><strong>Đưa ví dụ mẫu (Few-shot):</strong> nếu muốn AI viết đúng giọng văn công ty, hãy dán 1–2 đoạn văn mẫu bạn hài lòng vào cùng prompt.</li>
+<li><strong>Nêu rõ ràng buộc (Constraints):</strong> quy định độ dài, nhóm từ không nên dùng, hoặc yêu cầu <em>"nếu không chắc thông tin thì ghi rõ thay vì đoán"</em>.</li>
+<li><strong>Luôn rà soát và tinh chỉnh:</strong> xem câu trả lời đầu tiên là bản nháp. Yêu cầu tiếp <em>"rút gọn phần 2"</em>, <em>"thêm ví dụ thực tế tại Việt Nam"</em> hoặc <em>"đổi sang dạng checklist"</em>.</li>
+</ol>
+
+<h2 id="ap-dung">Khi nào nên nâng cấp từ prompt đơn sang quy trình tự động?</h2>
+<p>Khi một prompt theo công thức 4 phần đã chạy ổn định và bạn phải lặp lại nó hàng chục lần mỗi tuần (ví dụ phân loại email hay đọc hóa đơn), đó là lúc nên đóng gói thành <a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/">AI Agent</a> hoặc xuất đầu ra có cấu trúc bằng <a href="/json-prompt-la-gi/">JSON Prompt</a>.</p>
+
+<div class="callout"><p><strong>Đọc thêm để thực hành ngay:</strong> đối chiếu cách tiếp cận của Google với <a href="/prompt-engineering-claude-a-z-huong-dan-toan-dien-tu-anthropic/">hướng dẫn Prompt Engineering của Anthropic</a> hoặc bắt đầu lộ trình <a href="/tu-hoc-ai-cho-nguoi-moi-bat-dau-tu-hoc-ai-trong-6-tuan/">tự học AI trong 6 tuần</a>.</p></div>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Tài liệu Prompting Guide của Google Gemini có gì khác biệt?</summary><p>Google tập trung vào cách viết prompt tự nhiên cho công việc văn phòng hằng ngày (Gmail, Docs, Sheets, Slides) xoay quanh công thức 4 phần: Vai trò, Nhiệm vụ, Ngữ cảnh và Định dạng.</p></details><details><summary>Một prompt tốt theo Google dài khoảng bao nhiêu từ?</summary><p>Google lưu ý các prompt mang lại kết quả tốt thường rõ ràng, đủ ngữ cảnh (trung bình khoảng 20 từ trở lên) thay vì những câu cụt lủn 3–5 từ.</p></details><details><summary>Công thức 4 phần của Google có bắt buộc đủ cả 4 yếu tố mọi lúc không?</summary><p>Không bắt buộc. Nhiệm vụ (Task) luôn cần có, còn Vai trò, Ngữ cảnh và Định dạng thêm vào tùy độ phức tạp của yêu cầu.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/prompt-engineering-claude-a-z-huong-dan-toan-dien-tu-anthropic/"><small>Learn</small><strong>Prompt Engineering với Claude từ A đến Z: các kỹ thuật viết prompt hiệu quả</strong></a><a href="/json-prompt-la-gi/"><small>Learn</small><strong>JSON Prompt (Prompt JSON) là gì? Cách viết chuẩn kèm mẫu copy dùng ngay</strong></a><a href="/tu-hoc-ai-cho-nguoi-moi-bat-dau-tu-hoc-ai-trong-6-tuan/"><small>Learn</small><strong>Tự học AI cho người mới bắt đầu: lộ trình 6 tuần từ con số 0</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

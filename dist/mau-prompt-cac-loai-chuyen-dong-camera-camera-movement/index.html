@@ -33,7 +33,7 @@
 <div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
 <header class="wrap nav">
 <a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
-<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a></nav>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
 </header>
 <main class="narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tutorials</nav>
@@ -114,10 +114,41 @@ neon lights reflecting, tense atmosphere.</pre>
 <p>Nếu muốn tổ chức prompt thành khung có cấu trúc để dùng lại nhiều lần, xem <a href="/json-prompt-la-gi/">JSON prompt là gì</a>.</p>
 </article>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Vì sao nên mô tả chuyển động camera trong prompt video?</summary><p>Nếu không mô tả, công cụ sẽ tự chọn cách quay, thường là cảnh tĩnh hoặc chuyển động ngẫu nhiên. Nêu rõ camera di chuyển thế nào giúp kết quả điện ảnh và đúng ý đồ hơn.</p></details><details><summary>Nên viết prompt camera bằng tiếng Việt hay tiếng Anh?</summary><p>Nhiều công cụ AI video hiểu thuật ngữ quay phim tiếng Anh ổn định hơn. Bạn có thể mô tả cảnh bằng tiếng Việt rồi giữ thuật ngữ camera bằng tiếng Anh như &quot;dolly in&quot;, &quot;tracking shot&quot;.</p></details><details><summary>Một cảnh nên dùng mấy chuyển động camera?</summary><p>Thường một chuyển động chính cho mỗi cảnh ngắn. Ghép quá nhiều chuyển động trong vài giây dễ cho kết quả rối hoặc méo hình.</p></details><details><summary>Công cụ nào cũng hiểu mọi thuật ngữ camera không?</summary><p>Không. Mỗi công cụ phản ứng khác nhau. Hãy thử vài lần, ghi lại cách diễn đạt nào cho kết quả đúng và lưu thành thư viện của riêng bạn.</p></details></section>
-<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp</h2><div class="related-grid"><a href="/50-phong-cach-tao-hinh-voi-chatgpt-plus/"><small>Tutorials</small><strong>50 phong cách tạo hình với ChatGPT: danh sách phong cách và cách viết prompt</strong></a><a href="/ai-text-to-cad-cong-cu-ai-tao-cad-tu-van-ban/"><small>Tools</small><strong>AI Text-to-CAD là gì? Cách dùng AI tạo mô hình CAD từ mô tả bằng văn bản</strong></a><a href="/ai-agent-la-gi-khac-chatbot-the-nao/"><small>Learn</small><strong>AI Agent là gì? Khác chatbot thông thường ở đâu</strong></a></div></aside>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/mau-prompt-tao-xe-bien-hinh-transformer/"><small>Tutorials</small><strong>Mẫu prompt tạo ảnh và video xe biến hình Transformer bằng AI</strong></a><a href="/50-phong-cach-tao-hinh-voi-chatgpt-plus/"><small>Tutorials</small><strong>50 phong cách tạo ảnh với ChatGPT: Từ khóa &amp; công thức prompt copy dùng ngay</strong></a><a href="/prompt-phuc-che-anh-cu-bang-chatgpt/"><small>Tutorials</small><strong>Prompt phục hồi &amp; phục chế ảnh cũ bằng ChatGPT: Câu lệnh copy dùng ngay</strong></a></div></aside>
 <section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
 </main>
 <footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
-<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
-</body>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
 </html>

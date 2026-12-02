@@ -33,7 +33,7 @@
 <div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
 <header class="wrap nav">
 <a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
-<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a></nav>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
 </header>
 <main class="narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Automation</nav>
@@ -105,10 +105,41 @@
 <p>Nếu muốn thực hành ngay, hãy làm theo <a href="/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/">hướng dẫn tạo AI Agent phân loại email tự động</a>. Còn nếu đang cân nhắc nên đầu tư đến đâu, đọc <a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/">khi nào nên dùng AI Agent cho doanh nghiệp</a>.</p>
 </article>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Tự động hóa bằng AI Agent khác gì so với automation thông thường?</summary><p>Automation truyền thống chạy theo quy tắc cố định &quot;nếu A thì B&quot;. AI Agent xử lý được dữ liệu không có cấu trúc như email hay tài liệu và tự quyết định bước kế tiếp, nhưng kết quả ít chắc chắn hơn nên cần kiểm soát.</p></details><details><summary>Công việc nào nên tự động hóa trước?</summary><p>Việc lặp lại nhiều, mất thời gian, quy tắc tương đối rõ và hậu quả sai sót nhỏ. Ví dụ phân loại email, nhập liệu từ tài liệu, tạo báo cáo định kỳ.</p></details><details><summary>Có cần giữ người trong vòng kiểm soát không?</summary><p>Nên giữ, nhất là với hành động ra bên ngoài hoặc không hoàn tác được. Có thể giảm dần mức giám sát khi agent chứng minh được độ tin cậy.</p></details></section>
-<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp</h2><div class="related-grid"><a href="/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/"><small>Tutorials</small><strong>Hướng dẫn tạo AI Agent phân loại email tự động từng bước</strong></a><a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/"><small>Learn</small><strong>Khi nào nên dùng AI Agent cho doanh nghiệp và khi nào không cần</strong></a><a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/"><small>Tools</small><strong>MCP là gì? Giao thức Model Context Protocol và ứng dụng cho doanh nghiệp</strong></a></div></aside>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/"><small>Tutorials</small><strong>Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test)</strong></a><a href="/cach-chon-cong-cu-xay-dung-ai-agent/"><small>Tools</small><strong>Cách chọn công cụ xây dựng AI Agent (Miễn phí, No-code hay Viết code?)</strong></a><a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/"><small>Learn</small><strong>Khi nào nên (và KHÔNG nên) dùng AI Agent cho doanh nghiệp?</strong></a></div></aside>
 <section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
 </main>
 <footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
-<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
-</body>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
 </html>

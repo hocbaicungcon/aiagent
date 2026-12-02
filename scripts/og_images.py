@@ -6,6 +6,7 @@ nên chỉ cần chạy lại khi thêm bài hoặc đổi tiêu đề: python3 
 """
 import base64
 import html
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,22 @@ import build  # noqa: E402
 
 ROOT = build.ROOT
 OUT = build.DIST / "og"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def find_chrome():
+    candidates = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+    ]
+    for c in candidates:
+        if c and Path(c).exists():
+            return c
+    raise SystemExit("Không tìm thấy Google Chrome hoặc Chromium.")
+
+
+CHROME = find_chrome()
 LOGO = "data:image/svg+xml;base64," + base64.b64encode((build.DIST / "assets" / "logo.svg").read_bytes()).decode()
 
 TEMPLATE = """<!doctype html><meta charset="utf-8">
@@ -45,7 +61,7 @@ def render(name, kicker, title, foot):
         src.write_text(page, encoding="utf-8")
         dest = OUT / f"{name}.png"
         subprocess.run(
-            [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+            [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
              "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={dest}", f"file://{src}"],
             check=True, capture_output=True,
         )
@@ -55,6 +71,7 @@ def render(name, kicker, title, foot):
 def main():
     OUT.mkdir(exist_ok=True)
     render("default", "Cổng kiến thức AI Agent", "Học, xây dựng và tự động hóa với AI Agent", "Hướng dẫn thực hành bằng tiếng Việt")
+    render("about", "Giới thiệu", "Về AI Agent Việt Nam (aiagent.vn)", "Kiến thức thực tế và tư vấn triển khai AI Agent")
     for path in sorted(build.CONTENT.glob("*.html")):
         a = build.parse(path)
         render(a["slug"], a["category"], a["title"], f"{a['read']} phút đọc · aiagent.vn")
@@ -62,3 +79,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

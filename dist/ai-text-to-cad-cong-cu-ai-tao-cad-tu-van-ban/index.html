@@ -33,7 +33,7 @@
 <div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
 <header class="wrap nav">
 <a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
-<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a></nav>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
 </header>
 <main class="narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tools</nav>
@@ -109,10 +109,41 @@
 <p>Nếu muốn mô tả yêu cầu chặt chẽ hơn, xem <a href="/json-prompt-la-gi/">JSON prompt là gì</a> và <a href="/prompt-engineering-claude-a-z-huong-dan-toan-dien-tu-anthropic/">kỹ thuật viết prompt hiệu quả</a>. Muốn tự động hóa chuỗi công việc này, đọc <a href="/tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent/">tự động hóa quy trình bằng AI Agent</a>.</p>
 </article>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Text-to-CAD khác text-to-3D thế nào?</summary><p>Text-to-3D thường tạo lưới đa giác (mesh) để xem hoặc làm đồ họa, thiếu kích thước chính xác. Text-to-CAD hướng tới mô hình có kích thước, ràng buộc và lịch sử chỉnh sửa như trong phần mềm CAD, phù hợp thiết kế và sản xuất.</p></details><details><summary>AI có thay thế kỹ sư thiết kế CAD không?</summary><p>Chưa. AI giúp dựng nhanh bản nháp và các chi tiết đơn giản, nhưng việc kiểm tra kích thước, dung sai, độ bền và khả năng sản xuất vẫn cần con người có chuyên môn.</p></details><details><summary>Mô hình do AI tạo có in 3D được ngay không?</summary><p>Có thể, nếu xuất ra tệp phù hợp như STL và hình học hợp lệ. Hãy luôn kiểm tra kích thước, thành mỏng và khả năng in trong phần mềm cắt lớp trước khi in.</p></details><details><summary>Nên bắt đầu với vật thể nào?</summary><p>Bắt đầu với chi tiết đơn giản có kích thước rõ ràng như giá đỡ, hộp có nắp, tay cầm hoặc chi tiết nối. Tăng độ phức tạp dần khi bạn nắm được cách mô tả.</p></details></section>
-<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp</h2><div class="related-grid"><a href="/ai-agent-la-gi-khac-chatbot-the-nao/"><small>Learn</small><strong>AI Agent là gì? Khác chatbot thông thường ở đâu</strong></a><a href="/cach-chon-cong-cu-xay-dung-ai-agent/"><small>Tools</small><strong>Cách chọn công cụ xây dựng AI Agent phù hợp: no-code hay viết code</strong></a><a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/"><small>Agents</small><strong>Cách tạo AI Agent đầu tiên từ A đến Z cho người mới</strong></a></div></aside>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/trinh-tao-anh-dreamina-ai-la-gi/"><small>Tools</small><strong>Dreamina AI là gì? Cách tạo ảnh, cố định nhân vật và dựng video bằng AI</strong></a><a href="/mau-prompt-tao-xe-bien-hinh-transformer/"><small>Tutorials</small><strong>Mẫu prompt tạo ảnh và video xe biến hình Transformer bằng AI</strong></a><a href="/50-phong-cach-tao-hinh-voi-chatgpt-plus/"><small>Tutorials</small><strong>50 phong cách tạo ảnh với ChatGPT: Từ khóa &amp; công thức prompt copy dùng ngay</strong></a></div></aside>
 <section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
 </main>
 <footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
-<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
-</body>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
 </html>

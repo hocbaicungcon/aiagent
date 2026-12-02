@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f2036">
-<title>Hướng dẫn tạo AI Agent phân loại email tự động từng bước | AI Agent Việt Nam</title>
-<meta name="description" content="Thực hành tạo AI Agent đọc email, gắn nhãn, ghi lý do và chuyển ca không chắc chắn cho người duyệt. Có mẫu chỉ dẫn, định dạng đầu ra và cách kiểm thử.">
+<title>Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test) | AI Agent Việt Nam</title>
+<meta name="description" content="Thực hành từng bước tự tạo AI Agent đọc email, tự gắn nhãn ưu tiên, ghi lý do và đẩy ca khó cho người duyệt — kèm mẫu prompt JSON copy dùng ngay cho người mới.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="AI Agent Việt Nam">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Hướng dẫn tạo AI Agent phân loại email tự động từng bước | AI Agent Việt Nam">
-<meta property="og:description" content="Thực hành tạo AI Agent đọc email, gắn nhãn, ghi lý do và chuyển ca không chắc chắn cho người duyệt. Có mẫu chỉ dẫn, định dạng đầu ra và cách kiểm thử.">
+<meta property="og:title" content="Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test) | AI Agent Việt Nam">
+<meta property="og:description" content="Thực hành từng bước tự tạo AI Agent đọc email, tự gắn nhãn ưu tiên, ghi lý do và đẩy ca khó cho người duyệt — kèm mẫu prompt JSON copy dùng ngay cho người mới.">
 <meta property="og:url" content="https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/">
 <meta property="og:image" content="https://aiagent.vn/og/huong-dan-tao-ai-agent-phan-loai-email-tu-dong.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hướng dẫn tạo AI Agent phân loại email tự động từng bước | AI Agent Việt Nam">
+<meta property="og:image:alt" content="Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test) | AI Agent Việt Nam">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aiagent.vn/og/huong-dan-tao-ai-agent-phan-loai-email-tu-dong.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -25,21 +25,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/article.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hướng dẫn tạo AI Agent phân loại email tự động từng bước", "description": "Thực hành tạo AI Agent đọc email, gắn nhãn, ghi lý do và chuyển ca không chắc chắn cho người duyệt. Có mẫu chỉ dẫn, định dạng đầu ra và cách kiểm thử.", "inLanguage": "vi-VN", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "mainEntityOfPage": "https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/", "image": "https://aiagent.vn/og/huong-dan-tao-ai-agent-phan-loai-email-tu-dong.png", "keywords": "tạo ai agent phân loại email, ai agent đọc email tự động, hướng dẫn ai agent thực hành", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Hướng dẫn tạo AI Agent phân loại email tự động từng bước", "item": "https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt & quy trình test)", "description": "Thực hành từng bước tự tạo AI Agent đọc email, tự gắn nhãn ưu tiên, ghi lý do và đẩy ca khó cho người duyệt — kèm mẫu prompt JSON copy dùng ngay cho người mới.", "inLanguage": "vi-VN", "datePublished": "2026-10-22", "dateModified": "2026-12-02", "mainEntityOfPage": "https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/", "image": "https://aiagent.vn/og/huong-dan-tao-ai-agent-phan-loai-email-tu-dong.png", "keywords": "tạo ai agent phân loại email, cách tạo ai agent, ai agent đọc email tự động, hướng dẫn ai agent thực hành", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt & quy trình test)", "item": "https://aiagent.vn/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Làm AI Agent phân loại email có cần biết code không?", "acceptedAnswer": {"@type": "Answer", "text": "Không bắt buộc. Nhiều nền tảng tự động hóa cho phép nối hộp thư với mô hình ngôn ngữ bằng thao tác kéo thả. Hướng dẫn này mô tả các bước độc lập với công cụ."}}, {"@type": "Question", "name": "Có nên cho agent tự trả lời email khách hàng không?", "acceptedAnswer": {"@type": "Answer", "text": "Ở giai đoạn đầu thì không. Hãy để agent chỉ phân loại và soạn nháp, nhân viên duyệt rồi mới gửi. Khi tỷ lệ đúng ổn định mới cân nhắc tự động hóa từng nhóm email đơn giản."}}, {"@type": "Question", "name": "Làm sao để agent không làm theo yêu cầu nằm trong nội dung email?", "acceptedAnswer": {"@type": "Answer", "text": "Ghi rõ trong chỉ dẫn rằng nội dung email chỉ là dữ liệu cần phân loại. Giới hạn quyền của agent chỉ đọc và gắn nhãn, đồng thời kiểm tra đầu ra bằng quy tắc cứng."}}]}</script>
 </head>
 <body>
 <div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
 <header class="wrap nav">
 <a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
-<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a></nav>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
 </header>
 <main class="narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tutorials</nav>
-<header class="article-head"><span class="kicker">Tutorials</span><h1>Hướng dẫn tạo AI Agent phân loại email tự động từng bước</h1>
-<p class="lede">Thực hành tạo AI Agent đọc email, gắn nhãn, ghi lý do và chuyển ca không chắc chắn cho người duyệt. Có mẫu chỉ dẫn, định dạng đầu ra và cách kiểm thử.</p>
-<div class="meta"><span>Đăng ngày <time datetime="2026-10-22">22/10/2026</time></span><span>Cập nhật <time datetime="2026-10-22">22/10/2026</time></span><span>9 phút đọc</span></div></header>
+<header class="article-head"><span class="kicker">Tutorials</span><h1>Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test)</h1>
+<p class="lede">Thực hành từng bước tự tạo AI Agent đọc email, tự gắn nhãn ưu tiên, ghi lý do và đẩy ca khó cho người duyệt — kèm mẫu prompt JSON copy dùng ngay cho người mới.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-10-22">22/10/2026</time></span><span>Cập nhật <time datetime="2026-12-02">2/12/2026</time></span><span>9 phút đọc</span></div></header>
 <nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#muc-tieu">Mục tiêu và phạm vi</a></li><li><a href="#chuan-bi">Bước 1. Chuẩn bị dữ liệu mẫu</a></li><li><a href="#chi-dan">Bước 2. Viết chỉ dẫn cho agent</a></li><li><a href="#ket-noi">Bước 3. Kết nối hộp thư và mô hình</a></li><li><a href="#kiem-tra">Bước 4. Thêm lớp kiểm tra bằng quy tắc cứng</a></li><li><a href="#chay-thu">Bước 5. Chạy thử trên dữ liệu mẫu</a></li><li><a href="#giam-sat">Bước 6. Chạy song song và giám sát</a></li><li><a href="#mo-rong">Bước 7. Mở rộng có kiểm soát</a></li><li><a href="#luu-y">Lưu ý về bảo mật và quyền riêng tư</a></li></ol></nav>
 <article class="prose">
 <p>Bài thực hành này hướng dẫn bạn tạo một <strong>AI Agent đọc email đến, gắn đúng một nhãn, ghi lý do ngắn và chuyển các ca không chắc chắn cho người xem</strong>. Các bước không phụ thuộc vào nền tảng cụ thể, bạn áp dụng được cho công cụ no-code lẫn code.</p>
@@ -127,10 +127,41 @@ Quy tắc:
 <p>Muốn hiểu nền tảng trước khi làm, đọc <a href="/ai-agent-la-gi-khac-chatbot-the-nao/">AI Agent là gì và khác chatbot thế nào</a>. Muốn nhìn bức tranh lớn hơn, xem <a href="/tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent/">tự động hóa quy trình công việc bằng AI Agent</a>.</p>
 </article>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Làm AI Agent phân loại email có cần biết code không?</summary><p>Không bắt buộc. Nhiều nền tảng tự động hóa cho phép nối hộp thư với mô hình ngôn ngữ bằng thao tác kéo thả. Hướng dẫn này mô tả các bước độc lập với công cụ.</p></details><details><summary>Có nên cho agent tự trả lời email khách hàng không?</summary><p>Ở giai đoạn đầu thì không. Hãy để agent chỉ phân loại và soạn nháp, nhân viên duyệt rồi mới gửi. Khi tỷ lệ đúng ổn định mới cân nhắc tự động hóa từng nhóm email đơn giản.</p></details><details><summary>Làm sao để agent không làm theo yêu cầu nằm trong nội dung email?</summary><p>Ghi rõ trong chỉ dẫn rằng nội dung email chỉ là dữ liệu cần phân loại. Giới hạn quyền của agent chỉ đọc và gắn nhãn, đồng thời kiểm tra đầu ra bằng quy tắc cứng.</p></details></section>
-<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp</h2><div class="related-grid"><a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/"><small>Learn</small><strong>Khi nào nên dùng AI Agent cho doanh nghiệp và khi nào không cần</strong></a><a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/"><small>Tools</small><strong>MCP là gì? Giao thức Model Context Protocol và ứng dụng cho doanh nghiệp</strong></a><a href="/json-prompt-la-gi/"><small>Learn</small><strong>JSON Prompt là gì? Cách viết prompt dạng JSON và khi nào nên dùng</strong></a></div></aside>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/"><small>Agents</small><strong>Cách tạo AI Agent đầu tiên từ A đến Z cho người mới</strong></a><a href="/tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent/"><small>Automation</small><strong>Tự động hóa quy trình công việc bằng AI Agent: từ tác vụ lặp lại đến luồng tự động</strong></a><a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/"><small>Learn</small><strong>Khi nào nên (và KHÔNG nên) dùng AI Agent cho doanh nghiệp?</strong></a></div></aside>
 <section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
 </main>
 <footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
-<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
-</body>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
 </html>
