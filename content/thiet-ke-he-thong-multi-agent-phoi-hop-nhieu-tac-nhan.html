@@ -1,0 +1,118 @@
+slug: thiet-ke-he-thong-multi-agent-phoi-hop-nhieu-tac-nhan
+title: Thiết kế hệ thống Multi-Agent thực chiến: Phối hợp nhiều AI Agent làm ra sản phẩm
+description: Khi nào nên tách 1 agent lớn thành hệ thống Multi-Agent? Hướng dẫn dựng dây chuyền 3 tác nhân (Nghiên cứu – Biên soạn – Kiểm duyệt) có hợp đồng dữ liệu JSON rõ ràng.
+category: Automation
+keyword: hệ thống multi-agent, multi agent là gì, phối hợp nhiều ai agent, kiến trúc multi-agent, context engineering
+published: 2026-12-05
+updated: 2026-12-05
+read: 11
+faq: Khi nào một hệ thống thật sự cần tách thành Multi-Agent? || Chỉ nên tách khi một agent đơn lẻ phải gánh quá nhiều vai trò mâu thuẫn hoặc quá nhiều công cụ (trên 8–10 tool) khiến nó hay quên quy tắc, hoặc khi bạn muốn một tác nhân độc lập đóng vai kiểm duyệt lại kết quả trước khi xuất bản.
+faq: Nhược điểm lớn nhất của hệ thống Multi-Agent là gì? || Thời gian chờ lâu hơn và chi phí token tăng gấp 2–4 lần nếu truyền toàn bộ hội thoại dài từ agent này sang agent khác. Vì vậy bước chuẩn hóa dữ liệu bàn giao (Context Engineering) rất quan trọng.
+faq: Có nhất thiết phải biết lập trình mới làm được Multi-Agent không? || Không. Bạn có thể ghép 3 node AI Agent nối tiếp nhau kèm một vòng lặp IF ngay trên n8n hoặc dùng Dify Workflow. Code Python chỉ cần khi bạn muốn kiểm soát chi tiết hoặc tích hợp hệ thống riêng.
+faq: Tại sao nên dùng hai mô hình AI khác nhau trong cùng một hệ thống Multi-Agent? || Agent phân loại hoặc trích xuất dữ liệu chỉ cần mô hình nhỏ, nhanh và rất rẻ; còn Agent biên soạn hoặc kiểm duyệt cuối cùng nên dùng mô hình suy luận tốt hơn để đảm bảo chất lượng sản phẩm.
+
+<p>Khi mới bắt đầu, ai cũng thích dồn mọi việc vào một AI Agent duy nhất: vừa tra cứu tài liệu, vừa phân tích số liệu, vừa viết báo cáo rồi tự kiểm tra lỗi chính tả. Kết quả thường là một bản nháp dài dòng nhưng sót yêu cầu hoặc tự suy diễn số liệu. Giải pháp thực chiến cho các bài toán sản xuất nội dung, thẩm định hồ sơ hay chăm sóc khách hàng phức tạp là tách công việc thành <strong>hệ thống Multi-Agent (nhiều tác nhân phối hợp theo từng khâu chuyên biệt)</strong>.</p>
+
+<h2 id="khi-nao-nen-tach">Khi nào nên (và không nên) chia nhỏ thành Multi-Agent?</h2>
+<ul>
+<li><strong>Chưa cần Multi-Agent</strong> nếu tác vụ ngắn, ít công cụ (1–4 tool) và chỉ có một mục tiêu rõ ràng (như phân loại email hay tra tồn kho). Thêm nhiều agent lúc này chỉ làm chậm và tốn thêm tiền API.</li>
+<li><strong>Nên tách Multi-Agent</strong> khi có đủ 2 dấu hiệu: chỉ dẫn (System Prompt) đã dài quá 1.000 từ với nhiều quy tắc trái chiều, hoặc bạn bắt buộc phải có khâu <em>"người viết – người phản biện"</em> độc lập để chặn sai sót trước khi gửi cho khách hàng.</li>
+</ul>
+
+<h2 id="ba-mo-hinh">Ba kiến trúc Multi-Agent phổ biến trong sản phẩm thật</h2>
+<table>
+<thead><tr><th>Kiến trúc</th><th>Cách hoạt động</th><th>Sản phẩm phù hợp nhất</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Chuỗi nối tiếp (Sequential)</strong></td><td>Agent A xong việc xuất dữ liệu gọn cho Agent B xử lý tiếp</td><td>Xử lý hồ sơ, trích xuất hợp đồng &rarr; lập bảng đối chiếu &rarr; viết tóm tắt</td></tr>
+<tr><td><strong>2. Điều phối (Router / Supervisor)</strong></td><td>1 Agent trưởng tiếp nhận câu hỏi rồi giao đúng việc cho chuyên gia phụ trách</td><td>Tổng đài CSKH chia luồng: Kỹ thuật / Kế toán / Tư vấn mua mới</td></tr>
+<tr><td><strong>3. Tạo – Kiểm duyệt (Generator – Critic)</strong></td><td>Agent viết ra bản nháp, Agent QA đối chiếu sự thật rồi trả lại sửa nếu chưa đạt</td><td>Viết báo cáo phân tích thị trường, soạn bài chuẩn quy định pháp lý, sinh code</td></tr>
+</tbody>
+</table>
+
+<h2 id="day-chuyen-3-agent">Dựng sản phẩm thật: Dây chuyền 3 Agent viết Bản tin Phân tích có kiểm chứng</h2>
+<p>Thay vì nói chung chung, chúng ta sẽ lắp ráp một dây chuyền gồm <strong>3 AI Agent chuyên trách</strong> để biến ghi chú thô/tài liệu họp thành một <strong>Bản tin phân tích thị trường hoàn chỉnh không bịa số liệu</strong>:</p>
+
+{{fig:multi-agent|Dây chuyền 3 tác nhân tách biệt khâu gom dữ kiện, biên soạn và kiểm duyệt chéo trước khi xuất bản.}}
+
+<h2 id="hop-dong-json">Bí quyết sống còn: Hợp đồng dữ liệu JSON giữa các Agent</h2>
+<p>Sai lầm lớn nhất khi làm Multi-Agent là truyền nguyên si hàng nghìn chữ hội thoại của Agent 1 sang Agent 2 — việc này vừa tốn token vừa gây nhiễu. Hãy áp dụng kỹ thuật <strong>Context Engineering</strong>: ép mỗi Agent giao nộp một gói JSON cực gọn cho khâu sau.</p>
+
+<p><strong>Đầu ra bắt buộc của Agent 1 (Nghiên cứu dữ kiện) gửi cho Agent 2:</strong></p>
+<pre>{
+  "chu_de": "Tình hình bán hàng quý IV/2026",
+  "du_kien_chinh": [
+    {"chi_so": "Doanh thu kênh Online", "gia_tri": "1,42 tỷ đồng (+18%)", "nguon": "Báo cáo nội bộ trang 2"},
+    {"chi_so": "Tỷ lệ khách quay lại", "gia_tri": "34%", "nguon": "File CRM tháng 11"}
+  ],
+  "diem_can_luu_y": ["Chi phí quảng cáo tăng 12% so với quý trước"],
+  "thong_tin_con_thieu": ["Chưa có số liệu chi tiết khu vực miền Trung"]
+}</pre>
+
+<p><strong>Phiếu chấm duyệt của Agent 3 (Kiểm duyệt QA) trả về:</strong></p>
+<pre>{
+  "dat_yeu_cau": false,
+  "loi_phat_hien": [
+    "Đoạn 2 ghi tỷ lệ quay lại 38%, sai với dữ kiện gốc là 34%.",
+    "Chưa nhắc đến lưu ý thiếu số liệu miền Trung ở phần kết."
+  ],
+  "yeu_cau_sua": "Sửa đúng con số 34% và bổ sung 1 câu ghi chú giới hạn dữ liệu ở cuối bài."
+}</pre>
+
+<h2 id="bo-3-prompt">Bộ 3 System Prompt mẫu &amp; Mã điều phối Python</h2>
+<p>Dù bạn ghép 3 node <code>AI Agent</code> trên n8n/Dify hay chạy bằng code Python, bộ khung chỉ dẫn của 3 tác nhân đều dùng chung cấu trúc sau:</p>
+
+<pre>PROMPT_NGHIEN_CUU = """Bạn là Chuyên viên Tổng hợp Dữ kiện.
+Chỉ trích xuất sự thật, con số và nguồn có trong văn bản đầu vào.
+Nếu mục nào không có số liệu, ghi vào trường "thong_tin_con_thieu", tuyệt đối không đoán.
+Chỉ trả về JSON đúng cấu trúc: chu_de, du_kien_chinh, diem_can_luu_y, thong_tin_con_thieu."""
+
+PROMPT_BIEN_SOAN = """Bạn là Biên tập viên Phân tích Kinh doanh.
+Viết một bản tin súc tích (350-450 từ) bằng tiếng Việt chuyên nghiệp chỉ dựa trên gói JSON dữ kiện.
+Nếu có nhận được "yeu_cau_sua" từ bộ phận Kiểm duyệt, hãy sửa triệt để từng lỗi được liệt kê.
+Không tự thêm bất kỳ con số hay cam kết nào ngoài gói dữ kiện."""
+
+PROMPT_KIEM_DUYET = """Bạn là Kiểm duyệt viên Độc lập (QA).
+So sánh từng con số và nhận định trong Bản nháp với Gói JSON dữ kiện gốc.
+Nếu phát hiện sai số liệu, suy diễn quá đà hoặc bỏ sót phần "thong_tin_con_thieu", đặt dat_yeu_cau = false.
+Trả về duy nhất JSON gồm: dat_yeu_cau (boolean), loi_phat_hien (mảng), yeu_cau_sua (chuỗi)."""</pre>
+
+<p>Đoạn mã điều phối Python ngắn gọn chạy trọn dây chuyền và đặt trần tối đa <code>2 lần sửa</code> để không bao giờ kẹt vòng lặp:</p>
+
+<pre>import json
+from openai import OpenAI
+
+client = OpenAI()
+
+def goi_agent(system_prompt: str, user_content: str, model: str = "gpt-4o-mini", json_mode: bool = False) -&gt; str:
+    kwargs = {"model": model, "instructions": system_prompt, "input": user_content, "temperature": 0.2}
+    if json_mode:
+        kwargs["text"] = {"format": {"type": "json_object"}}
+    return client.responses.create(**kwargs).output_text
+
+
+def san_xuat_ban_tin(tai_lieu_tho: str, max_revisions: int = 2) -&gt; dict:
+    # Khâu 1: Gom dữ kiện sạch (dùng model nhanh, rẻ)
+    du_kien_json = goi_agent(PROMPT_NGHIEN_CUU, tai_lieu_tho, model="gpt-4o-mini", json_mode=True)
+
+    ban_nhap = ""
+    phan_hoi_qa = ""
+    for lan in range(max_revisions + 1):
+        # Khâu 2: Biên soạn dựa trên dữ kiện (và góp ý sửa nếu có)
+        yeu_cau_viet = f"GÓI DỮ KIỆN:\n{du_kien_json}"
+        if phan_hoi_qa:
+            yeu_cau_viet += f"\n\nBẢN NHÁP TRƯỚC:\n{ban_nhap}\n\nYÊU CẦU SỬA TỪ QA:\n{phan_hoi_qa}"
+        ban_nhap = goi_agent(PROMPT_BIEN_SOAN, yeu_cau_viet, model="gpt-4o-mini")
+
+        # Khâu 3: Kiểm duyệt độc lập (ưu tiên model suy luận chắc hơn)
+        dau_vao_qa = f"GÓI DỮ KIỆN GỐC:\n{du_kien_json}\n\nBẢN NHÁP CẦN DUYỆT:\n{ban_nhap}"
+        qa = json.loads(goi_agent(PROMPT_KIEM_DUYET, dau_vao_qa, model="gpt-4o", json_mode=True))
+        if qa.get("dat_yeu_cau"):
+            return {"trang_thai": "dat_chuan", "so_vong_sua": lan, "noi_dung": ban_nhap}
+        phan_hoi_qa = json.dumps(qa, ensure_ascii=False)
+
+    return {"trang_thai": "can_nguoi_duyet", "so_vong_sua": max_revisions, "noi_dung": ban_nhap, "ghi_chu_qa": phan_hoi_qa}
+</pre>
+
+<div class="callout"><p><strong>Mẹo ghép trên n8n không cần code:</strong> Dùng đúng 3 node <code>Basic LLM Chain</code> hoặc <code>AI Agent</code> nối thẳng hàng, giữa Agent 3 và Agent 2 đặt một node <code>IF</code> kiểm tra <code>dat_yeu_cau == false</code> kèm biến đếm số lần lặp <code>$runIndex &lt; 2</code> là chạy mượt mà.</p></div>
+
+<p>Khi dây chuyền Multi-Agent đã chạy ổn định trên máy, bước quyết định thành công khi bán hoặc đưa cho đội ngũ dùng thật là thiết lập kiểm thử tự động và kiểm soát chi phí API — hãy đọc tiếp <a href="/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat/">cẩm nang đưa AI Agent lên Production</a>.</p>

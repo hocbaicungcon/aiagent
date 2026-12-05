@@ -20,7 +20,7 @@ CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 SITE = "https://aiagent.vn"
 SITE_NAME = "AI Agent Việt Nam"
-SITE_UPDATED = "2026-12-02"
+SITE_UPDATED = "2026-12-05"
 PHONE_LABEL = "Liên hệ Mr Phương · 0375 839 806"
 
 ORDER = [
@@ -29,6 +29,12 @@ ORDER = [
     "cach-tao-ai-agent-dau-tien-tu-a-den-z",
     "tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent",
     "huong-dan-tao-ai-agent-phan-loai-email-tu-dong",
+    "huong-dan-tao-ai-agent-bang-n8n-tu-a-den-z",
+    "xay-dung-ai-agent-ban-hang-cskh-bang-dify",
+    "lap-trinh-ai-agent-bang-python-voi-tool-calling",
+    "huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor",
+    "thiet-ke-he-thong-multi-agent-phoi-hop-nhieu-tac-nhan",
+    "dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat",
     "khi-nao-nen-dung-ai-agent-cho-doanh-nghiep",
     "giao-thuc-mcp-ung-dung-doanh-nghiep",
     "mo-hinh-gpt-oss-la-gi",
@@ -57,6 +63,12 @@ CLUSTERS = {
         "cach-tao-ai-agent-dau-tien-tu-a-den-z",
         "tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent",
         "huong-dan-tao-ai-agent-phan-loai-email-tu-dong",
+        "huong-dan-tao-ai-agent-bang-n8n-tu-a-den-z",
+        "xay-dung-ai-agent-ban-hang-cskh-bang-dify",
+        "lap-trinh-ai-agent-bang-python-voi-tool-calling",
+        "huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor",
+        "thiet-ke-he-thong-multi-agent-phoi-hop-nhieu-tac-nhan",
+        "dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat",
         "khi-nao-nen-dung-ai-agent-cho-doanh-nghiep",
         "giao-thuc-mcp-ung-dung-doanh-nghiep",
         "mo-hinh-gpt-oss-la-gi",
@@ -108,8 +120,10 @@ REDIRECTS = {
     "7-mau-chatgpt-prompt-huu-ich": "/9-prompt-bat-tu-duy-phan-bien/",
     "tai-lieu-hoc-ai-tri-tue-nhan-tao": "/tu-hoc-ai-cho-nguoi-moi-bat-dau-tu-hoc-ai-trong-6-tuan/",
     "khoa-hoc-ai-cho-cong-dong-cua-intel": "/tu-hoc-ai-cho-nguoi-moi-bat-dau-tu-hoc-ai-trong-6-tuan/",
-    "ung-dung-ai-vao-ban-hang-9-minh-chung-thanh-cong": "/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/",
-    "open-ai-gioi-thieu-bo-cong-cu-tao-ai-agent-responses-api": "/cach-chon-cong-cu-xay-dung-ai-agent/",
+    "ung-dung-ai-vao-ban-hang-9-minh-chung-thanh-cong": "/xay-dung-ai-agent-ban-hang-cskh-bang-dify/",
+    "open-ai-gioi-thieu-bo-cong-cu-tao-ai-agent-responses-api": "/lap-trinh-ai-agent-bang-python-voi-tool-calling/",
+    "cong-ty-klarna-ung-dung-tro-ly-ai-duoc-ho-tro-boi-openai-vao-cskh": "/xay-dung-ai-agent-ban-hang-cskh-bang-dify/",
+    "ky-nghe-ngu-canh-cho-ai-agents-nhung-bai-hoc-tu-hanh-trinh-xay-dung-manus": "/thiet-ke-he-thong-multi-agent-phoi-hop-nhieu-tac-nhan/",
     "46-du-doan-ve-ai-cua-greg-isenberg": "/bai-viet/",
     "chatgpt-memory-ai-da-co-the-ghi-nho-dai-han": "/ai-agent-la-gi-khac-chatbot-the-nao/",
 }

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop &amp; Cursor | AI Agent Việt Nam</title>
+<meta name="description" content="Thực hành viết máy chủ Model Context Protocol (MCP) bằng Python và FastMCP trong 20 phút để Claude Desktop, Cursor trực tiếp tra cứu cơ sở dữ liệu nội bộ an toàn.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop &amp; Cursor | AI Agent Việt Nam">
+<meta property="og:description" content="Thực hành viết máy chủ Model Context Protocol (MCP) bằng Python và FastMCP trong 20 phút để Claude Desktop, Cursor trực tiếp tra cứu cơ sở dữ liệu nội bộ an toàn.">
+<meta property="og:url" content="https://aiagent.vn/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/">
+<meta property="og:image" content="https://aiagent.vn/og/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop &amp; Cursor | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop & Cursor", "description": "Thực hành viết máy chủ Model Context Protocol (MCP) bằng Python và FastMCP trong 20 phút để Claude Desktop, Cursor trực tiếp tra cứu cơ sở dữ liệu nội bộ an toàn.", "inLanguage": "vi-VN", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://aiagent.vn/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/", "image": "https://aiagent.vn/og/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor.png", "keywords": "cách viết mcp server, hướng dẫn mcp python, fastmcp, kết nối mcp claude desktop, mcp cursor", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop & Cursor", "item": "https://aiagent.vn/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Viết MCP Server bằng Python có cần mở cổng mạng hay thuê VPS không?", "acceptedAnswer": {"@type": "Answer", "text": "Không bắt buộc. Khi kết nối cục bộ với Claude Desktop hoặc Cursor qua giao thức stdio, ứng dụng AI tự khởi chạy tệp Python của bạn ngay trên máy tính, mọi dữ liệu không cần đẩy ra cổng mạng công khai."}}, {"@type": "Question", "name": "Tại sao tôi chạy thử MCP Server trên Claude Desktop bị báo lỗi không đọc được JSON?", "acceptedAnswer": {"@type": "Answer", "text": "Lỗi kinh điển nhất là do trong mã Python có lệnh print() ghi ra luồng stdout. Giao thức stdio dùng chính stdout để truyền gói tin JSON-RPC, nên mọi dòng nhật ký bắt buộc phải ghi sang sys.stderr."}}, {"@type": "Question", "name": "Làm thế nào đảm bảo AI không vô tình xóa sạch cơ sở dữ liệu qua MCP?", "acceptedAnswer": {"@type": "Answer", "text": "Hãy tách riêng từng công cụ cụ thể (ví dụ chỉ cho phép SELECT theo tham số), mở SQLite ở chế độ chỉ đọc (mode=ro), và tuyệt đối không viết hàm cho phép AI tự nhập chuỗi SQL thô (raw SQL) để thực thi."}}, {"@type": "Question", "name": "Ngoài Claude Desktop và Cursor, MCP Server này có dùng lại cho Agent tự viết không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Vì tuân theo chuẩn mở Model Context Protocol, bất kỳ AI Agent nào có MCP Client (như OpenAI Agents SDK, n8n, Dify hoặc ứng dụng Python của bạn) đều kết nối thẳng vào cùng một máy chủ này."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tutorials</nav>
+<header class="article-head"><span class="kicker">Tutorials</span><h1>Hướng dẫn tự viết MCP Server đầu tiên (Python) kết nối Claude Desktop &amp; Cursor</h1>
+<p class="lede">Thực hành viết máy chủ Model Context Protocol (MCP) bằng Python và FastMCP trong 20 phút để Claude Desktop, Cursor trực tiếp tra cứu cơ sở dữ liệu nội bộ an toàn.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-05">5/12/2026</time></span><span>Cập nhật <time datetime="2026-12-05">5/12/2026</time></span><span>11 phút đọc</span></div></header>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#san-pham">Sản phẩm bạn sẽ có sau khi làm xong</a></li><li><a href="#khoi-tao">Bước 1. Khởi tạo thư mục và dữ liệu mẫu SQLite</a></li><li><a href="#viet-server">Bước 2. Viết mã nguồn server.py với FastMCP</a></li><li><a href="#kiem-thu-inspector">Bước 3. Kiểm thử trước bằng MCP Inspector</a></li><li><a href="#cam-vao-app">Bước 4. Kết nối vào Claude Desktop và Cursor</a></li><li><a href="#cam-bay">3 cạm bẫy kinh điển khi viết MCP Server</a></li></ol></nav>
+<article class="prose">
+<p>Ở bài trước chúng ta đã hiểu <a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/">MCP (Model Context Protocol)</a> đóng vai trò như cổng USB-C cho AI. Bây giờ hãy đi thẳng vào thực hành: trong vòng 20 phút, bạn sẽ tự viết một <strong>Máy chủ MCP hoàn chỉnh bằng Python (<code>FastMCP</code>)</strong> và cắm vào <strong>Claude Desktop</strong> hoặc <strong>Cursor</strong> để hỏi đáp trực tiếp trên dữ liệu bán hàng thật của công ty.</p>
+
+<h2 id="san-pham">Sản phẩm bạn sẽ có sau khi làm xong</h2>
+<p>Một máy chủ nội bộ tên <code>sales_mcp</code> gắn vào trợ lý AI trên máy tính của bạn. Sau khi cài xong, bạn có thể gõ tiếng Việt tự nhiên như: <em>"Doanh thu 7 ngày qua theo từng kênh là bao nhiêu?"</em> hay <em>"Kiểm tra lịch sử mua của khách tên Lan và ghi chú lại là đã gọi xác nhận"</em> — AI sẽ tự gọi đúng 3 công cụ Python của bạn và trả kết quả chính xác từ cơ sở dữ liệu SQLite.</p>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 240" role="img" aria-label="Kiến trúc máy chủ MCP Python tự viết nối với Claude Desktop và Cursor" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-mcp-stdio" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="14" width="235" height="66" rx="14" class="box b"/><text x="137.5" y="42.0" class="t b" text-anchor="middle">Claude Desktop / Cursor</text><text x="137.5" y="59.0" class="s b" text-anchor="middle">Ứng dụng chủ (MCP Host)</text><rect x="305" y="14" width="235" height="66" rx="14" class="box a"/><text x="422.5" y="42.0" class="t a" text-anchor="middle">server.py (FastMCP)</text><text x="422.5" y="59.0" class="s a" text-anchor="middle">Máy chủ MCP Python tự viết</text><path d="M257 47 L303 47" class="arr" marker-start="url(#ah-mcp-stdio)" marker-end="url(#ah-mcp-stdio)"/><text x="280" y="38" class="mono" text-anchor="middle">stdio</text><rect x="20" y="128" width="164" height="88" rx="14" class="box "/><text x="102" y="156" class="mono" text-anchor="middle">thong_ke_doanh_thu</text><text x="102" y="180" class="s" text-anchor="middle">SELECT chỉ đọc</text><text x="102" y="199" class="s" text-anchor="middle">banhang.db</text><path d="M380 82 L102 126" class="arr" marker-end="url(#ah-mcp-stdio)"/><rect x="198" y="128" width="164" height="88" rx="14" class="box "/><text x="280" y="156" class="mono" text-anchor="middle">tim_khach_hang</text><text x="280" y="180" class="s" text-anchor="middle">Tra lịch sử mua</text><text x="280" y="199" class="s" text-anchor="middle">theo SĐT / tên</text><path d="M422 82 L280 126" class="arr" marker-end="url(#ah-mcp-stdio)"/><rect x="376" y="128" width="164" height="88" rx="14" class="box "/><text x="458" y="156" class="mono" text-anchor="middle">tao_ghi_chu</text><text x="458" y="180" class="s" text-anchor="middle">Ghi nháp CSKH</text><text x="458" y="199" class="s" text-anchor="middle">có kiểm tra</text><path d="M465 82 L458 126" class="arr" marker-end="url(#ah-mcp-stdio)"/></svg><figcaption>Mô hình kết nối giữa ứng dụng AI (MCP Host) và máy chủ Python tự viết qua giao thức stdio.</figcaption></figure>
+
+<h2 id="khoi-tao">Bước 1. Khởi tạo thư mục và dữ liệu mẫu SQLite</h2>
+<p>Tạo thư mục <code>sales-mcp</code>, thiết lập môi trường Python và cài thư viện <code>mcp</code> chính thức (bao gồm cả công cụ kiểm thử giao diện web <code>mcp dev</code>):</p>
+
+<pre>mkdir sales-mcp &amp;&amp; cd sales-mcp
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install "mcp[cli]"</pre>
+
+<p>Tạo tệp <code>init_db.py</code> và chạy <code>python init_db.py</code> để dựng sẵn tệp <code>banhang.db</code> có dữ liệu thật để kiểm thử ngay:</p>
+
+<pre>import sqlite3
+
+conn = sqlite3.connect("banhang.db")
+conn.executescript("""
+CREATE TABLE IF NOT EXISTS khach_hang (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ten TEXT NOT NULL,
+    sdt TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS don_hang (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    khach_hang_id INTEGER,
+    kenh TEXT,
+    tong_tien INTEGER,
+    ngay TEXT
+);
+CREATE TABLE IF NOT EXISTS ghi_chu_cskh (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    khach_hang_id INTEGER,
+    noi_dung TEXT,
+    ngay TEXT DEFAULT (date('now'))
+);
+INSERT INTO khach_hang (ten, sdt) VALUES ('Chị Lan', '0912345678'), ('Anh Minh', '0909888777');
+INSERT INTO don_hang (khach_hang_id, kenh, tong_tien, ngay) VALUES
+    (1, 'Website', 2450000, date('now', '-1 day')),
+    (1, 'Zalo', 1200000, date('now', '-3 day')),
+    (2, 'Shopee', 890000, date('now', '-2 day'));
+""")
+conn.commit()
+conn.close()
+print("Đã tạo xong banhang.db!")</pre>
+
+<h2 id="viet-server">Bước 2. Viết mã nguồn server.py với FastMCP</h2>
+<p>Điểm hay của <code>FastMCP</code> là bạn chỉ cần viết hàm Python bình thường có <strong>type hint</strong> (<code>int</code>, <code>str</code>) và <strong>docstring</strong> rõ ràng — thư viện sẽ tự động biên dịch thành lược đồ JSON cho mô hình AI đọc hiểu. Tạo tệp <code>server.py</code>:</p>
+
+<pre>import sqlite3
+import sys
+from pathlib import Path
+from mcp.server.fastmcp import FastMCP
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "banhang.db"
+
+mcp = FastMCP("TroLyBanHang")
+
+
+def ket_noi_chi_doc() -&gt; sqlite3.Connection:
+    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+@mcp.tool()
+def thong_ke_doanh_thu(so_ngay: int = 7) -&gt; list[dict]:
+    """Thống kê tổng doanh thu và số đơn hàng theo từng kênh trong N ngày gần nhất.
+
+    Args:
+        so_ngay: Số ngày cần tính ngược từ hôm nay (từ 1 đến 365).
+    """
+    so_ngay = max(1, min(so_ngay, 365))
+    with ket_noi_chi_doc() as conn:
+        rows = conn.execute(
+            """
+            SELECT kenh, COUNT(*) AS so_don, COALESCE(SUM(tong_tien), 0) AS doanh_thu
+            FROM don_hang
+            WHERE ngay &gt;= date('now', ?)
+            GROUP BY kenh
+            ORDER BY doanh_thu DESC
+            """,
+            (f"-{so_ngay} day",),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+@mcp.tool()
+def tim_khach_hang(tu_khoa: str) -&gt; list[dict]:
+    """Tìm khách hàng theo tên hoặc số điện thoại kèm 5 đơn hàng gần nhất."""
+    q = f"%{tu_khoa.strip()}%"
+    with ket_noi_chi_doc() as conn:
+        khach = conn.execute(
+            "SELECT id, ten, sdt FROM khach_hang WHERE ten LIKE ? OR sdt LIKE ? LIMIT 5",
+            (q, q),
+        ).fetchall()
+        ket_qua = []
+        for k in khach:
+            don = conn.execute(
+                "SELECT id, kenh, tong_tien, ngay FROM don_hang WHERE khach_hang_id = ? ORDER BY ngay DESC LIMIT 5",
+                (k["id"],),
+            ).fetchall()
+            ket_qua.append({**dict(k), "don_gan_nhat": [dict(d) for d in don]})
+    return ket_qua
+
+
+@mcp.tool()
+def tao_ghi_chu_cskh(khach_hang_id: int, noi_dung: str) -&gt; dict:
+    """Lưu một ghi chú chăm sóc khách hàng mới sau khi nhân viên xác nhận."""
+    noi_dung = noi_dung.strip()
+    if len(noi_dung) &lt; 5 or len(noi_dung) &gt; 500:
+        return {"thanh_cong": False, "ly_do": "Nội dung ghi chú phải dài từ 5 đến 500 ký tự."}
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.execute(
+            "INSERT INTO ghi_chu_cskh (khach_hang_id, noi_dung) VALUES (?, ?)",
+            (khach_hang_id, noi_dung),
+        )
+        conn.commit()
+    print(f"[MCP] Đã thêm ghi chú #{cur.lastrowid} cho KH #{khach_hang_id}", file=sys.stderr)
+    return {"thanh_cong": True, "ghi_chu_id": cur.lastrowid}
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+</pre>
+
+<h2 id="kiem-thu-inspector">Bước 3. Kiểm thử trước bằng MCP Inspector</h2>
+<p>Đừng vội cắm thẳng vào ứng dụng mà hãy mở bộ kiểm thử trình duyệt có sẵn để bấm gọi thử từng công cụ:</p>
+<pre>mcp dev server.py</pre>
+<p>Terminal sẽ in ra địa chỉ cục bộ (thường là <code>http://localhost:5173</code>). Bạn mở lên, bấm <strong>Connect</strong>, vào tab <strong>Tools</strong> và chạy thử <code>thong_ke_doanh_thu</code> với <code>so_ngay = 7</code>. Nếu thấy trả về danh sách doanh thu theo Website/Shopee/Zalo là máy chủ đã chạy chuẩn.</p>
+
+<h2 id="cam-vao-app">Bước 4. Kết nối vào Claude Desktop và Cursor</h2>
+<p>Để ứng dụng AI chạy được máy chủ mọi lúc, luôn dùng <strong>đường dẫn tuyệt đối</strong> tới trình Python bên trong thư mục <code>.venv</code> và tệp <code>server.py</code> (thay <code>/duong/dan/toi/sales-mcp</code> bằng đường dẫn thật trên máy bạn).</p>
+
+<h3>Cấu hình cho Claude Desktop</h3>
+<p>Mở tệp cấu hình của Claude Desktop:</p>
+<ul>
+<li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+<li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+</ul>
+<pre>{
+  "mcpServers": {
+    "ban-hang-noi-bo": {
+      "command": "/duong/dan/toi/sales-mcp/.venv/bin/python",
+      "args": ["/duong/dan/toi/sales-mcp/server.py"]
+    }
+  }
+}</pre>
+<p>Lưu tệp, tắt hẳn Claude Desktop rồi mở lại. Bạn sẽ thấy biểu tượng hình búa/công cụ hiển thị 3 tool vừa viết. Trên Windows, đường dẫn Python là <code>C:\\duong\\dan\\toi\\sales-mcp\\.venv\\Scripts\\python.exe</code>.</p>
+
+<h3>Cấu hình cho Cursor</h3>
+<p>Tạo tệp <code>.cursor/mcp.json</code> ngay trong thư mục dự án (hoặc bật trong <em>Cursor Settings &rarr; MCP</em>) với cấu trúc JSON giống hệt ở trên, rồi nhấn biểu tượng làm mới để Agent trong Cursor sử dụng được ngay.</p>
+
+<h2 id="cam-bay">3 cạm bẫy kinh điển khi viết MCP Server</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Cạm bẫy</th><th>Hậu quả thực tế</th><th>Cách phòng tránh</th></tr></thead>
+<tbody>
+<tr><td>Dùng <code>print("debug")</code> trong code</td><td>Làm hỏng luồng JSON-RPC trên <code>stdio</code>, Claude báo sập server ngay</td><td>Luôn viết log bằng <code>print(..., file=sys.stderr)</code></td></tr>
+<tr><td>Dùng đường dẫn tương đối <code>"banhang.db"</code></td><td>Claude Desktop chạy từ thư mục gốc khác nên báo không tìm thấy DB</td><td>Dùng <code>Path(__file__).resolve().parent / "banhang.db"</code> như mã mẫu ở trên</td></tr>
+<tr><td>Viết công cụ <code>chay_sql(cau_lenh)</code> cho AI tự nhập SQL</td><td>Rủi ro AI hoặc dữ liệu ngoài gài lệnh <code>DROP TABLE</code> hay đọc bảng mật</td><td>Chỉ đóng gói các hàm nghiệp vụ cụ thể, dùng tham số <code>?</code> và mở DB ở chế độ <code>mode=ro</code> cho hàm đọc</td></tr>
+</tbody>
+</table></div>
+
+<p>Để hiểu thêm về cách bảo mật và phân quyền cho giao thức này trong doanh nghiệp, đọc lại <a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/">kiến trúc tổng quan về MCP</a> hoặc kết hợp với <a href="/lap-trinh-ai-agent-bang-python-voi-tool-calling/">cách tự lập trình vòng lặp AI Agent bằng Python</a>.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Viết MCP Server bằng Python có cần mở cổng mạng hay thuê VPS không?</summary><p>Không bắt buộc. Khi kết nối cục bộ với Claude Desktop hoặc Cursor qua giao thức stdio, ứng dụng AI tự khởi chạy tệp Python của bạn ngay trên máy tính, mọi dữ liệu không cần đẩy ra cổng mạng công khai.</p></details><details><summary>Tại sao tôi chạy thử MCP Server trên Claude Desktop bị báo lỗi không đọc được JSON?</summary><p>Lỗi kinh điển nhất là do trong mã Python có lệnh print() ghi ra luồng stdout. Giao thức stdio dùng chính stdout để truyền gói tin JSON-RPC, nên mọi dòng nhật ký bắt buộc phải ghi sang sys.stderr.</p></details><details><summary>Làm thế nào đảm bảo AI không vô tình xóa sạch cơ sở dữ liệu qua MCP?</summary><p>Hãy tách riêng từng công cụ cụ thể (ví dụ chỉ cho phép SELECT theo tham số), mở SQLite ở chế độ chỉ đọc (mode=ro), và tuyệt đối không viết hàm cho phép AI tự nhập chuỗi SQL thô (raw SQL) để thực thi.</p></details><details><summary>Ngoài Claude Desktop và Cursor, MCP Server này có dùng lại cho Agent tự viết không?</summary><p>Có. Vì tuân theo chuẩn mở Model Context Protocol, bất kỳ AI Agent nào có MCP Client (như OpenAI Agents SDK, n8n, Dify hoặc ứng dụng Python của bạn) đều kết nối thẳng vào cùng một máy chủ này.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/huong-dan-tao-ai-agent-phan-loai-email-tu-dong/"><small>Tutorials</small><strong>Hướng dẫn tạo AI Agent phân loại email tự động (Có mẫu prompt &amp; quy trình test)</strong></a><a href="/huong-dan-tao-ai-agent-bang-n8n-tu-a-den-z/"><small>Tutorials</small><strong>Hướng dẫn tạo AI Agent bằng n8n từ A–Z: Tự dựng sản phẩm thật không cần code</strong></a><a href="/lap-trinh-ai-agent-bang-python-voi-tool-calling/"><small>Agents</small><strong>Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

@@ -400,6 +400,86 @@ def f_transformer():
     )
 
 
+def f_n8n_agent():
+    return vflow(
+        "n8n-agent", "Luồng sản phẩm AI Agent thu thập và phân loại khách hàng trên n8n",
+        [("Webhook nhận yêu cầu", "Form website, Landing Page hoặc tin nhắn khách"),
+         ("Node AI Agent + Bộ nhớ", "Đọc nhu cầu, giữ ngữ cảnh hội thoại"),
+         ("Gọi Tool tra bảng giá", "Đọc Google Sheets sản phẩm và chính sách"),
+         ("Structured Output Parser", "Ép đầu ra đúng chuẩn JSON: phân loại, tóm tắt"),
+         ("Ghi CRM & báo Telegram", "Lưu dòng mới vào Sheets, bắn thông báo cho sale")],
+        accent={1},
+    )
+
+
+def f_dify_rag():
+    return vflow(
+        "dify-rag", "Kiến trúc AI Agent bán hàng và CSKH dùng RAG kết hợp Tool trên Dify",
+        [("Chuẩn hóa tài liệu gốc", "Bảng giá, chính sách đổi trả, FAQ dạng Markdown"),
+         ("Chia đoạn & lập chỉ mục RAG", "Chunk 500–800 token, Hybrid Search + Rerank"),
+         ("Khách chat trên Widget Web", "Nhúng lên website hoặc nối Fanpage / Zalo OA"),
+         ("Agent tra cứu & gọi API", "Đọc kho tri thức + gọi tool tra trạng thái đơn"),
+         ("Trả lời chuẩn hoặc chuyển người", "Báo sale/CSKH khi ngoài phạm vi hoặc khiếu nại")],
+        accent={3},
+    )
+
+
+def f_python_loop():
+    return vflow(
+        "python-loop", "Vòng lặp Tool Calling của dịch vụ AI Agent viết bằng Python",
+        [("API POST /chat nhận câu hỏi", "FastAPI kiểm tra đầu vào và gắn mã phiên"),
+         ("Gửi messages + danh sách Tools", "Khai báo JSON Schema rõ tham số cho mô hình"),
+         ("Mô hình quyết định gọi hàm", "Trả về tool_call hoặc câu trả lời cuối"),
+         ("Python chạy hàm thực tế", "Tra tồn kho, tính phí ship, tạo đơn nháp"),
+         ("Trả JSON về giao diện web", "Dừng an toàn khi xong hoặc chạm MAX_STEPS")],
+        accent={2}, loop=(3, 1),
+    )
+
+
+def f_mcp_stdio():
+    n = "mcp-stdio"
+    inner = box(20, 14, 235, 66, "Claude Desktop / Cursor", ["Ứng dụng chủ (MCP Host)"], "b")
+    inner += box(305, 14, 235, 66, "server.py (FastMCP)", ["Máy chủ MCP Python tự viết"], "a")
+    inner += f'<path d="M257 47 L303 47" class="arr" marker-start="url(#ah-{n})" marker-end="url(#ah-{n})"/>'
+    inner += text(280, 38, "stdio", "mono")
+    tools = [
+        (20, "thong_ke_doanh_thu", "SELECT chỉ đọc", "banhang.db"),
+        (198, "tim_khach_hang", "Tra lịch sử mua", "theo SĐT / tên"),
+        (376, "tao_ghi_chu", "Ghi nháp CSKH", "có kiểm tra"),
+    ]
+    starts = [380, 422, 465]
+    for (x, fn, s1, s2), sx in zip(tools, starts):
+        inner += f'<rect x="{x}" y="128" width="164" height="88" rx="14" class="box "/>'
+        inner += text(x + 82, 156, fn, "mono")
+        inner += text(x + 82, 180, s1, "s")
+        inner += text(x + 82, 199, s2, "s")
+        inner += arrow(n, [(sx, 82), (x + 82, 126)])
+    return svg(n, "Kiến trúc máy chủ MCP Python tự viết nối với Claude Desktop và Cursor", 240, inner)
+
+
+def f_multi_agent():
+    return vflow(
+        "multi-agent", "Luồng phối hợp 3 AI Agent có bước kiểm duyệt chéo",
+        [("1. Agent Nghiên cứu", "Thu thập dữ kiện, số liệu và nguồn vào JSON"),
+         ("2. Agent Biên soạn", "Viết bản thảo tiếng Việt bám sát JSON dữ kiện"),
+         ("3. Agent Kiểm duyệt (QA)", "Đối chiếu từng con số; sai thì trả lại bước 2"),
+         ("Xuất bản sản phẩm cuối", "Lưu CMS / Docs hoặc đẩy thông báo duyệt đăng")],
+        accent={1}, loop=(2, 1),
+    )
+
+
+def f_prod_stack():
+    return vflow(
+        "prod-stack", "Năm lớp đóng gói AI Agent từ bản mẫu ra sản phẩm thực tế",
+        [("Giao diện người dùng thật", "Widget web, form nội bộ, Telegram hoặc Zalo"),
+         ("Hàng đợi & Lớp chắn đầu vào", "Giới hạn tốc độ, lọc dữ liệu nhạy cảm, chống treo"),
+         ("AI Agent + Ghi vết (Tracing)", "Giới hạn bước, timeout, lưu log từng lần gọi tool"),
+         ("Bộ kiểm thử tự động (Evals)", "Chấm điểm 30 ca chuẩn trước mỗi lần cập nhật"),
+         ("Duyệt bước nhạy cảm & Chi phí", "Cảnh báo ngân sách API, người duyệt thao tác ghi")],
+        accent={2},
+    )
+
+
 FIGS = {
     "vong-lap": f_vong_lap, "chatbot-agent": f_chatbot_agent, "mcp-kien-truc": f_mcp_kien_truc, "mcp-mxn": f_mcp_mxn,
     "luong-tu-dong": f_luong_tu_dong, "luong-email": f_luong_email, "bay-buoc": f_bay_buoc, "cay-quyet-dinh": f_cay_quyet_dinh,
@@ -409,5 +489,8 @@ FIGS = {
     "nhom-phong-cach": f_nhom_phong_cach, "text-to-cad": f_text_to_cad,
     "dreamina": f_dreamina, "openai-300": f_openai_300, "gemini-prompt": f_gemini_prompt,
     "gpt-oss": f_gpt_oss, "transformer": f_transformer,
+    "n8n-agent": f_n8n_agent, "dify-rag": f_dify_rag, "python-loop": f_python_loop,
+    "mcp-stdio": f_mcp_stdio, "multi-agent": f_multi_agent, "prod-stack": f_prod_stack,
 }
+
 

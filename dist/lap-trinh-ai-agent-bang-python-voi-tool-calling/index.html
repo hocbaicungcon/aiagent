@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật | AI Agent Việt Nam</title>
+<meta name="description" content="Hướng dẫn viết code AI Agent bằng Python không dùng thư viện rườm rà: tự dựng vòng lặp Tool Calling với OpenAI SDK, đóng gói API bằng FastAPI và giao diện web dùng ngay.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/lap-trinh-ai-agent-bang-python-voi-tool-calling/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật | AI Agent Việt Nam">
+<meta property="og:description" content="Hướng dẫn viết code AI Agent bằng Python không dùng thư viện rườm rà: tự dựng vòng lặp Tool Calling với OpenAI SDK, đóng gói API bằng FastAPI và giao diện web dùng ngay.">
+<meta property="og:url" content="https://aiagent.vn/lap-trinh-ai-agent-bang-python-voi-tool-calling/">
+<meta property="og:image" content="https://aiagent.vn/og/lap-trinh-ai-agent-bang-python-voi-tool-calling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/lap-trinh-ai-agent-bang-python-voi-tool-calling.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật", "description": "Hướng dẫn viết code AI Agent bằng Python không dùng thư viện rườm rà: tự dựng vòng lặp Tool Calling với OpenAI SDK, đóng gói API bằng FastAPI và giao diện web dùng ngay.", "inLanguage": "vi-VN", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://aiagent.vn/lap-trinh-ai-agent-bang-python-voi-tool-calling/", "image": "https://aiagent.vn/og/lap-trinh-ai-agent-bang-python-voi-tool-calling.png", "keywords": "lập trình ai agent bằng python, python ai agent, tool calling openai, responses api, tự viết ai agent", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật", "item": "https://aiagent.vn/lap-trinh-ai-agent-bang-python-voi-tool-calling/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tại sao nên tự viết AI Agent bằng Python thuần thay vì dùng ngay LangChain hay CrewAI?", "acceptedAnswer": {"@type": "Answer", "text": "Vòng lặp cốt lõi của một AI Agent chỉ dài khoảng 40–60 dòng code Python. Tự viết bằng SDK chính thức giúp bạn hiểu rõ từng request gửi lên mô hình, dễ gỡ lỗi, kiểm soát được chi phí và không bị kẹt khi thư viện bên ngoài thay đổi phiên bản."}}, {"@type": "Question", "name": "Cần cài đặt những gì để chạy được dự án Python AI Agent trong bài này?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn chỉ cần Python 3.10 trở lên, một tài khoản có OpenAI API Key và 4 thư viện gọn nhẹ: openai, fastapi, uvicorn và python-dotenv."}}, {"@type": "Question", "name": "Mô hình AI có tự ý sửa dữ liệu tồn kho khi dùng Tool Calling không?", "acceptedAnswer": {"@type": "Answer", "text": "Không, nếu bạn không cấp hàm sửa tồn kho. Mô hình AI chỉ gửi về tên hàm và tham số dạng chữ; chính đoạn code Python của bạn mới là nơi kiểm tra tham số rồi mới thực thi hành động thật."}}, {"@type": "Question", "name": "Làm sao giữ an toàn để Agent không chạy vòng lặp vô tận làm tốn tiền API?", "acceptedAnswer": {"@type": "Answer", "text": "Luôn truyền biến max_steps (ví dụ tối đa 6 vòng) và cấu hình timeout cho mỗi lượt gọi API. Nếu chạm giới hạn mà chưa xong, dừng vòng lặp và trả về thông báo lịch sự cho người dùng."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Agents</nav>
+<header class="article-head"><span class="kicker">Agents</span><h1>Lập trình AI Agent bằng Python từ số 0: Vòng lặp Tool Calling ra sản phẩm chạy thật</h1>
+<p class="lede">Hướng dẫn viết code AI Agent bằng Python không dùng thư viện rườm rà: tự dựng vòng lặp Tool Calling với OpenAI SDK, đóng gói API bằng FastAPI và giao diện web dùng ngay.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-05">5/12/2026</time></span><span>Cập nhật <time datetime="2026-12-05">5/12/2026</time></span><span>13 phút đọc</span></div></header>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#tai-sao-python-thuan">Tại sao nên tự dựng vòng lặp Agent trước khi dùng Framework?</a></li><li><a href="#khoi-tao-du-an">Bước 1. Tạo cấu trúc dự án và cài đặt thư viện</a></li><li><a href="#code-agent">Bước 2. Viết lõi AI Agent và 3 công cụ thật trong agent.py</a></li><li><a href="#dong-goi-web">Bước 3. Đóng gói API FastAPI và Giao diện web dùng ngay</a></li><li><a href="#chay-thu">Bước 4. Khởi chạy và kiểm thử chuỗi nhiều Tool cùng lúc</a></li><li><a href="#nang-cap-that">Nâng cấp từ bản chạy trên máy lên sản phẩm phục vụ khách thật</a></li></ol></nav>
+<article class="prose">
+<p>Các công cụ kéo thả rất nhanh cho bản thử nghiệm, nhưng khi cần tích hợp sâu vào hệ thống bán hàng, tùy biến giao diện riêng và kiểm soát từng đồng API, <strong>viết AI Agent bằng Python</strong> là con đường bền vững nhất. Tin vui là bạn không cần cài framework cồng kềnh: chỉ với khoảng <strong>100 dòng Python sạch sẽ</strong> và FastAPI, bạn sẽ tự tay làm ra một ứng dụng web trợ lý đặt hàng chạy thật ngay trên máy.</p>
+
+<h2 id="tai-sao-python-thuan">Tại sao nên tự dựng vòng lặp Agent trước khi dùng Framework?</h2>
+<p>Thực chất phía sau mọi nền tảng agent nổi tiếng đều chỉ là một vòng lặp <code>for</code> đơn giản: gửi tin nhắn kèm danh sách hàm cho mô hình &rarr; nếu mô hình trả về yêu cầu gọi hàm (<code>function_call</code>) thì Python chạy hàm đó rồi nhét kết quả vào lại lịch sử &rarr; lặp cho đến khi mô hình trả lời bằng văn bản cuối cùng.</p>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 438" role="img" aria-label="Vòng lặp Tool Calling của dịch vụ AI Agent viết bằng Python" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-python-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="12" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="43.0" r="17" class="dot "/><text x="52" y="48.0" class="t num " text-anchor="middle">1</text><text x="86" y="39" class="t " text-anchor="start">API POST /chat nhận câu hỏi</text><text x="86" y="59" class="s " text-anchor="start">FastAPI kiểm tra đầu vào và gắn mã phiên</text><rect x="20" y="100" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="131.0" r="17" class="dot "/><text x="52" y="136.0" class="t num " text-anchor="middle">2</text><text x="86" y="127" class="t " text-anchor="start">Gửi messages + danh sách Tools</text><text x="86" y="147" class="s " text-anchor="start">Khai báo JSON Schema rõ tham số cho mô hình</text><path d="M255.0 76 L255.0 97" class="arr" marker-end="url(#ah-python-loop)"/><rect x="20" y="188" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="219.0" r="17" class="dot a"/><text x="52" y="224.0" class="t num a" text-anchor="middle">3</text><text x="86" y="215" class="t a" text-anchor="start">Mô hình quyết định gọi hàm</text><text x="86" y="235" class="s a" text-anchor="start">Trả về tool_call hoặc câu trả lời cuối</text><path d="M255.0 164 L255.0 185" class="arr" marker-end="url(#ah-python-loop)"/><rect x="20" y="276" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="307.0" r="17" class="dot "/><text x="52" y="312.0" class="t num " text-anchor="middle">4</text><text x="86" y="303" class="t " text-anchor="start">Python chạy hàm thực tế</text><text x="86" y="323" class="s " text-anchor="start">Tra tồn kho, tính phí ship, tạo đơn nháp</text><path d="M255.0 252 L255.0 273" class="arr" marker-end="url(#ah-python-loop)"/><rect x="20" y="364" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="395.0" r="17" class="dot "/><text x="52" y="400.0" class="t num " text-anchor="middle">5</text><text x="86" y="391" class="t " text-anchor="start">Trả JSON về giao diện web</text><text x="86" y="411" class="s " text-anchor="start">Dừng an toàn khi xong hoặc chạm MAX_STEPS</text><path d="M255.0 340 L255.0 361" class="arr" marker-end="url(#ah-python-loop)"/><path d="M490 307.0 L524 307.0 L524 131.0 L492 131.0" class="arr dash" marker-end="url(#ah-python-loop)"/><text transform="translate(540 219.0) rotate(-90)" class="s" text-anchor="middle">lặp lại</text></svg><figcaption>Vòng lặp Tool Calling hoàn chỉnh của dịch vụ AI Agent Python đóng gói qua FastAPI.</figcaption></figure>
+
+<h2 id="khoi-tao-du-an">Bước 1. Tạo cấu trúc dự án và cài đặt thư viện</h2>
+<p>Tạo một thư mục mới tên <code>order-agent</code> gồm đúng 5 tệp sau:</p>
+
+<pre>order-agent/
+├── .env
+├── requirements.txt
+├── agent.py
+├── app.py
+└── static/
+    └── index.html</pre>
+
+<p>Mở Terminal tại thư mục <code>order-agent</code> và chạy các lệnh sau để tạo môi trường ảo và cài 4 thư viện cần thiết:</p>
+
+<pre>python3 -m venv .venv
+source .venv/bin/activate   # Trên Windows dùng: .venv\Scripts\activate
+pip install openai fastapi uvicorn python-dotenv</pre>
+
+<p>Tạo tệp <code>.env</code> chứa khóa API của bạn (tuyệt đối không đẩy tệp này lên GitHub):</p>
+<pre>OPENAI_API_KEY=sk-proj-dien-khoa-cua-ban-vao-day</pre>
+
+<h2 id="code-agent">Bước 2. Viết lõi AI Agent và 3 công cụ thật trong agent.py</h2>
+<p>Chúng ta sẽ xây dựng <strong>Trợ lý Kiểm kho, Tính phí vận chuyển &amp; Lập phiếu đặt hàng nháp</strong>. Ba hàm nghiệp vụ nằm ngay trong Python, còn OpenAI SDK dùng <strong>Responses API</strong> để mô hình tự chọn gọi hàm theo ngữ cảnh. Chép toàn bộ mã nguồn sau vào <code>agent.py</code>:</p>
+
+<pre>import json
+from datetime import datetime
+from pathlib import Path
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+client = OpenAI()
+MODEL = "gpt-4o-mini"
+
+# Kho mẫu thực tế (trong sản phẩm thật bạn thay bằng truy vấn SQLite/PostgreSQL)
+KHO_HANG = {
+    "TN-02": {"ten": "Tai nghe chống ồn Pro X2", "gia": 1490000, "ton": 8, "kg": 0.4},
+    "BP-01": {"ten": "Bàn phím cơ không dây K8", "gia": 1850000, "ton": 2, "kg": 1.1},
+    "CH-05": {"ten": "Chuột công thái học M5", "gia": 790000, "ton": 0, "kg": 0.2},
+}
+
+SYSTEM_PROMPT = """Bạn là trợ lý hỗ trợ đặt hàng của cửa hàng thiết bị công nghệ.
+Quy tắc bắt buộc:
+- Luôn gọi công cụ tra_ton_kho trước khi báo giá hay xác nhận còn hàng.
+- Nếu khách hỏi phí giao hàng, gọi tinh_phi_van_chuyen dựa trên khối lượng sản phẩm.
+- Chỉ gọi tao_don_nhap khi đã có đủ: tên khách, số điện thoại, mã sản phẩm và số lượng hợp lệ.
+- Không tự bịa mã sản phẩm hay giảm giá. Trả lời tiếng Việt ngắn gọn, rõ ràng."""
+
+
+def tra_ton_kho(ma_sp: str) -&gt; dict:
+    sp = KHO_HANG.get(ma_sp.strip().upper())
+    if not sp:
+        return {"tim_thay": False, "thong_bao": f"Không có mã {ma_sp}. Các mã hiện có: TN-02, BP-01, CH-05."}
+    return {"tim_thay": True, "ma_sp": ma_sp.upper(), **sp}
+
+
+def tinh_phi_van_chuyen(tinh_thanh: str, khoi_luong_kg: float) -&gt; dict:
+    tinh = tinh_thanh.lower()
+    phi_co_ban = 22000 if ("hồ chí minh" in tinh or "hà nội" in tinh) else 35000
+    phu_phi = max(0, round((khoi_luong_kg - 0.5) * 10000))
+    return {"tinh_thanh": tinh_thanh, "phi_ship": phi_co_ban + phu_phi, "du_kien_ngay": "1-3 ngày"}
+
+
+def tao_don_nhap(ten_khach: str, sdt: str, ma_sp: str, so_luong: int) -&gt; dict:
+    ma = ma_sp.strip().upper()
+    sp = KHO_HANG.get(ma)
+    if not sp:
+        return {"thanh_cong": False, "ly_do": "Mã sản phẩm không tồn tại."}
+    if so_luong &lt;= 0 or sp["ton"] &lt; so_luong:
+        return {"thanh_cong": False, "ly_do": f"Kho chỉ còn {sp['ton']} sản phẩm {ma}."}
+
+    don = {
+        "thoi_gian": datetime.now().isoformat(timespec="seconds"),
+        "ten_khach": ten_khach.strip(),
+        "sdt": sdt.strip(),
+        "ma_sp": ma,
+        "so_luong": so_luong,
+        "tam_tinh": sp["gia"] * so_luong,
+        "trang_thai": "cho_nhan_vien_xac_nhan",
+    }
+    with Path("don_nhap.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(don, ensure_ascii=False) + "\n")
+    return {"thanh_cong": True, "don_nhap": don}
+
+
+TOOL_MAP = {
+    "tra_ton_kho": tra_ton_kho,
+    "tinh_phi_van_chuyen": tinh_phi_van_chuyen,
+    "tao_don_nhap": tao_don_nhap,
+}
+
+TOOLS = [
+    {
+        "type": "function",
+        "name": "tra_ton_kho",
+        "description": "Tra cứu tên, đơn giá, số lượng tồn kho và khối lượng theo mã sản phẩm.",
+        "parameters": {
+            "type": "object",
+            "properties": {"ma_sp": {"type": "string", "description": "Mã sản phẩm, ví dụ TN-02"}},
+            "required": ["ma_sp"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "type": "function",
+        "name": "tinh_phi_van_chuyen",
+        "description": "Tính phí vận chuyển theo tỉnh thành và tổng khối lượng đơn hàng (kg).",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "tinh_thanh": {"type": "string"},
+                "khoi_luong_kg": {"type": "number"},
+            },
+            "required": ["tinh_thanh", "khoi_luong_kg"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "type": "function",
+        "name": "tao_don_nhap",
+        "description": "Lưu đơn đặt hàng nháp vào hệ thống để nhân viên gọi xác nhận với khách.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "ten_khach": {"type": "string"},
+                "sdt": {"type": "string"},
+                "ma_sp": {"type": "string"},
+                "so_luong": {"type": "integer"},
+            },
+            "required": ["ten_khach", "sdt", "ma_sp", "so_luong"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+]
+
+
+def run_agent(history: list[dict], max_steps: int = 6) -&gt; dict:
+    items = list(history)
+    tool_logs = []
+    for _ in range(max_steps):
+        res = client.responses.create(
+            model=MODEL,
+            instructions=SYSTEM_PROMPT,
+            input=items,
+            tools=TOOLS,
+            temperature=0.2,
+        )
+        items.extend(res.output)
+        calls = [o for o in res.output if o.type == "function_call"]
+        if not calls:
+            return {"reply": res.output_text, "tools_used": tool_logs}
+
+        for call in calls:
+            fn = TOOL_MAP.get(call.name)
+            args = json.loads(call.arguments)
+            result = fn(**args) if fn else {"error": f"Không có công cụ {call.name}"}
+            tool_logs.append({"tool": call.name, "args": args, "result": result})
+            items.append({
+                "type": "function_call_output",
+                "call_id": call.call_id,
+                "output": json.dumps(result, ensure_ascii=False),
+            })
+
+    return {"reply": "Yêu cầu vượt quá số bước xử lý cho phép, bạn hãy chia nhỏ câu hỏi nhé.", "tools_used": tool_logs}
+</pre>
+
+<h2 id="dong-goi-web">Bước 3. Đóng gói API FastAPI và Giao diện web dùng ngay</h2>
+<p>Tạo tệp <code>app.py</code> để mở API chat và phục vụ giao diện web tại cổng 8000:</p>
+
+<pre>from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from agent import run_agent
+
+app = FastAPI(title="Order AI Agent")
+SESSIONS: dict[str, list[dict]] = {}
+
+
+class ChatReq(BaseModel):
+    session_id: str
+    message: str
+
+
+@app.get("/")
+def home():
+    return FileResponse("static/index.html")
+
+
+@app.post("/api/chat")
+def chat(req: ChatReq):
+    history = SESSIONS.setdefault(req.session_id, [])
+    history.append({"role": "user", "content": req.message})
+    out = run_agent(history)
+    history.append({"role": "assistant", "content": out["reply"]})
+    # Giữ tối đa 16 lượt gần nhất để tiết kiệm token
+    SESSIONS[req.session_id] = history[-16:]
+    return out
+</pre>
+
+<p>Tiếp theo tạo <code>static/index.html</code> — một giao diện chat gọn nhẹ hiển thị cả câu trả lời lẫn danh sách công cụ mà Agent vừa âm thầm gọi:</p>
+
+<pre>&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Trợ lý Đặt hàng AI Agent&lt;/title&gt;
+&lt;style&gt;
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;background:#f6f8fc}
+  #log{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:16px;min-height:340px;overflow:auto}
+  .msg{margin:10px 0;padding:10px 14px;border-radius:10px;white-space:pre-wrap}
+  .u{background:#1c3d6e;color:#fff;margin-left:18%}.a{background:#eef3fb;margin-right:10%}
+  .tools{font-size:12px;color:#2f6bd0;margin-top:6px}
+  form{display:flex;gap:8px;margin-top:12px}input{flex:1;padding:11px;border-radius:10px;border:1px solid #cbd5e1}
+  button{padding:11px 18px;border:0;border-radius:10px;background:#1c3d6e;color:#fff;font-weight:700;cursor:pointer}
+&lt;/style&gt;
+&lt;h2&gt;Trợ lý Đặt hàng AI Agent (Python + FastAPI)&lt;/h2&gt;
+&lt;div id="log"&gt;&lt;/div&gt;
+&lt;form id="f"&gt;&lt;input id="q" placeholder="Hỏi tồn kho mã TN-02, phí ship đi Đà Nẵng..." required&gt;&lt;button&gt;Gửi&lt;/button&gt;&lt;/form&gt;
+&lt;script&gt;
+const sid='web-'+Math.random().toString(36).slice(2), log=document.getElementById('log'), q=document.getElementById('q');
+function add(cls,text,tools){
+  const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text;
+  if(tools&amp;&amp;tools.length){const t=document.createElement('div');t.className='tools';t.textContent='Tool đã gọi: '+tools.map(x=&gt;x.tool).join(' → ');d.appendChild(t);}
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+document.getElementById('f').onsubmit=async(e)=&gt;{
+  e.preventDefault(); const msg=q.value.trim(); if(!msg)return; q.value=''; add('u',msg);
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,message:msg})});
+  const data=await r.json(); add('a',data.reply,data.tools_used);
+};
+&lt;/script&gt;
+&lt;/html&gt;</pre>
+
+<h2 id="chay-thu">Bước 4. Khởi chạy và kiểm thử chuỗi nhiều Tool cùng lúc</h2>
+<p>Chạy máy chủ FastAPI ngay tại Terminal:</p>
+<pre>uvicorn app:app --reload --port 8000</pre>
+<p>Mở trình duyệt tại <code>http://localhost:8000</code> và thử gõ một câu hỏi gộp nhiều yêu cầu cùng lúc:</p>
+<blockquote><em>"Kiểm tra giúp mình tai nghe mã TN-02 còn đủ 3 cái không, tính luôn phí ship đi Đà Nẵng và tạo giúp mình đơn nháp tên Minh, SĐT 0909123456 nhé."</em></blockquote>
+<p>Bạn sẽ thấy ngay dưới câu trả lời dòng nhật ký: <code>Tool đã gọi: tra_ton_kho → tinh_phi_van_chuyen → tao_don_nhap</code>, đồng thời tệp <code>don_nhap.jsonl</code> vừa được ghi thêm một dòng JSON hoàn chỉnh sẵn sàng chuyển cho bộ phận kho xử lý.</p>
+
+<h2 id="nang-cap-that">Nâng cấp từ bản chạy trên máy lên sản phẩm phục vụ khách thật</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Hạng mục</th><th>Trong bài mẫu</th><th>Khi chạy thật trên VPS/Cloud</th></tr></thead>
+<tbody>
+<tr><td>Lưu phiên hội thoại</td><td>Biến từ điển <code>SESSIONS</code> trong RAM</td><td>Lưu vào Redis hoặc PostgreSQL để không mất khi khởi động lại server</td></tr>
+<tr><td>Dữ liệu kho &amp; đơn</td><td>Dict tĩnh + tệp <code>.jsonl</code></td><td>Kết nối cơ sở dữ liệu SQLite / PostgreSQL hoặc API phần mềm bán hàng</td></tr>
+<tr><td>Giới hạn &amp; bảo mật</td><td>Mở công khai cổng 8000</td><td>Đặt sau Nginx HTTPS, thêm giới hạn tốc độ (rate limit) theo IP và timeout 20 giây</td></tr>
+<tr><td>Hiển thị phản hồi</td><td>Chờ xong toàn bộ mới trả về</td><td>Dùng Server-Sent Events (SSE) truyền từng chữ để người dùng thấy phản hồi tức thì</td></tr>
+</tbody>
+</table></div>
+
+<p>Để mở rộng sản phẩm này kết nối với nhiều nguồn dữ liệu nội bộ qua chuẩn chung, xem tiếp <a href="/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/">hướng dẫn tự viết MCP Server bằng Python</a> và <a href="/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat/">cẩm nang kiểm thử &amp; vận hành AI Agent trên Production</a>.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Tại sao nên tự viết AI Agent bằng Python thuần thay vì dùng ngay LangChain hay CrewAI?</summary><p>Vòng lặp cốt lõi của một AI Agent chỉ dài khoảng 40–60 dòng code Python. Tự viết bằng SDK chính thức giúp bạn hiểu rõ từng request gửi lên mô hình, dễ gỡ lỗi, kiểm soát được chi phí và không bị kẹt khi thư viện bên ngoài thay đổi phiên bản.</p></details><details><summary>Cần cài đặt những gì để chạy được dự án Python AI Agent trong bài này?</summary><p>Bạn chỉ cần Python 3.10 trở lên, một tài khoản có OpenAI API Key và 4 thư viện gọn nhẹ: openai, fastapi, uvicorn và python-dotenv.</p></details><details><summary>Mô hình AI có tự ý sửa dữ liệu tồn kho khi dùng Tool Calling không?</summary><p>Không, nếu bạn không cấp hàm sửa tồn kho. Mô hình AI chỉ gửi về tên hàm và tham số dạng chữ; chính đoạn code Python của bạn mới là nơi kiểm tra tham số rồi mới thực thi hành động thật.</p></details><details><summary>Làm sao giữ an toàn để Agent không chạy vòng lặp vô tận làm tốn tiền API?</summary><p>Luôn truyền biến max_steps (ví dụ tối đa 6 vòng) và cấu hình timeout cho mỗi lượt gọi API. Nếu chạm giới hạn mà chưa xong, dừng vòng lặp và trả về thông báo lịch sự cho người dùng.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat/"><small>Agents</small><strong>Đưa AI Agent từ bản thử nghiệm ra sản phẩm thật: Kiểm thử, tính chi phí và vận hành</strong></a><a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/"><small>Agents</small><strong>Cách tạo AI Agent đầu tiên từ A đến Z cho người mới</strong></a><a href="/tu-dong-hoa-quy-trinh-cong-viec-bang-ai-agent/"><small>Automation</small><strong>Tự động hóa quy trình công việc bằng AI Agent: từ tác vụ lặp lại đến luồng tự động</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>
