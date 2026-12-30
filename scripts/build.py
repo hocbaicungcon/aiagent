@@ -20,7 +20,7 @@ CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 SITE = "https://aiagent.vn"
 SITE_NAME = "AI Agent Việt Nam"
-SITE_UPDATED = "2026-12-05"
+SITE_UPDATED = "2026-12-30"
 PHONE_LABEL = "Liên hệ Mr Phương · 0375 839 806"
 
 ORDER = [
@@ -44,6 +44,7 @@ ORDER = [
     "tai-lieu-cua-google-gemini-the-art-of-the-prompt",
     "prompt-engineering-claude-a-z-huong-dan-toan-dien-tu-anthropic",
     "prompt-phuc-che-anh-cu-bang-chatgpt",
+    "ai-prompt-them-chat-lieu-cho-hinh-anh",
     "50-phong-cach-tao-hinh-voi-chatgpt-plus",
     "trinh-tao-anh-dreamina-ai-la-gi",
     "mau-prompt-tao-xe-bien-hinh-transformer",
@@ -82,6 +83,7 @@ CLUSTERS = {
     },
     "visual": {
         "prompt-phuc-che-anh-cu-bang-chatgpt",
+        "ai-prompt-them-chat-lieu-cho-hinh-anh",
         "50-phong-cach-tao-hinh-voi-chatgpt-plus",
         "trinh-tao-anh-dreamina-ai-la-gi",
         "mau-prompt-tao-xe-bien-hinh-transformer",
@@ -109,7 +111,6 @@ REDIRECTS = {
     "page/3": "/bai-viet/",
     "page/4": "/bai-viet/",
     "page/17": "/bai-viet/",
-    "ai-prompt-them-chat-lieu-cho-hinh-anh": "/50-phong-cach-tao-hinh-voi-chatgpt-plus/",
     "cach-tao-avatar-bang-ai": "/50-phong-cach-tao-hinh-voi-chatgpt-plus/",
     "huong-dan-prompt-tao-anh-ngoi-nha-bup-be-tu-hinh-anh-cua-ban-bang-chatgpt": "/50-phong-cach-tao-hinh-voi-chatgpt-plus/",
     "huong-dan-prompt-tao-anh-hop-do-choi-figure-tu-hinh-anh-cua-ban-bang-chatgpt": "/50-phong-cach-tao-hinh-voi-chatgpt-plus/",

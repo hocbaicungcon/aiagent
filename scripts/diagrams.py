@@ -480,6 +480,21 @@ def f_prod_stack():
     )
 
 
+def f_chat_lieu_anh():
+    return vflow(
+        "chat-lieu-anh",
+        "Công thức 5 lớp của prompt chất liệu hình ảnh",
+        [
+            ("Chủ thể", "Đối tượng chính, hình dáng và bối cảnh"),
+            ("Chất liệu chính", "Gỗ sồi, thép xước, gốm men rạn, vải lanh"),
+            ("Chi tiết bề mặt", "Vân, vết xước nhẹ, độ nhám, độ mờ hoặc bóng"),
+            ("Ánh sáng & phản xạ", "Ánh sáng xiên, phản xạ mềm, bóng đổ nổi khối"),
+            ("Góc chụp & phong cách", "Cận cảnh macro, ống kính 85mm, nền tối giản"),
+        ],
+        accent={1, 2},
+    )
+
+
 FIGS = {
     "vong-lap": f_vong_lap, "chatbot-agent": f_chatbot_agent, "mcp-kien-truc": f_mcp_kien_truc, "mcp-mxn": f_mcp_mxn,
     "luong-tu-dong": f_luong_tu_dong, "luong-email": f_luong_email, "bay-buoc": f_bay_buoc, "cay-quyet-dinh": f_cay_quyet_dinh,
@@ -491,6 +506,7 @@ FIGS = {
     "gpt-oss": f_gpt_oss, "transformer": f_transformer,
     "n8n-agent": f_n8n_agent, "dify-rag": f_dify_rag, "python-loop": f_python_loop,
     "mcp-stdio": f_mcp_stdio, "multi-agent": f_multi_agent, "prod-stack": f_prod_stack,
+    "chat-lieu-anh": f_chat_lieu_anh,
 }
 
 

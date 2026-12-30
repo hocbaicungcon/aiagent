@@ -1,0 +1,68 @@
+slug: ai-prompt-them-chat-lieu-cho-hinh-anh
+title: AI Prompt thêm chất liệu cho hình ảnh: công thức, từ khóa và mẫu dùng ngay
+description: Cách viết prompt thêm chất liệu (texture, material) cho ảnh AI bằng ChatGPT, Midjourney để ảnh có chiều sâu và bớt giả nhựa. Kèm bảng từ khóa và mẫu prompt.
+category: Tutorials
+keyword: ai prompt thêm chất liệu cho hình ảnh, prompt chất liệu ảnh ai, từ khóa texture prompt, tạo ảnh ai chân thực
+published: 2026-12-30
+updated: 2026-12-30
+read: 8
+faq: Vì sao ảnh tạo bằng AI thường trông bóng loáng và giả nhựa? || Do mô hình có xu hướng làm mịn bề mặt nếu bạn không chỉ rõ vật liệu và khuyết điểm tự nhiên. Thêm mô tả chất liệu cụ thể như độ nhám, thớ gỗ, vết xước nhẹ và hướng ánh sáng sẽ giúp bề mặt trông thật hơn.
+faq: Nên viết từ khóa chất liệu bằng tiếng Việt hay tiếng Anh? || ChatGPT hiểu tốt tiếng Việt, nhưng với một số công cụ tạo ảnh chuyên biệt (Midjourney, Flux, Stable Diffusion), dùng từ khóa vật liệu tiếng Anh hoặc kết hợp song ngữ thường cho kết cấu bề mặt chính xác hơn.
+faq: Có nên gộp nhiều chất liệu lạ trong cùng một prompt không? || Không nên. Quá 2–3 chất liệu tương phản trong một khung hình dễ khiến AI trộn lẫn bề mặt hoặc tạo vật thể thiếu tự nhiên. Hãy chọn một chất liệu chủ đạo và một chất liệu phụ làm nền.
+faq: Làm sao áp dụng chất liệu vào ảnh có sẵn bằng ChatGPT? || Tải ảnh lên và yêu cầu giữ nguyên bố cục, hình dáng chủ thể, chỉ thay đổi bề mặt sang chất liệu bạn muốn kèm mô tả ánh sáng phù hợp.
+
+<p><strong>AI Prompt thêm chất liệu cho hình ảnh</strong> là kỹ thuật mô tả rõ vật liệu, độ nhám, phản xạ ánh sáng và dấu vết tự nhiên lên bề mặt vật thể trong câu lệnh tạo ảnh. Chỉ cần thêm đúng 1–2 cụm từ về chất liệu, bức ảnh tạo bằng ChatGPT, Midjourney hay Gemini sẽ thoát khỏi cảm giác bóng mượt như nhựa và có chiều sâu thị giác rõ rệt.</p>
+
+<h2 id="vi-sao-can-chat-lieu">Vì sao ảnh AI hay bị "giả" nếu thiếu mô tả chất liệu?</h2>
+<p>Khi bạn chỉ viết <em>"một chiếc cốc trên bàn gỗ"</em>, mô hình tạo ảnh phải tự đoán chiếc cốc làm bằng sứ bóng, thủy tinh hay nhựa, và mặt bàn là gỗ công nghiệp phẳng hay gỗ sồi lâu năm. Để an toàn, AI thường chọn bề mặt trơn láng nhất — kết quả là ảnh sạch nhưng thiếu sức sống.</p>
+<p>Ngược lại, mắt người nhận ra độ chân thực qua các chi tiết vi mô: thớ vải dệt, vết xước mảnh trên kim loại, lớp men gốm hơi rạn hay hạt nhiễu nhẹ của giấy mỹ thuật. Đó là lý do chất liệu (material &amp; texture) quan trọng không kém bố cục hay <a href="/50-phong-cach-tao-hinh-voi-chatgpt-plus/">phong cách tạo hình</a>.</p>
+
+<h2 id="cong-thuc-prompt">Công thức 5 lớp viết prompt thêm chất liệu</h2>
+<p>Để kiểm soát kết cấu bề mặt ổn định qua nhiều lần tạo ảnh, bạn có thể ghép prompt theo năm lớp từ tổng thể đến chi tiết:</p>
+
+{{fig:chat-lieu-anh|Công thức 5 lớp giúp mô tả chất liệu rõ ràng, đi kèm ánh sáng để bề mặt nổi khối tự nhiên.}}
+
+<ol>
+<li><strong>Chủ thể:</strong> vật thể hoặc nhân vật chính, dáng đứng, vị trí trong khung hình.</li>
+<li><strong>Chất liệu chính:</strong> gọi tên vật liệu cụ thể thay vì nói chung chung (ví dụ: <em>gốm đất nung thô</em> thay vì <em>đồ gốm</em>).</li>
+<li><strong>Chi tiết bề mặt:</strong> mô tả độ nhám, lỗ rỗ, đường vân, vết sờn nhẹ hoặc lớp phủ (mờ, bán bóng, tráng men).</li>
+<li><strong>Ánh sáng &amp; phản xạ:</strong> ánh sáng quyết định chất liệu có "lên khối" hay không. Vật liệu nhám hợp ánh sáng xiên từ bên hông; kim loại và thủy tinh cần nguồn sáng mềm có vùng phản chiếu rõ.</li>
+<li><strong>Góc chụp &amp; phong cách:</strong> cận cảnh macro để thấy rõ sợi vải, hay ảnh sản phẩm studio nền tối giản.</li>
+</ol>
+<div class="callout"><p><strong>Mẹo quan trọng:</strong> đừng quên cặp đôi <em>chất liệu + ánh sáng</em>. Một bề mặt gỗ sần hoặc vải bố nếu chiếu sáng phẳng từ phía trước sẽ mất gần hết độ nổi khối.</p></div>
+
+<h2 id="bang-tu-khoa">Bảng từ khóa chất liệu ảnh AI thông dụng (Việt – Anh)</h2>
+<p>Bảng dưới đây tổng hợp các nhóm chất liệu dễ dùng nhất cho sản phẩm, kiến trúc và đồ họa. Bạn có thể chép cụm tiếng Việt cho ChatGPT hoặc cụm tiếng Anh cho các trình tạo ảnh quốc tế:</p>
+<table>
+<thead><tr><th>Nhóm chất liệu</th><th>Mô tả tiếng Việt gợi ý</th><th>Từ khóa tiếng Anh tham khảo</th></tr></thead>
+<tbody>
+<tr><td>Kim loại</td><td>Thép xước mờ, đồng cũ ngả màu, nhôm phay xước nhẹ</td><td><code>brushed stainless steel, aged brass patina, anodized matte aluminum</code></td></tr>
+<tr><td>Gỗ &amp; đá</td><td>Gỗ óc chó vân nổi, đá travertine xốp lỗ nhỏ, bê tông mài</td><td><code>natural walnut wood grain, porous travertine stone, raw concrete texture</code></td></tr>
+<tr><td>Vải &amp; da</td><td>Vải lanh thô dệt nổi sợi, da bò sáp có nếp nhăn, len đan dày</td><td><code>coarse woven linen, distressed pull-up leather, chunky knit wool</code></td></tr>
+<tr><td>Thủy tinh &amp; nước</td><td>Kính mờ phun cát, pha lê khúc xạ, giọt nước đọng li ti</td><td><code>frosted glass, refracting crystal, fine condensation droplets</code></td></tr>
+<tr><td>Giấy &amp; thủ công</td><td>Giấy mỹ thuật có sớ cotton, gốm men rạn, đất sét nặn tay</td><td><code>heavy cotton paper grain, crackle glaze ceramic, hand-sculpted clay</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="mau-prompt">4 mẫu prompt thêm chất liệu dùng ngay</h2>
+
+<h3>1. Ảnh sản phẩm thương mại có chiều sâu vật liệu</h3>
+<pre>Chụp cận cảnh một chai nước hoa bằng thủy tinh mờ phun cát đặt trên khối đá travertine thô có nhiều lỗ rỗ tự nhiên. Nắp chai bằng đồng phay xước mờ, có ánh kim dịu. Ánh sáng nắng chiều chiếu xiên từ bên phải tạo bóng đổ mềm và vệt sáng xuyên qua thân chai thủy tinh. Phong cách chụp ảnh sản phẩm tối giản, độ sâu trường ảnh vừa phải, giữ nguyên kết cấu bề mặt tự nhiên, không làm mịn quá mức.</pre>
+
+<h3>2. Nội thất và kiến trúc ấm áp, không bị "render cứng"</h3>
+<pre>Góc phòng khách tối giản buổi sáng: ghế sofa bọc vải lanh màu be dệt nổi sợi thô, bàn trà bằng gỗ sồi tự nhiên thấy rõ đường vân và mắt gỗ nhỏ, tường sơn hiệu ứng vữa khoáng mờ nhẹ. Ánh nắng qua rèm vải mỏng làm nổi bật từng nếp vải và kết cấu tường. Chụp bằng ống kính 35mm, màu sắc trung thực, giàu chất liệu xúc giác.</pre>
+
+<h3>3. Thời trang và phụ kiện tập trung vào chất vải</h3>
+<pre>Ảnh chụp cận cảnh chiếc túi xách đeo chéo bằng da bò sáp màu nâu trầm, thấy rõ vân da tự nhiên, đường chỉ khâu tay sáp dày và khóa kim loại đồng xước nhẹ. Đặt túi trên nền vải bố thô màu xám nhạt. Ánh sáng studio mềm từ góc 45 độ, tập trung sắc nét vào bề mặt da và đường may.</pre>
+
+<h3>4. Đổi chất liệu cho ảnh có sẵn trong ChatGPT</h3>
+<p>Khi bạn đã có một bức ảnh gốc và chỉ muốn biến đổi chất liệu (ví dụ đổi logo phẳng thành kim loại nổi hoặc gốm), hãy tải ảnh lên và dùng mẫu sau:</p>
+<pre>Giữ nguyên bố cục, hình dáng và tỷ lệ của vật thể trong ảnh gốc. Chuyển toàn bộ bề mặt vật thể sang chất liệu gốm men rạn màu trắng ngà, có độ bóng nhẹ ở viền và vết rạn mảnh tự nhiên. Chiếu sáng xiên dịu từ góc trên bên trái để làm nổi rõ độ dày và kết cấu men gốm trên nền tối giản.</pre>
+<p>Nếu bạn muốn áp dụng chất liệu chính xác hơn cho từng vùng trong quy trình tự động, có thể chuyển cấu trúc 5 lớp này thành định dạng khóa–giá trị theo bài <a href="/json-prompt-la-gi/">JSON Prompt là gì</a>.</p>
+
+<h2 id="loi-thuong-gap">Lỗi thường gặp khiến chất liệu bị rối hoặc giả</h2>
+<ul>
+<li><strong>Dùng từ chung chung như "siêu thực, 8K, cực đẹp":</strong> những từ này không mô tả bề mặt cụ thể. Thay bằng tên vật liệu và độ nhám thật sẽ hiệu quả hơn nhiều.</li>
+<li><strong>Nhồi quá nhiều chất liệu đối chọi:</strong> yêu cầu một vật vừa có <em>"vân gỗ, ánh kim, phủ pha lê và bọc nhung"</em> khiến AI ghép bề mặt hỗn loạn.</li>
+<li><strong>Quên kiểm tra khi phục hồi ảnh cũ:</strong> với ảnh chân dung gia đình, không nên thêm bộ lọc chất liệu mạnh lên da mặt vì dễ làm biến dạng nét người thật. Hãy xem hướng dẫn giữ tự nhiên tại bài <a href="/prompt-phuc-che-anh-cu-bang-chatgpt/">prompt phục chế ảnh cũ bằng ChatGPT</a>.</li>
+</ul>

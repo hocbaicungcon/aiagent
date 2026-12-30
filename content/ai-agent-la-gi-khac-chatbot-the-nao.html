@@ -2,11 +2,12 @@ slug: ai-agent-la-gi-khac-chatbot-the-nao
 title: AI Agent là gì? Khác chatbot thông thường ở điểm nào? (Có ví dụ & bảng so sánh)
 description: Giải thích rõ AI Agent (tác nhân AI) là gì, khác chatbot thông thường ở 4 điểm cốt lõi nào (lập kế hoạch, dùng công cụ, tự hành động, ghi nhớ) kèm ví dụ thực tế dễ hiểu.
 category: Learn
-keyword: ai agent là gì, ai agent khác chatbot thông thường ở điểm nào, ai agent tiếng việt
+keyword: ai agent là gì, ai agent khác chatbot thông thường ở điểm nào, ai agent tiếng việt, agentic ai là gì, ai agent khác gì chatbot
 published: 2026-10-22
-updated: 2026-12-02
-read: 8
+updated: 2026-12-30
+read: 9
 faq: AI Agent tiếng Việt gọi là gì? || Thường gọi là "tác nhân AI" hoặc "trợ lý AI tự chủ". Trong thực tế người Việt vẫn dùng nguyên từ AI Agent.
+faq: Agentic AI là gì, có khác AI Agent không? || Agentic AI chỉ hướng tiếp cận hoặc hệ thống AI có khả năng tự chủ lập kế hoạch và hành động nhiều bước, còn AI Agent là một thực thể tác nhân cụ thể thực hiện công việc đó. Trong giao tiếp thông thường hai cụm từ này hay được dùng gần nghĩa.
 faq: AI Agent có phải là ChatGPT không? || Không hoàn toàn. ChatGPT là một ứng dụng trò chuyện xây trên mô hình ngôn ngữ lớn. Một AI Agent dùng mô hình ngôn ngữ làm "bộ não" nhưng bổ sung khả năng lập kế hoạch, gọi công cụ và thực hiện hành động. Một số sản phẩm như ChatGPT cũng có chế độ agent.
 faq: Muốn làm AI Agent có cần biết lập trình không? || Không bắt buộc. Có các nền tảng kéo thả cho phép dựng agent đơn giản mà không cần code. Tuy nhiên hiểu logic quy trình và biết đọc dữ liệu vẫn rất cần thiết.
 faq: AI Agent có thể sai không? || Có. Agent dựa trên mô hình ngôn ngữ nên có thể hiểu sai yêu cầu hoặc thực hiện sai bước. Vì vậy các thao tác quan trọng như gửi tiền, xóa dữ liệu hay gửi email cho khách cần có người duyệt.
@@ -20,12 +21,12 @@ faq: AI Agent có thể sai không? || Có. Agent dựa trên mô hình ngôn ng
 <p>AI Agent làm việc theo tinh thần tương tự. Bạn đưa ra <em>mục tiêu</em>, không phải từng bước. Agent tự chia nhỏ mục tiêu, chọn công cụ phù hợp, thực hiện, kiểm tra kết quả và điều chỉnh.</p>
 
 <h2 id="vong-lap">Một AI Agent hoạt động như thế nào?</h2>
-<p>Hầu hết agent chạy theo một vòng lặp gồm bốn bước:</p>
+<p>Hầu hết agent chạy theo một vòng lặp gồm bốn bước (trong tài liệu kỹ thuật còn gọi là mô hình ReAct hoặc <strong>chu trình TAO: Thought – Action – Observation</strong>, tức Suy nghĩ – Hành động – Quan sát):</p>
 <ol>
-<li><strong>Quan sát:</strong> nhận mục tiêu và ngữ cảnh hiện tại (yêu cầu của bạn, dữ liệu, kết quả bước trước).</li>
-<li><strong>Lập kế hoạch:</strong> mô hình ngôn ngữ suy luận xem bước tiếp theo nên là gì.</li>
-<li><strong>Hành động:</strong> gọi một công cụ, ví dụ tìm kiếm web, đọc tệp, truy vấn cơ sở dữ liệu, gửi yêu cầu API.</li>
-<li><strong>Đánh giá:</strong> xem kết quả có đạt mục tiêu chưa. Nếu chưa, quay lại bước 1 với thông tin mới.</li>
+<li><strong>Quan sát (Observation):</strong> nhận mục tiêu và ngữ cảnh hiện tại (yêu cầu của bạn, dữ liệu, kết quả bước trước).</li>
+<li><strong>Lập kế hoạch (Thought):</strong> mô hình ngôn ngữ suy luận xem bước tiếp theo nên là gì.</li>
+<li><strong>Hành động (Action):</strong> gọi một công cụ, ví dụ tìm kiếm web, đọc tệp, truy vấn cơ sở dữ liệu, gửi yêu cầu API.</li>
+<li><strong>Đánh giá:</strong> xem kết quả vừa quan sát có đạt mục tiêu chưa. Nếu chưa, quay lại vòng suy nghĩ và hành động tiếp với thông tin mới.</li>
 </ol>
 {{fig:vong-lap|Vòng lặp của AI Agent: lặp lại cho đến khi đạt mục tiêu hoặc chạm giới hạn đã đặt.}}
 
@@ -56,6 +57,12 @@ faq: AI Agent có thể sai không? || Có. Agent dựa trên mô hình ngôn ng
 </table>
 <div class="callout"><p><strong>Cách nhớ nhanh:</strong> chatbot <em>nói</em>, agent <em>làm</em>. Chính vì agent có thể làm, bạn cần thiết kế kiểm soát cẩn thận hơn nhiều.</p></div>
 
+<p><strong>Ví dụ minh họa cùng một yêu cầu:</strong> <em>"Kiểm tra các đơn hàng giao trễ tuần này và báo cho khách."</em></p>
+<ul>
+<li><strong>Chatbot truyền thống:</strong> chỉ viết ra một mẫu email xin lỗi chung chung để bạn tự mở phần mềm bán hàng, tự lọc đơn trễ rồi tự gửi từng email.</li>
+<li><strong>AI Agent:</strong> tự truy vấn hệ thống đơn hàng lấy danh sách đơn quá hạn giao, đối chiếu lý do từ đơn vị vận chuyển, soạn sẵn email cá nhân hóa cho từng khách và đưa vào hàng chờ để bạn bấm duyệt.</li>
+</ul>
+
 {{fig:chatbot-agent|Chatbot dừng ở câu trả lời, AI Agent tiếp tục làm cho đến khi xong việc.}}
 
 <h2 id="vi-du">Ví dụ AI Agent trong công việc hằng ngày</h2>
@@ -75,4 +82,4 @@ faq: AI Agent có thể sai không? || Có. Agent dựa trên mô hình ngôn ng
 </ul>
 
 <h2 id="bat-dau">Nên bắt đầu từ đâu?</h2>
-<p>Đừng bắt đầu bằng một hệ thống phức tạp. Chọn <strong>một tác vụ nhỏ, lặp lại, có kết quả kiểm tra được</strong> rồi để agent làm thử với dữ liệu mẫu. Khi đã tin cậy, hãy mở rộng dần. Bạn có thể đọc tiếp <a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/">cách tạo AI Agent đầu tiên từ A đến Z</a> hoặc <a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/">khi nào nên dùng AI Agent cho doanh nghiệp</a> để xác định việc nào đáng giao cho agent.</p>
+<p>Đừng bắt đầu bằng một hệ thống phức tạp. Chọn <strong>một tác vụ nhỏ, lặp lại, có kết quả kiểm tra được</strong> rồi để agent làm thử với dữ liệu mẫu. Khi đã tin cậy, hãy mở rộng dần. Bạn có thể đọc tiếp <a href="/cach-tao-ai-agent-dau-tien-tu-a-den-z/">cách tạo AI Agent đầu tiên từ A đến Z</a>, <a href="/khi-nao-nen-dung-ai-agent-cho-doanh-nghiep/">khi nào nên dùng AI Agent cho doanh nghiệp</a> hoặc <a href="/thiet-ke-he-thong-multi-agent-phoi-hop-nhieu-tac-nhan/">thiết kế hệ thống Multi-Agent</a> khi cần nhiều tác nhân phối hợp.</p>
