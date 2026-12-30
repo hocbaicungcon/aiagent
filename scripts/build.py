@@ -38,6 +38,12 @@ ORDER = [
     "khi-nao-nen-dung-ai-agent-cho-doanh-nghiep",
     "giao-thuc-mcp-ung-dung-doanh-nghiep",
     "mo-hinh-gpt-oss-la-gi",
+    "huong-dan-su-dung-gemini-tu-a-den-z",
+    "huong-dan-su-dung-chatgpt-tu-a-den-z",
+    "huong-dan-su-dung-codex-openai",
+    "huong-dan-su-dung-claude-va-claude-code",
+    "huong-dan-su-dung-antigravity-google",
+    "huong-dan-su-dung-grok-ai",
     "json-prompt-la-gi",
     "9-prompt-bat-tu-duy-phan-bien",
     "300-prompt-mau-cua-openai",
@@ -99,6 +105,14 @@ CLUSTERS = {
         "so-sanh-chatgpt-plus-va-chatgpt-api",
         "ai-agent-la-gi-khac-chatbot-the-nao",
         "tai-lieu-cua-google-gemini-the-art-of-the-prompt",
+    },
+    "assistants": {
+        "huong-dan-su-dung-gemini-tu-a-den-z",
+        "huong-dan-su-dung-chatgpt-tu-a-den-z",
+        "huong-dan-su-dung-codex-openai",
+        "huong-dan-su-dung-claude-va-claude-code",
+        "huong-dan-su-dung-antigravity-google",
+        "huong-dan-su-dung-grok-ai",
     },
 }
 
@@ -323,6 +337,11 @@ def article_page(a, all_articles):
     rel = "".join(
         f'<a href="/{r["slug"]}/"><small>{e(r["category"])}</small><strong>{e(r["title"])}</strong></a>' for r in related
     )
+    hero_img = ""
+    if a.get("image"):
+        alt_txt = e(a.get("image_alt", a["title"]))
+        cap_txt = e(a.get("image_caption", a["title"]))
+        hero_img = f'<figure class="figure figure-img hero-fig"><img src="{e(a["image"])}" alt="{alt_txt}" width="960" height="600" loading="eager" fetchpriority="high" decoding="async"><figcaption>{cap_txt}</figcaption></figure>\n'
     return (
         head(f"{a['title']} | {SITE_NAME}", a["description"], url, "article", jsonld(*schema), a["slug"])
         + chrome_top()
@@ -331,7 +350,7 @@ def article_page(a, all_articles):
 <header class="article-head"><span class="kicker">{e(a['category'])}</span><h1>{e(a['title'])}</h1>
 <p class="lede">{e(a['description'])}</p>
 <div class="meta"><span>Đăng ngày <time datetime="{a['published']}">{fmt_date(a['published'])}</time></span><span>Cập nhật <time datetime="{a.get('updated', a['published'])}">{fmt_date(a.get('updated', a['published']))}</time></span><span>{a['read']} phút đọc</span></div></header>
-{toc(a['body'])}
+{hero_img}{toc(a['body'])}
 <article class="prose">
 {a['body']}
 </article>
@@ -359,10 +378,14 @@ def index_page(all_articles):
         f'<button type="button" class="filter{" active" if c == "All" else ""}" data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{cat_labels.get(c, c)}</button>'
         for c in cats
     )
-    cards = "".join(
-        f'<a class="card" href="/{a["slug"]}/" data-cat="{e(a["category"])}" data-kw="{e(a.get("keyword", ""))}"><small>{e(a["category"])} · {a["read"]} phút đọc</small><h2>{e(a["title"])}</h2><p>{e(a["description"])}</p></a>'
-        for a in (all_articles[s] for s in ORDER)
-    )
+    def card_html(a):
+        thumb = ""
+        if a.get("image"):
+            alt_txt = e(a.get("image_alt", a["title"]))
+            thumb = f'<img class="card-thumb" src="{e(a["image"])}" alt="{alt_txt}" width="480" height="300" loading="lazy" decoding="async">'
+        return f'<a class="card" href="/{a["slug"]}/" data-cat="{e(a["category"])}" data-kw="{e(a.get("keyword", ""))}">{thumb}<small>{e(a["category"])} · {a["read"]} phút đọc</small><h2>{e(a["title"])}</h2><p>{e(a["description"])}</p></a>'
+
+    cards = "".join(card_html(all_articles[s]) for s in ORDER)
     schema = [
         {
             "@context": "https://schema.org",

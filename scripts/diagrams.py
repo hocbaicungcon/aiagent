@@ -495,6 +495,88 @@ def f_chat_lieu_anh():
     )
 
 
+def f_gemini_workflow():
+    return vflow(
+        "gemini-workflow",
+        "Quy trình thực hành Google Gemini: chuẩn bị, Deep Research, Canvas và Gems",
+        [
+            ("Chuẩn bị câu hỏi & Workspace", "Nêu mục tiêu, đính kèm Drive/Gmail nếu cần"),
+            ("Chạy Deep Research", "Tự lập kế hoạch tìm kiếm và tổng hợp báo cáo có nguồn"),
+            ("Biên tập trong Canvas", "Sửa từng đoạn, xuất Google Docs hoặc dựng bản mẫu web"),
+            ("Đóng gói thành Gem", "Lưu chỉ dẫn và tài liệu mẫu để dùng lặp lại hằng ngày"),
+        ],
+        accent={1, 2},
+    )
+
+
+def f_chatgpt_workflow():
+    return vflow(
+        "chatgpt-workflow",
+        "Quy trình thực hành ChatGPT: thiết lập nền, Projects, Research và Canvas",
+        [
+            ("Thiết lập Custom Instructions & Memory", "Khóa vai trò, giọng văn và thông tin nền mặc định"),
+            ("Gom ngữ cảnh vào Projects", "Tạo không gian riêng chứa file, quy tắc và luồng chat"),
+            ("Tìm kiếm hoặc Deep Research", "Thu thập dữ liệu mới có trích dẫn thay vì đoán"),
+            ("Hoàn thiện song song trong Canvas", "Bôi đen đoạn cần sửa, chạy thử code và xuất bản"),
+        ],
+        accent={1, 3},
+    )
+
+
+def f_codex_workflow():
+    n = "codex-workflow"
+    inner = box(145, 12, 270, 54, "Dự án Git + AGENTS.md", ["lệnh build, test và quy ước repo"], "a")
+    inner += arrow(n, [(280, 68), (280, 88), (135, 88), (135, 108)])
+    inner += arrow(n, [(280, 68), (280, 88), (425, 88), (425, 108)])
+    inner += box(20, 110, 230, 84, "Codex CLI (máy cục bộ)", ["chạy trong sandbox terminal", "đọc repo, sửa file, chạy test"], "b")
+    inner += box(310, 110, 230, 84, "Codex Cloud (nền tảng web)", ["container tách biệt nối GitHub", "xử lý tác vụ dài, tự mở PR"], "")
+    inner += arrow(n, [(135, 196), (135, 214), (280, 214), (280, 230)])
+    inner += arrow(n, [(425, 196), (425, 214), (280, 214), (280, 230)])
+    inner += box(135, 232, 290, 56, "Review diff, chạy test & Merge", ["kiểm tra từng thay đổi trước khi gộp"], "a")
+    return svg(n, "Quy trình làm việc với OpenAI Codex: cấu hình AGENTS.md, chọn Codex CLI hoặc Codex Cloud rồi review diff", 300, inner)
+
+
+def f_claude_workflow():
+    n = "claude-workflow"
+    inner = box(145, 12, 270, 54, "Mục tiêu & Ngữ cảnh", ["yêu cầu, tài liệu và quy tắc chung"], "a")
+    inner += arrow(n, [(280, 68), (280, 88), (135, 88), (135, 108)])
+    inner += arrow(n, [(280, 68), (280, 88), (425, 88), (425, 108)])
+    inner += box(20, 110, 230, 84, "Claude Web / Desktop", ["Projects + tài liệu dài", "Artifacts trực quan & MCP"], "b")
+    inner += box(310, 110, 230, 84, "Claude Code CLI", ["CLAUDE.md ở gốc dự án", "sửa nhiều file, chạy lệnh & PR"], "")
+    inner += arrow(n, [(135, 196), (135, 214), (280, 214), (280, 230)])
+    inner += arrow(n, [(425, 196), (425, 214), (280, 214), (280, 230)])
+    inner += box(135, 232, 290, 56, "Kiểm duyệt & Xuất sản phẩm", ["đối chiếu đầu ra, test và chia sẻ"], "a")
+    return svg(n, "Hai luồng sử dụng Claude: Claude Web/Desktop với Projects và Artifacts, hoặc Claude Code CLI trên terminal", 300, inner)
+
+
+def f_antigravity_workflow():
+    return vflow(
+        "antigravity-workflow",
+        "Quy trình sử dụng Google Antigravity qua 4 bước kiểm soát",
+        [
+            ("Chọn bề mặt làm việc", "Antigravity App, IDE/Extensions hoặc agy CLI"),
+            ("Chọn mô hình & mức suy luận", "Gemini 4 Neon, Carbon, Hydrogen hoặc Orchestrator"),
+            ("Nạp ngữ cảnh dự án", "Dùng @ mention, Rules, SKILL.md và máy chủ MCP"),
+            ("Thực thi có kiểm soát", "Duyệt Planning Mode, chạy Sandbox và kiểm tra Diff"),
+        ],
+        accent={1, 3},
+    )
+
+
+def f_grok_workflow():
+    return vflow(
+        "grok-workflow",
+        "Quy trình thực hành Grok AI: chọn chế độ, truy vấn theo mốc thời gian và kiểm chứng",
+        [
+            ("Chọn đúng chế độ Grok", "Chat X/Web, DeepSearch, Think Mode hoặc Grok Imagine"),
+            ("Viết prompt có mốc thời gian", "Chốt phạm vi ngày, nguồn ưu tiên và định dạng bảng"),
+            ("Theo dõi suy luận & trích dẫn", "Xem quá trình tìm nguồn hoặc lập luận từng bước"),
+            ("Đối chiếu nguồn gốc trước khi dùng", "Kiểm tra lại bài gốc trên X và nguồn chính thống"),
+        ],
+        accent={1, 3},
+    )
+
+
 FIGS = {
     "vong-lap": f_vong_lap, "chatbot-agent": f_chatbot_agent, "mcp-kien-truc": f_mcp_kien_truc, "mcp-mxn": f_mcp_mxn,
     "luong-tu-dong": f_luong_tu_dong, "luong-email": f_luong_email, "bay-buoc": f_bay_buoc, "cay-quyet-dinh": f_cay_quyet_dinh,
@@ -507,6 +589,9 @@ FIGS = {
     "n8n-agent": f_n8n_agent, "dify-rag": f_dify_rag, "python-loop": f_python_loop,
     "mcp-stdio": f_mcp_stdio, "multi-agent": f_multi_agent, "prod-stack": f_prod_stack,
     "chat-lieu-anh": f_chat_lieu_anh,
+    "gemini-workflow": f_gemini_workflow, "chatgpt-workflow": f_chatgpt_workflow,
+    "codex-workflow": f_codex_workflow, "claude-workflow": f_claude_workflow,
+    "antigravity-workflow": f_antigravity_workflow, "grok-workflow": f_grok_workflow,
 }
 
 

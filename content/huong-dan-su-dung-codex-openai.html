@@ -1,0 +1,95 @@
+slug: huong-dan-su-dung-codex-openai
+title: Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud
+description: Hướng dẫn cài đặt và dùng OpenAI Codex cho lập trình viên: cài Codex CLI, viết AGENTS.md chuẩn, cấu hình sandbox an toàn, chạy lệnh thực tế và giao tác vụ cho Codex Cloud.
+category: Tutorials
+keyword: hướng dẫn sử dụng codex, openai codex cli, cách dùng codex openai, agents.md codex, codex cloud
+published: 2026-12-30
+updated: 2026-12-30
+read: 11
+image: /images/huong-dan-su-dung-codex-openai.jpg
+image_alt: Lập trình viên thao tác với OpenAI Codex CLI và cấu hình AGENTS.md trên terminal
+image_caption: OpenAI Codex hỗ trợ đọc mã nguồn, viết tính năng, chạy kiểm thử trong sandbox và tạo Pull Request.
+faq: OpenAI Codex hiện nay là gì, có phải mô hình cũ đã ngừng từ 2023 không? || Không. OpenAI đã đưa thương hiệu Codex trở lại dưới dạng tác nhân lập trình (coding agent) chạy trên nhiều bề mặt: Codex CLI trong terminal, Codex App, tiện ích mở rộng IDE và Codex Cloud trên nền web gắn với gói ChatGPT hoặc OpenAI API.
+faq: Dùng Codex CLI có cần trả thêm tiền ngoài gói ChatGPT Plus/Pro không? || Bạn có thể đăng nhập Codex CLI trực tiếp bằng tài khoản ChatGPT (hạn mức đi kèm theo gói) hoặc dùng OpenAI API key trả theo lượng token sử dụng. Chọn cách nào phụ thuộc vào tần suất chạy tác vụ lớn hay nhỏ.
+faq: Tệp AGENTS.md đặt ở đâu và tác dụng gì? || Đặt ngay tại thư mục gốc của dự án (và có thể đặt thêm ở thư mục con nếu cần quy tắc riêng). Codex tự động đọc tệp này đầu tiên để biết lệnh cài đặt, lệnh chạy test, chuẩn viết code và những tệp không được phép tự ý sửa.
+faq: Codex CLI có tự xóa nhầm file hoặc đẩy code lên mạng không? || Mặc định Codex CLI chạy bên trong sandbox cấp hệ điều hành (như Seatbelt trên macOS hoặc Landlock trên Linux) với chế độ hỏi duyệt trước khi chạy lệnh ghi hoặc truy cập mạng, giúp bạn kiểm soát mọi diff trước khi áp dụng.
+faq: Khi nào nên dùng Codex CLI, khi nào nên giao việc cho Codex Cloud? || Dùng Codex CLI khi bạn muốn sửa nhanh, chạy thử ngay trên môi trường máy cá nhân và trao đổi từng bước. Dùng Codex Cloud khi cần giao các việc độc lập chạy nền lâu (như sửa hàng loạt test, chuyển đổi thư viện) để agent tự mở Pull Request trên GitHub.
+
+<p><strong>Hướng dẫn sử dụng OpenAI Codex</strong> cho lập trình viên tập trung vào cách biến AI từ một ô chat chép-dán code thành một đồng đội có thể đọc cả kho mã nguồn, tự chạy kiểm thử và tạo Pull Request sạch sẽ. Hệ sinh thái Codex hiện gồm <strong>Codex CLI</strong> chạy ngay trong terminal, <strong>Codex App / IDE extension</strong> và <strong>Codex Cloud</strong> chạy nền trên đám mây — tất cả dùng chung chuẩn cấu hình <code>AGENTS.md</code>.</p>
+
+<h2 id="codex-la-gi">Chọn đúng bề mặt Codex cho từng tình huống</h2>
+<p>Trước khi cài đặt, cần phân biệt ba cách làm việc chính của Codex để chọn đúng công cụ cho từng đầu việc:</p>
+<table>
+<thead><tr><th>Bề mặt Codex</th><th>Nơi chạy</th><th>Phù hợp nhất cho</th><th>Cơ chế kiểm soát</th></tr></thead>
+<tbody>
+<tr><td>Codex CLI (<code>codex</code>)</td><td>Terminal trên macOS, Linux, WSL/Windows</td><td>Sửa bug trực tiếp, viết tính năng mới, chạy test cục bộ ngay lập tức</td><td>Sandbox cục bộ + chính sách hỏi duyệt (<code>approval_policy</code>)</td></tr>
+<tr><td>Codex App &amp; IDE Extension</td><td>Ứng dụng desktop hoặc trong VS Code / editor</td><td>Quản lý nhiều luồng agent song song, xem diff trực quan trên giao diện</td><td>Theo dõi từng luồng việc và phê duyệt thao tác trực tiếp</td></tr>
+<tr><td>Codex Cloud</td><td>Container riêng của OpenAI kết nối GitHub</td><td>Tác vụ dài chạy nền (nâng cấp dependency, viết test hàng loạt, sửa nhiều file)</td><td>Môi trường cô lập, kết quả trả về dạng diff để bạn tạo Pull Request</td></tr>
+</tbody>
+</table>
+
+{{fig:codex-workflow|Quy trình làm việc chuẩn với OpenAI Codex: đặt quy tắc một lần trong AGENTS.md, chạy Codex CLI hoặc Codex Cloud rồi review diff trước khi merge.}}
+
+<h2 id="cai-dat-codex-cli">Bước 1: Cài đặt Codex CLI và đăng nhập</h2>
+<p>Đảm bảo máy bạn đã có <strong>Node.js</strong> (phiên bản LTS mới) và Git. Mở terminal và chạy lệnh cài đặt gói chính thức:</p>
+<pre>npm install -g @openai/codex
+codex --version</pre>
+<p>Sau đó di chuyển vào thư mục gốc của một dự án Git có sẵn và đăng nhập bằng tài khoản ChatGPT (hoặc cấu hình biến môi trường <code>OPENAI_API_KEY</code> nếu muốn tính phí theo API):</p>
+<pre>cd duong-dan/toi/du-an-cua-ban
+codex login</pre>
+<div class="callout"><p><strong>Lưu ý an toàn trước khi chạy thử:</strong> luôn đảm bảo kho mã nguồn đang sạch hoặc đã <code>git commit</code> phần đang làm dở trước khi giao việc cho coding agent, để bạn có thể xem <code>git diff</code> hoặc <code>git checkout</code> hoàn tác trong 1 giây.</p></div>
+
+<h2 id="cau-hinh-agents-md">Bước 2: Viết AGENTS.md và khóa sandbox an toàn</h2>
+<p>Thay vì gõ lại lệnh chạy test và quy chuẩn code ở mỗi câu prompt, hãy tạo tệp <code>AGENTS.md</code> ngay tại thư mục gốc của repository. Cả Codex CLI lẫn Codex Cloud đều tự đọc tệp này trước khi hành động.</p>
+<pre># AGENTS.md
+
+## Lệnh build và kiểm thử
+- Cài thư viện: `npm install`
+- Kiểm tra kiểu (typecheck): `npm run typecheck`
+- Chạy unit test: `npm test`
+
+## Quy ước kỹ thuật
+- Dùng TypeScript strict, không dùng kiểu `any` nếu không có lý do rõ ràng.
+- Mọi hàm nghiệp vụ mới phải đi kèm ít nhất 1 test case cho trường hợp biên.
+- Giữ phạm vi thay đổi gọn đúng yêu cầu, không tự ý format lại các file không liên quan.
+
+## Giới hạn bắt buộc
+- Không sửa `.env`, bí mật kết nối hoặc cấu hình CI/CD nếu chưa được yêu cầu trực tiếp.
+- Luôn chạy lại `npm test` sau khi sửa code và báo rõ kết quả thực tế.</pre>
+
+<p>Tiếp theo, tạo hoặc kiểm tra tệp cấu hình toàn cục tại <code>~/.codex/config.toml</code> để giới hạn quyền ghi và quyền mạng ở mức an toàn cho dự án hằng ngày:</p>
+<pre>sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false</pre>
+<p>Với cấu hình trên, Codex chỉ được ghi file bên trong thư mục dự án hiện tại, không tự ra ngoài mạng và sẽ xin phép trước những lệnh cần đặc quyền.</p>
+
+<h2 id="thuc-hanh-tac-vu-that">Bước 3: Thực hành 3 tác vụ thực tế bằng Codex CLI</h2>
+<p>Khi mới làm quen trên một dự án thật, hãy đi từ mức an toàn nhất (chỉ đọc) đến sửa code và tự động hóa:</p>
+
+<h3>Tác vụ 1: Kiểm tra lỗi ở chế độ chỉ đọc (Read-only Audit)</h3>
+<pre>codex --sandbox read-only "Đọc toàn bộ thư mục src/api/ và liệt kê 3 rủi ro dễ gây lỗi null hoặc rò rỉ dữ liệu nhất. Chỉ báo cáo, chưa sửa file."</pre>
+
+<h3>Tác vụ 2: Giao một tính năng nhỏ có điều kiện kiểm chứng</h3>
+<pre>codex "Thêm hàm validatePhoneVN vào src/utils/phone.ts hỗ trợ đầu số 10 chữ số (03, 05, 07, 08, 09), viết unit test tương ứng và chạy npm test để xác nhận đạt 100%."</pre>
+
+<h3>Tác vụ 3: Chạy không tương tác trong script hoặc CI (<code>codex exec</code>)</h3>
+<p>Khi muốn nhúng Codex vào quy trình tự động hoặc chạy một câu lệnh một lần rồi thoát mà không mở giao diện chat tương tác:</p>
+<pre>codex exec "Kiểm tra các test đang fail trong tests/auth/, đề xuất bản vá tối thiểu theo AGENTS.md và chạy lại suite kiểm thử."</pre>
+
+<h2 id="dung-codex-cloud">Bước 4: Giao tác vụ chạy nền cho Codex Cloud</h2>
+<p>Khi bạn cần rời máy hoặc muốn giao một đầu việc tốn 5–10 phút mà không làm nghẽn máy cá nhân:</p>
+<ol>
+<li>Mở mục <strong>Codex</strong> trên giao diện web ChatGPT hoặc Codex desktop app và kết nối tài khoản GitHub của bạn.</li>
+<li>Chọn repository và nhánh đích, cấu hình tập lệnh khởi tạo môi trường (cài dependencies để container chạy được test).</li>
+<li>Mô tả rõ yêu cầu công việc, chỉ rõ các tệp tham chiếu và tiêu chí hoàn thành (ví dụ: toàn bộ test phải xanh).</li>
+<li>Theo dõi tiến trình container thực thi, đọc lại phần <strong>Diff &amp; Test logs</strong> ngay trên giao diện rồi bấm tạo <strong>Pull Request</strong> về GitHub.</li>
+</ol>
+
+<h2 id="loi-thuong-gap">Lỗi thường gặp khi dùng coding agent và cách khắc phục</h2>
+<ul>
+<li><strong>Giao việc quá mơ hồ ("Tối ưu lại toàn bộ app giúp tôi"):</strong> agent sẽ sửa lan man hàng chục file. Hãy chia thành từng đầu việc gắn với tên file, điều kiện đầu vào/đầu ra và lệnh test cụ thể.</li>
+<li><strong>Bỏ qua bước đọc diff trước khi commit:</strong> kể cả khi test xanh, agent vẫn có thể thêm thư viện thừa hoặc sửa nhầm cấu hình. Luôn chạy <code>git diff</code> để duyệt tay từng thay đổi.</li>
+<li><strong>Thiếu <code>AGENTS.md</code> chuẩn:</strong> nếu mỗi dự án một lệnh test khác nhau, agent dễ đoán sai lệnh và tốn vòng sửa lỗi. Đọc thêm bài <a href="/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat/">đưa AI Agent lên production</a> để nắm chuẩn kiểm thử và bảo mật, hoặc so sánh quy trình terminal với <a href="/huong-dan-su-dung-claude-va-claude-code/">Claude Code CLI</a> và <a href="/huong-dan-su-dung-antigravity-google/">Google Antigravity</a>.</li>
+</ul>

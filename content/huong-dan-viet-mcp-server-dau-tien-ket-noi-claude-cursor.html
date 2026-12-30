@@ -6,6 +6,9 @@ keyword: cách viết mcp server, hướng dẫn mcp python, fastmcp, kết nố
 published: 2026-12-05
 updated: 2026-12-05
 read: 11
+image: /images/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor.jpg
+image_alt: Viết máy chủ MCP Server bằng Python kết nối Claude Desktop và Cursor
+image_caption: MCP Server giúp chuẩn hóa cách mô hình AI kết nối tới công cụ và dữ liệu nội bộ.
 faq: Viết MCP Server bằng Python có cần mở cổng mạng hay thuê VPS không? || Không bắt buộc. Khi kết nối cục bộ với Claude Desktop hoặc Cursor qua giao thức stdio, ứng dụng AI tự khởi chạy tệp Python của bạn ngay trên máy tính, mọi dữ liệu không cần đẩy ra cổng mạng công khai.
 faq: Tại sao tôi chạy thử MCP Server trên Claude Desktop bị báo lỗi không đọc được JSON? || Lỗi kinh điển nhất là do trong mã Python có lệnh print() ghi ra luồng stdout. Giao thức stdio dùng chính stdout để truyền gói tin JSON-RPC, nên mọi dòng nhật ký bắt buộc phải ghi sang sys.stderr.
 faq: Làm thế nào đảm bảo AI không vô tình xóa sạch cơ sở dữ liệu qua MCP? || Hãy tách riêng từng công cụ cụ thể (ví dụ chỉ cho phép SELECT theo tham số), mở SQLite ở chế độ chỉ đọc (mode=ro), và tuyệt đối không viết hàm cho phép AI tự nhập chuỗi SQL thô (raw SQL) để thực thi.

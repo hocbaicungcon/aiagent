@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud | AI Agent Việt Nam</title>
+<meta name="description" content="Hướng dẫn cài đặt và dùng OpenAI Codex cho lập trình viên: cài Codex CLI, viết AGENTS.md chuẩn, cấu hình sandbox an toàn, chạy lệnh thực tế và giao tác vụ cho Codex Cloud.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/huong-dan-su-dung-codex-openai/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud | AI Agent Việt Nam">
+<meta property="og:description" content="Hướng dẫn cài đặt và dùng OpenAI Codex cho lập trình viên: cài Codex CLI, viết AGENTS.md chuẩn, cấu hình sandbox an toàn, chạy lệnh thực tế và giao tác vụ cho Codex Cloud.">
+<meta property="og:url" content="https://aiagent.vn/huong-dan-su-dung-codex-openai/">
+<meta property="og:image" content="https://aiagent.vn/og/huong-dan-su-dung-codex-openai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/huong-dan-su-dung-codex-openai.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud", "description": "Hướng dẫn cài đặt và dùng OpenAI Codex cho lập trình viên: cài Codex CLI, viết AGENTS.md chuẩn, cấu hình sandbox an toàn, chạy lệnh thực tế và giao tác vụ cho Codex Cloud.", "inLanguage": "vi-VN", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://aiagent.vn/huong-dan-su-dung-codex-openai/", "image": "https://aiagent.vn/og/huong-dan-su-dung-codex-openai.png", "keywords": "hướng dẫn sử dụng codex, openai codex cli, cách dùng codex openai, agents.md codex, codex cloud", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud", "item": "https://aiagent.vn/huong-dan-su-dung-codex-openai/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "OpenAI Codex hiện nay là gì, có phải mô hình cũ đã ngừng từ 2023 không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. OpenAI đã đưa thương hiệu Codex trở lại dưới dạng tác nhân lập trình (coding agent) chạy trên nhiều bề mặt: Codex CLI trong terminal, Codex App, tiện ích mở rộng IDE và Codex Cloud trên nền web gắn với gói ChatGPT hoặc OpenAI API."}}, {"@type": "Question", "name": "Dùng Codex CLI có cần trả thêm tiền ngoài gói ChatGPT Plus/Pro không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn có thể đăng nhập Codex CLI trực tiếp bằng tài khoản ChatGPT (hạn mức đi kèm theo gói) hoặc dùng OpenAI API key trả theo lượng token sử dụng. Chọn cách nào phụ thuộc vào tần suất chạy tác vụ lớn hay nhỏ."}}, {"@type": "Question", "name": "Tệp AGENTS.md đặt ở đâu và tác dụng gì?", "acceptedAnswer": {"@type": "Answer", "text": "Đặt ngay tại thư mục gốc của dự án (và có thể đặt thêm ở thư mục con nếu cần quy tắc riêng). Codex tự động đọc tệp này đầu tiên để biết lệnh cài đặt, lệnh chạy test, chuẩn viết code và những tệp không được phép tự ý sửa."}}, {"@type": "Question", "name": "Codex CLI có tự xóa nhầm file hoặc đẩy code lên mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Mặc định Codex CLI chạy bên trong sandbox cấp hệ điều hành (như Seatbelt trên macOS hoặc Landlock trên Linux) với chế độ hỏi duyệt trước khi chạy lệnh ghi hoặc truy cập mạng, giúp bạn kiểm soát mọi diff trước khi áp dụng."}}, {"@type": "Question", "name": "Khi nào nên dùng Codex CLI, khi nào nên giao việc cho Codex Cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Dùng Codex CLI khi bạn muốn sửa nhanh, chạy thử ngay trên môi trường máy cá nhân và trao đổi từng bước. Dùng Codex Cloud khi cần giao các việc độc lập chạy nền lâu (như sửa hàng loạt test, chuyển đổi thư viện) để agent tự mở Pull Request trên GitHub."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tutorials</nav>
+<header class="article-head"><span class="kicker">Tutorials</span><h1>Hướng dẫn sử dụng OpenAI Codex từ A đến Z: CLI, AGENTS.md và Codex Cloud</h1>
+<p class="lede">Hướng dẫn cài đặt và dùng OpenAI Codex cho lập trình viên: cài Codex CLI, viết AGENTS.md chuẩn, cấu hình sandbox an toàn, chạy lệnh thực tế và giao tác vụ cho Codex Cloud.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-30">30/12/2026</time></span><span>Cập nhật <time datetime="2026-12-30">30/12/2026</time></span><span>11 phút đọc</span></div></header>
+<figure class="figure figure-img hero-fig"><img src="/images/huong-dan-su-dung-codex-openai.jpg" alt="Lập trình viên thao tác với OpenAI Codex CLI và cấu hình AGENTS.md trên terminal" width="960" height="600" loading="eager" fetchpriority="high" decoding="async"><figcaption>OpenAI Codex hỗ trợ đọc mã nguồn, viết tính năng, chạy kiểm thử trong sandbox và tạo Pull Request.</figcaption></figure>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#codex-la-gi">Chọn đúng bề mặt Codex cho từng tình huống</a></li><li><a href="#cai-dat-codex-cli">Bước 1: Cài đặt Codex CLI và đăng nhập</a></li><li><a href="#cau-hinh-agents-md">Bước 2: Viết AGENTS.md và khóa sandbox an toàn</a></li><li><a href="#thuc-hanh-tac-vu-that">Bước 3: Thực hành 3 tác vụ thực tế bằng Codex CLI</a></li><li><a href="#dung-codex-cloud">Bước 4: Giao tác vụ chạy nền cho Codex Cloud</a></li><li><a href="#loi-thuong-gap">Lỗi thường gặp khi dùng coding agent và cách khắc phục</a></li></ol></nav>
+<article class="prose">
+<p><strong>Hướng dẫn sử dụng OpenAI Codex</strong> cho lập trình viên tập trung vào cách biến AI từ một ô chat chép-dán code thành một đồng đội có thể đọc cả kho mã nguồn, tự chạy kiểm thử và tạo Pull Request sạch sẽ. Hệ sinh thái Codex hiện gồm <strong>Codex CLI</strong> chạy ngay trong terminal, <strong>Codex App / IDE extension</strong> và <strong>Codex Cloud</strong> chạy nền trên đám mây — tất cả dùng chung chuẩn cấu hình <code>AGENTS.md</code>.</p>
+
+<h2 id="codex-la-gi">Chọn đúng bề mặt Codex cho từng tình huống</h2>
+<p>Trước khi cài đặt, cần phân biệt ba cách làm việc chính của Codex để chọn đúng công cụ cho từng đầu việc:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Bề mặt Codex</th><th>Nơi chạy</th><th>Phù hợp nhất cho</th><th>Cơ chế kiểm soát</th></tr></thead>
+<tbody>
+<tr><td>Codex CLI (<code>codex</code>)</td><td>Terminal trên macOS, Linux, WSL/Windows</td><td>Sửa bug trực tiếp, viết tính năng mới, chạy test cục bộ ngay lập tức</td><td>Sandbox cục bộ + chính sách hỏi duyệt (<code>approval_policy</code>)</td></tr>
+<tr><td>Codex App &amp; IDE Extension</td><td>Ứng dụng desktop hoặc trong VS Code / editor</td><td>Quản lý nhiều luồng agent song song, xem diff trực quan trên giao diện</td><td>Theo dõi từng luồng việc và phê duyệt thao tác trực tiếp</td></tr>
+<tr><td>Codex Cloud</td><td>Container riêng của OpenAI kết nối GitHub</td><td>Tác vụ dài chạy nền (nâng cấp dependency, viết test hàng loạt, sửa nhiều file)</td><td>Môi trường cô lập, kết quả trả về dạng diff để bạn tạo Pull Request</td></tr>
+</tbody>
+</table></div>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 300" role="img" aria-label="Quy trình làm việc với OpenAI Codex: cấu hình AGENTS.md, chọn Codex CLI hoặc Codex Cloud rồi review diff" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-codex-workflow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="145" y="12" width="270" height="54" rx="14" class="box a"/><text x="280.0" y="34.0" class="t a" text-anchor="middle">Dự án Git + AGENTS.md</text><text x="280.0" y="51.0" class="s a" text-anchor="middle">lệnh build, test và quy ước repo</text><path d="M280 68 L280 88 L135 88 L135 108" class="arr" marker-end="url(#ah-codex-workflow)"/><path d="M280 68 L280 88 L425 88 L425 108" class="arr" marker-end="url(#ah-codex-workflow)"/><rect x="20" y="110" width="230" height="84" rx="14" class="box b"/><text x="135.0" y="137.5" class="t b" text-anchor="middle">Codex CLI (máy cục bộ)</text><text x="135.0" y="154.5" class="s b" text-anchor="middle">chạy trong sandbox terminal</text><text x="135.0" y="173.5" class="s b" text-anchor="middle">đọc repo, sửa file, chạy test</text><rect x="310" y="110" width="230" height="84" rx="14" class="box "/><text x="425.0" y="137.5" class="t " text-anchor="middle">Codex Cloud (nền tảng web)</text><text x="425.0" y="154.5" class="s " text-anchor="middle">container tách biệt nối GitHub</text><text x="425.0" y="173.5" class="s " text-anchor="middle">xử lý tác vụ dài, tự mở PR</text><path d="M135 196 L135 214 L280 214 L280 230" class="arr" marker-end="url(#ah-codex-workflow)"/><path d="M425 196 L425 214 L280 214 L280 230" class="arr" marker-end="url(#ah-codex-workflow)"/><rect x="135" y="232" width="290" height="56" rx="14" class="box a"/><text x="280.0" y="255.0" class="t a" text-anchor="middle">Review diff, chạy test &amp; Merge</text><text x="280.0" y="272.0" class="s a" text-anchor="middle">kiểm tra từng thay đổi trước khi gộp</text></svg><figcaption>Quy trình làm việc chuẩn với OpenAI Codex: đặt quy tắc một lần trong AGENTS.md, chạy Codex CLI hoặc Codex Cloud rồi review diff trước khi merge.</figcaption></figure>
+
+<h2 id="cai-dat-codex-cli">Bước 1: Cài đặt Codex CLI và đăng nhập</h2>
+<p>Đảm bảo máy bạn đã có <strong>Node.js</strong> (phiên bản LTS mới) và Git. Mở terminal và chạy lệnh cài đặt gói chính thức:</p>
+<pre>npm install -g @openai/codex
+codex --version</pre>
+<p>Sau đó di chuyển vào thư mục gốc của một dự án Git có sẵn và đăng nhập bằng tài khoản ChatGPT (hoặc cấu hình biến môi trường <code>OPENAI_API_KEY</code> nếu muốn tính phí theo API):</p>
+<pre>cd duong-dan/toi/du-an-cua-ban
+codex login</pre>
+<div class="callout"><p><strong>Lưu ý an toàn trước khi chạy thử:</strong> luôn đảm bảo kho mã nguồn đang sạch hoặc đã <code>git commit</code> phần đang làm dở trước khi giao việc cho coding agent, để bạn có thể xem <code>git diff</code> hoặc <code>git checkout</code> hoàn tác trong 1 giây.</p></div>
+
+<h2 id="cau-hinh-agents-md">Bước 2: Viết AGENTS.md và khóa sandbox an toàn</h2>
+<p>Thay vì gõ lại lệnh chạy test và quy chuẩn code ở mỗi câu prompt, hãy tạo tệp <code>AGENTS.md</code> ngay tại thư mục gốc của repository. Cả Codex CLI lẫn Codex Cloud đều tự đọc tệp này trước khi hành động.</p>
+<pre># AGENTS.md
+
+## Lệnh build và kiểm thử
+- Cài thư viện: `npm install`
+- Kiểm tra kiểu (typecheck): `npm run typecheck`
+- Chạy unit test: `npm test`
+
+## Quy ước kỹ thuật
+- Dùng TypeScript strict, không dùng kiểu `any` nếu không có lý do rõ ràng.
+- Mọi hàm nghiệp vụ mới phải đi kèm ít nhất 1 test case cho trường hợp biên.
+- Giữ phạm vi thay đổi gọn đúng yêu cầu, không tự ý format lại các file không liên quan.
+
+## Giới hạn bắt buộc
+- Không sửa `.env`, bí mật kết nối hoặc cấu hình CI/CD nếu chưa được yêu cầu trực tiếp.
+- Luôn chạy lại `npm test` sau khi sửa code và báo rõ kết quả thực tế.</pre>
+
+<p>Tiếp theo, tạo hoặc kiểm tra tệp cấu hình toàn cục tại <code>~/.codex/config.toml</code> để giới hạn quyền ghi và quyền mạng ở mức an toàn cho dự án hằng ngày:</p>
+<pre>sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false</pre>
+<p>Với cấu hình trên, Codex chỉ được ghi file bên trong thư mục dự án hiện tại, không tự ra ngoài mạng và sẽ xin phép trước những lệnh cần đặc quyền.</p>
+
+<h2 id="thuc-hanh-tac-vu-that">Bước 3: Thực hành 3 tác vụ thực tế bằng Codex CLI</h2>
+<p>Khi mới làm quen trên một dự án thật, hãy đi từ mức an toàn nhất (chỉ đọc) đến sửa code và tự động hóa:</p>
+
+<h3>Tác vụ 1: Kiểm tra lỗi ở chế độ chỉ đọc (Read-only Audit)</h3>
+<pre>codex --sandbox read-only "Đọc toàn bộ thư mục src/api/ và liệt kê 3 rủi ro dễ gây lỗi null hoặc rò rỉ dữ liệu nhất. Chỉ báo cáo, chưa sửa file."</pre>
+
+<h3>Tác vụ 2: Giao một tính năng nhỏ có điều kiện kiểm chứng</h3>
+<pre>codex "Thêm hàm validatePhoneVN vào src/utils/phone.ts hỗ trợ đầu số 10 chữ số (03, 05, 07, 08, 09), viết unit test tương ứng và chạy npm test để xác nhận đạt 100%."</pre>
+
+<h3>Tác vụ 3: Chạy không tương tác trong script hoặc CI (<code>codex exec</code>)</h3>
+<p>Khi muốn nhúng Codex vào quy trình tự động hoặc chạy một câu lệnh một lần rồi thoát mà không mở giao diện chat tương tác:</p>
+<pre>codex exec "Kiểm tra các test đang fail trong tests/auth/, đề xuất bản vá tối thiểu theo AGENTS.md và chạy lại suite kiểm thử."</pre>
+
+<h2 id="dung-codex-cloud">Bước 4: Giao tác vụ chạy nền cho Codex Cloud</h2>
+<p>Khi bạn cần rời máy hoặc muốn giao một đầu việc tốn 5–10 phút mà không làm nghẽn máy cá nhân:</p>
+<ol>
+<li>Mở mục <strong>Codex</strong> trên giao diện web ChatGPT hoặc Codex desktop app và kết nối tài khoản GitHub của bạn.</li>
+<li>Chọn repository và nhánh đích, cấu hình tập lệnh khởi tạo môi trường (cài dependencies để container chạy được test).</li>
+<li>Mô tả rõ yêu cầu công việc, chỉ rõ các tệp tham chiếu và tiêu chí hoàn thành (ví dụ: toàn bộ test phải xanh).</li>
+<li>Theo dõi tiến trình container thực thi, đọc lại phần <strong>Diff &amp; Test logs</strong> ngay trên giao diện rồi bấm tạo <strong>Pull Request</strong> về GitHub.</li>
+</ol>
+
+<h2 id="loi-thuong-gap">Lỗi thường gặp khi dùng coding agent và cách khắc phục</h2>
+<ul>
+<li><strong>Giao việc quá mơ hồ ("Tối ưu lại toàn bộ app giúp tôi"):</strong> agent sẽ sửa lan man hàng chục file. Hãy chia thành từng đầu việc gắn với tên file, điều kiện đầu vào/đầu ra và lệnh test cụ thể.</li>
+<li><strong>Bỏ qua bước đọc diff trước khi commit:</strong> kể cả khi test xanh, agent vẫn có thể thêm thư viện thừa hoặc sửa nhầm cấu hình. Luôn chạy <code>git diff</code> để duyệt tay từng thay đổi.</li>
+<li><strong>Thiếu <code>AGENTS.md</code> chuẩn:</strong> nếu mỗi dự án một lệnh test khác nhau, agent dễ đoán sai lệnh và tốn vòng sửa lỗi. Đọc thêm bài <a href="/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat/">đưa AI Agent lên production</a> để nắm chuẩn kiểm thử và bảo mật, hoặc so sánh quy trình terminal với <a href="/huong-dan-su-dung-claude-va-claude-code/">Claude Code CLI</a> và <a href="/huong-dan-su-dung-antigravity-google/">Google Antigravity</a>.</li>
+</ul>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>OpenAI Codex hiện nay là gì, có phải mô hình cũ đã ngừng từ 2023 không?</summary><p>Không. OpenAI đã đưa thương hiệu Codex trở lại dưới dạng tác nhân lập trình (coding agent) chạy trên nhiều bề mặt: Codex CLI trong terminal, Codex App, tiện ích mở rộng IDE và Codex Cloud trên nền web gắn với gói ChatGPT hoặc OpenAI API.</p></details><details><summary>Dùng Codex CLI có cần trả thêm tiền ngoài gói ChatGPT Plus/Pro không?</summary><p>Bạn có thể đăng nhập Codex CLI trực tiếp bằng tài khoản ChatGPT (hạn mức đi kèm theo gói) hoặc dùng OpenAI API key trả theo lượng token sử dụng. Chọn cách nào phụ thuộc vào tần suất chạy tác vụ lớn hay nhỏ.</p></details><details><summary>Tệp AGENTS.md đặt ở đâu và tác dụng gì?</summary><p>Đặt ngay tại thư mục gốc của dự án (và có thể đặt thêm ở thư mục con nếu cần quy tắc riêng). Codex tự động đọc tệp này đầu tiên để biết lệnh cài đặt, lệnh chạy test, chuẩn viết code và những tệp không được phép tự ý sửa.</p></details><details><summary>Codex CLI có tự xóa nhầm file hoặc đẩy code lên mạng không?</summary><p>Mặc định Codex CLI chạy bên trong sandbox cấp hệ điều hành (như Seatbelt trên macOS hoặc Landlock trên Linux) với chế độ hỏi duyệt trước khi chạy lệnh ghi hoặc truy cập mạng, giúp bạn kiểm soát mọi diff trước khi áp dụng.</p></details><details><summary>Khi nào nên dùng Codex CLI, khi nào nên giao việc cho Codex Cloud?</summary><p>Dùng Codex CLI khi bạn muốn sửa nhanh, chạy thử ngay trên môi trường máy cá nhân và trao đổi từng bước. Dùng Codex Cloud khi cần giao các việc độc lập chạy nền lâu (như sửa hàng loạt test, chuyển đổi thư viện) để agent tự mở Pull Request trên GitHub.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/huong-dan-su-dung-claude-va-claude-code/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Claude và Claude Code từ A đến Z: Projects, Artifacts và CLI</strong></a><a href="/huong-dan-su-dung-antigravity-google/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Google Antigravity từ A đến Z: App, IDE Extensions và agy CLI</strong></a><a href="/huong-dan-su-dung-grok-ai/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Grok AI từ A đến Z: DeepSearch, Think Mode và Grok Imagine</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

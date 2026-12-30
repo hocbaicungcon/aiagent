@@ -1,0 +1,101 @@
+slug: huong-dan-su-dung-gemini-tu-a-den-z
+title: Hướng dẫn sử dụng Google Gemini từ A đến Z: Gems, Canvas và Deep Research
+description: Hướng dẫn cách dùng Google Gemini thực hành ngay: kết nối Google Workspace, chạy Deep Research, biên tập tài liệu trên Canvas và tự tạo Gem cho công việc hằng ngày.
+category: Tutorials
+keyword: hướng dẫn sử dụng gemini, cách dùng google gemini, gemini deep research, gemini canvas, tạo gem trong gemini
+published: 2026-12-30
+updated: 2026-12-30
+read: 10
+image: /images/huong-dan-su-dung-gemini-tu-a-den-z.jpg
+image_alt: Thực hành sử dụng Google Gemini với Deep Research, Canvas và Gems cho công việc
+image_caption: Kết hợp Deep Research, Canvas và Gems giúp biến Google Gemini thành trợ lý nghiên cứu và biên tập hiệu quả.
+faq: Google Gemini miễn phí có dùng được Deep Research, Canvas và Gems không? || Có, tài khoản Google cá nhân miễn phí vẫn dùng được trò chuyện cơ bản, Canvas và một số lượt thử Deep Research/Gems giới hạn theo ngày. Các gói trả phí như Google AI Plus, Google AI Pro hoặc Google Workspace mở hạn mức cao hơn và tích hợp sâu hơn với Docs, Gmail, Drive.
+faq: Deep Research trong Gemini khác gì tìm kiếm Google thông thường? || Tìm kiếm Google trả về danh sách liên kết để bạn tự đọc và tổng hợp. Deep Research của Gemini tự lập kế hoạch nghiên cứu nhiều bước, duyệt hàng chục nguồn, kết hợp dữ liệu từ Drive/Gmail nếu được cấp quyền, rồi xuất thành một báo cáo có cấu trúc kèm trích dẫn nguồn.
+faq: Khi nào nên bật Canvas thay vì chat trực tiếp trong Gemini? || Bất cứ khi nào bạn viết bài dài, chỉnh sửa báo cáo, viết email quan trọng hoặc muốn dựng nhanh bản mẫu web/quiz/bảng tương tác. Canvas mở khung làm việc song song để bạn bôi đen sửa từng đoạn mà không phải chép đi chép lại cả văn bản.
+faq: Gem trong Gemini là gì và có chia sẻ cho đồng nghiệp được không? || Gem là trợ lý Gemini tùy chỉnh sẵn vai trò, quy tắc đầu ra và tệp kiến thức nền để bạn dùng lặp lại không cần gõ lại prompt dài. Bạn có thể tạo Gem cá nhân hoặc chia sẻ liên kết dùng chung tùy loại tài khoản Google và quyền quản trị Workspace.
+faq: Dữ liệu tải lên Gemini hay lấy từ Drive có an toàn cho công việc không? || Với tài khoản Google cá nhân, bạn nên vào mục Hoạt động trong Gemini Apps để tắt lưu lịch sử dùng cho huấn luyện mô hình và tránh đưa dữ liệu nhạy cảm của khách hàng. Với tài khoản Google Workspace trả phí dành cho doanh nghiệp, dữ liệu không được dùng để huấn luyện mô hình công khai theo chính sách Workspace.
+
+<p><strong>Hướng dẫn sử dụng Google Gemini</strong> hiệu quả không nằm ở việc gõ một câu hỏi ngắn vào khung chat rồi chấp nhận câu trả lời đầu tiên. Điểm mạnh thật sự của Gemini nằm ở ba công cụ thực chiến tích hợp sẵn: <strong>Deep Research</strong> để tự động tổng hợp báo cáo đa nguồn, <strong>Canvas</strong> để biên tập song song hoặc dựng bản mẫu chạy được ngay, và <strong>Gems</strong> để đóng gói trợ lý lặp lại theo quy trình riêng.</p>
+
+<h2 id="bat-dau-nhanh">Bắt đầu nhanh và kết nối Google Workspace trong 3 phút</h2>
+<p>Bạn truy cập trực tiếp <strong>gemini.google.com</strong> (trên trình duyệt máy tính) hoặc tải ứng dụng Google Gemini trên iOS/Android và đăng nhập bằng tài khoản Google. Nếu dùng cho công việc văn phòng, hãy làm ngay ba thao tác thiết lập đầu tiên trước khi bắt đầu:</p>
+<ol>
+<li><strong>Kiểm tra quyền kết nối Apps / Workspace:</strong> vào <em>Cài đặt &rarr; Tiện ích mở rộng (Extensions / Apps)</em> để bật kết nối với <strong>Google Workspace</strong> (Gmail, Google Drive, Google Docs) nếu bạn muốn Gemini tìm tài liệu nội bộ hoặc tóm tắt chuỗi email dài.</li>
+<li><strong>Thiết lập thông tin mặc định (Saved Info):</strong> ghi ngắn 3–4 dòng về vai trò của bạn, ngôn ngữ ưu tiên (tiếng Việt chuẩn, xưng hô phù hợp) và định dạng trả lời ngắn gọn để khỏi nhắc lại ở mỗi phiên chat.</li>
+<li><strong>Kiểm tra cài đặt quyền riêng tư:</strong> vào mục <em>Hoạt động (Activity)</em> xem chính sách lưu hội thoại; với dữ liệu kinh doanh nhạy cảm, nên dùng tài khoản Workspace hoặc ẩn thông tin định danh khách hàng trước khi tải tệp lên.</li>
+</ol>
+<div class="callout"><p><strong>Mẹo chọn đầu vào tốt hơn:</strong> thay vì copy từng đoạn ngắn từ Google Docs rồi dán vào khung chat, hãy dùng ký tự <code>@Google Drive</code> hoặc nút dấu <code>+</code> để đính kèm thẳng tệp PDF, bảng tính hoặc tài liệu gốc vào phiên làm việc.</p></div>
+
+<h2 id="chon-dung-che-do">Chọn đúng chế độ Gemini cho từng loại việc</h2>
+<p>Nhiều người dùng Gemini bị loãng kết quả vì dùng nhầm chế độ. Trước khi gõ lệnh, hãy đối chiếu mục tiêu của bạn theo bảng sau:</p>
+<table>
+<thead><tr><th>Chế độ / Công cụ</th><th>Khi nào nên chọn</th><th>Đầu ra nhận được</th><th>Ví dụ áp dụng ngay</th></tr></thead>
+<tbody>
+<tr><td>Chat tiêu chuẩn</td><td>Hỏi đáp nhanh, tóm tắt 1 tệp, dịch thuật, lên ý tưởng ngắn</td><td>Câu trả lời trực tiếp trong luồng hội thoại</td><td>Tóm tắt file PDF họp giao ban 10 trang thành 5 đầu việc</td></tr>
+<tr><td>Deep Research</td><td>Nghiên cứu thị trường, đối thủ, tài liệu kỹ thuật cần nhiều nguồn</td><td>Kế hoạch tìm kiếm + báo cáo dài nhiều phần có trích dẫn</td><td>Khảo sát 5 phần mềm CRM phổ biến tại Việt Nam và bảng giá</td></tr>
+<tr><td>Canvas</td><td>Viết báo cáo, chỉnh từng đoạn văn, lập trình bản mẫu tương tác</td><td>Khung soạn thảo song song, xuất sang Google Docs hoặc xem trước HTML/JS</td><td>Dựng trang landing page hoặc bài kiểm tra trắc nghiệm tương tác</td></tr>
+<tr><td>Gems</td><td>Quy trình lặp lại hằng tuần có quy tắc cố định</td><td>Trợ lý riêng đã nhớ sẵn vai trò, giọng văn và tài liệu mẫu</td><td>Gem chuyên rà lỗi chính tả và chuẩn hóa email gửi khách hàng</td></tr>
+</tbody>
+</table>
+
+{{fig:gemini-workflow|Quy trình khép kín trên Google Gemini: nghiên cứu đa nguồn bằng Deep Research, biên tập trên Canvas rồi đóng gói thành Gem dùng lặp lại.}}
+
+<h2 id="thuc-hanh-deep-research">Thực hành 1: Nghiên cứu đa nguồn bằng Deep Research</h2>
+<p>Deep Research biến Gemini thành một cộng tác viên nghiên cứu: thay vì trả lời ngay từ trí nhớ của mô hình, Gemini tự lập dàn ý tìm kiếm, duyệt hàng chục trang web (cùng tài liệu Drive nếu bạn cho phép), đối chiếu số liệu rồi trình bày báo cáo có liên kết nguồn.</p>
+<ol>
+<li>Mở cuộc trò chuyện mới, bấm chọn chế độ <strong>Deep Research</strong> ngay dưới thanh nhập lệnh (hoặc trong menu công cụ).</li>
+<li>Nhập yêu cầu rõ phạm vi thời gian, thị trường mục tiêu và cấu trúc bảng biểu bạn muốn nhận về.</li>
+<li>Khi Gemini hiện ra <strong>Kế hoạch nghiên cứu (Research Plan)</strong>, đọc lướt 10 giây: nếu thiếu góc nhìn nào hãy bấm <em>Chỉnh sửa kế hoạch</em> trước khi bấm <em>Bắt đầu nghiên cứu</em>.</li>
+<li>Chờ 2–5 phút để Gemini duyệt nguồn và xuất báo cáo, sau đó bấm <strong>Xuất sang Google Docs</strong> hoặc mở tiếp trong Canvas.</li>
+</ol>
+<p>Bạn có thể sao chép mẫu prompt dưới đây để chạy thử ngay một bài nghiên cứu đối thủ cạnh tranh:</p>
+<pre>Hãy nghiên cứu thị trường phần mềm quản lý bán hàng đa kênh cho shop vừa và nhỏ tại Việt Nam (cập nhật 2025–2026).
+
+Yêu cầu báo cáo gồm 4 phần:
+1. Bảng so sánh tối thiểu 5 nền tảng phổ biến (tính năng lõi, gói giá công khai, điểm mạnh, hạn chế).
+2. Những phàn nàn thường gặp nhất của chủ shop khi chuyển đổi hệ thống.
+3. Xu hướng tích hợp AI CSKH tự động hiện nay.
+4. Gợi ý tiêu chí chọn cho cửa hàng có 3–5 nhân viên.
+
+Bắt buộc ghi rõ đường dẫn nguồn tham khảo bên cạnh mỗi số liệu giá hoặc tính năng.</pre>
+
+<h2 id="thuc-hanh-canvas">Thực hành 2: Biên tập văn bản và dựng bản mẫu trong Canvas</h2>
+<p>Nếu bạn hay bực mình vì sửa một câu mà AI viết lại cả bài dài, hãy chuyển sang <strong>Canvas</strong>. Ở chế độ này, khung trò chuyện nằm bên trái và tài liệu hoặc mã nguồn nằm bên phải để chỉnh sửa cục bộ.</p>
+<ol>
+<li>Bấm bật biểu tượng <strong>Canvas</strong> ở thanh công cụ dưới khung nhập, hoặc ngay sau khi nhận báo cáo Deep Research hãy chọn <em>Mở trong Canvas</em>.</li>
+<li>Với văn bản: dùng chuột bôi đen đúng đoạn cần sửa, sau đó gõ yêu cầu ngắn gọn như <em>"Viết gọn còn 3 gạch đầu dòng, bỏ thuật ngữ khó hiểu"</em> hoặc dùng thanh trượt điều chỉnh độ dài và giọng điệu.</li>
+<li>Với bản mẫu web/ứng dụng nhỏ: yêu cầu Gemini viết thành một trang HTML/CSS/JS hoàn chỉnh, sau đó bấm nút <strong>Preview (Xem trước)</strong> ngay trong Canvas để bấm thử nút, biểu mẫu hoặc biểu đồ mà không cần cài môi trường lập trình.</li>
+</ol>
+<p>Thử dán prompt sau khi đang bật Canvas để tạo ngay một công cụ tính chi phí đầu tư (ROI) đơn giản cho khách hàng:</p>
+<pre>Tạo trong Canvas một ứng dụng web một trang (HTML + CSS + JS thuần, giao diện tiếng Việt gọn đẹp) giúp doanh nghiệp nhỏ ước tính thời gian và chi phí tiết kiệm được khi dùng AI hỗ trợ CSKH.
+
+Giao diện gồm:
+- 3 thanh nhập: số tin nhắn khách/ngày, thời gian nhân viên xử lý trung bình (phút), chi phí nhân sự theo giờ (VNĐ).
+- Thanh trượt tỷ lệ AI tự động trả lời (từ 30% đến 80%).
+- Kết quả tự cập nhật theo thời gian thực: số giờ tiết kiệm/tháng, chi phí tiết kiệm/tháng và biểu đồ cột so sánh trước – sau.</pre>
+<p>Để viết các câu lệnh nhiều lớp chính xác hơn trên hệ sinh thái Google, bạn có thể tham khảo thêm bài <a href="/tai-lieu-cua-google-gemini-the-art-of-the-prompt/">tài liệu viết prompt chuẩn của Google Gemini</a>.</p>
+
+<h2 id="tao-gem-rieng">Thực hành 3: Tạo Gem riêng cho công việc lặp lại hằng ngày</h2>
+<p>Mỗi tuần bạn đều làm một vài đầu việc giống nhau: tóm tắt biên bản họp, biên tập bài đăng mạng xã hội, hoặc chuẩn hóa báo giá gửi khách. Thay vì đi tìm lại đoạn prompt cũ, hãy đóng gói nó thành một <strong>Gem</strong>.</p>
+<ol>
+<li>Ở thanh điều hướng bên trái trên gemini.google.com, chọn <strong>Khám phá Gems (Explore Gems) &rarr; Gem mới (New Gem)</strong>.</li>
+<li>Đặt tên dễ nhớ (ví dụ: <em>Trợ lý biên tập nội dung kỹ thuật</em>).</li>
+<li>Dán phần chỉ dẫn hệ thống gồm: vai trò, quy tắc bắt buộc, những điều cấm bịa đặt và định dạng đầu ra.</li>
+<li>Tải lên 2–3 tệp mẫu chuẩn (bài viết cũ bạn ưng ý nhất, bảng thuật ngữ nội bộ) vào phần <em>Kiến thức (Knowledge)</em> để Gem học đúng giọng văn, rồi bấm <strong>Lưu</strong>.</li>
+</ol>
+<p>Mẫu chỉ dẫn Gem bạn có thể copy sửa lại tên ngành hàng để dùng ngay:</p>
+<pre>Vai trò: Bạn là biên tập viên kỹ thuật viết tiếng Việt tự nhiên, rõ ràng, không dùng từ sáo rỗng hay thổi phồng.
+
+Quy trình làm việc khi người dùng gửi ghi chú thô:
+1. Kiểm tra thông tin còn thiếu; nếu thiếu số liệu thực tế hãy đánh dấu [CẦN BỔ SUNG SỐ LIỆU] chứ không tự bịa.
+2. Cấu trúc lại thành: Tóm tắt 2 câu &rarr; Các bước thực hành đánh số &rarr; Lưu ý rủi ro.
+3. Giữ câu văn dưới 25 chữ, ưu tiên động từ hành động và ví dụ cụ thể.
+
+Ràng buộc: Không thay đổi các tên biến, lệnh terminal hoặc mã sản phẩm trong ghi chú gốc.</pre>
+
+<h2 id="meo-va-luu-y">Mẹo sử dụng ổn định và kết hợp hệ sinh thái Google</h2>
+<ul>
+<li><strong>Luôn kiểm chứng trích dẫn sau Deep Research:</strong> mở trực tiếp 2–3 liên kết nguồn quan trọng nhất để xác nhận giá, ngày cập nhật và điều kiện đi kèm trước khi đưa vào báo cáo gửi sếp hoặc khách hàng.</li>
+<li><strong>Chia tách phiên làm việc theo chủ đề:</strong> tránh hỏi 5 việc hoàn toàn khác nhau trong cùng một đoạn chat dài vì ngữ cảnh cũ có thể làm nhiễu câu trả lời mới.</li>
+<li><strong>Biết lúc chuyển sang công cụ chuyên biệt:</strong> Gemini rất mạnh cho nghiên cứu tổng hợp, soạn thảo tài liệu và gắn với Google Workspace; nếu bạn cần soạn thảo song song mạnh về cấu trúc dự án hoặc lập trình agent tự chạy trên repo mã nguồn, hãy kết hợp thêm <a href="/huong-dan-su-dung-chatgpt-tu-a-den-z/">ChatGPT</a> hoặc <a href="/huong-dan-su-dung-antigravity-google/">Google Antigravity</a>.</li>
+</ul>

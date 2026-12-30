@@ -6,6 +6,9 @@ keyword: đưa ai agent lên production, triển khai ai agent thực tế, chi 
 published: 2026-12-05
 updated: 2026-12-05
 read: 12
+image: /images/dua-ai-agent-len-production-kiem-thu-chi-phi-bao-mat.jpg
+image_alt: Kiểm thử bảo mật, chi phí và giám sát khi đưa AI Agent lên production
+image_caption: Theo dõi nhật ký, đặt bộ kiểm thử và giới hạn chi phí trước khi cho AI Agent phục vụ người dùng thật.
 faq: Vì sao AI Agent chạy rất mượt khi tự demo nhưng hay lỗi lúc nhiều khách hàng dùng thật? || Khi demo bạn thường nhập câu hỏi đẹp, ngắn và thử từng lượt. Người dùng thật gõ tắt, sai chính tả, gửi 3 tin liên tiếp, hỏi ngoài phạm vi hoặc vô tình làm kẹt vòng lặp tool nếu thiếu lớp kiểm tra và timeout.
 faq: Làm sao biết khi sửa prompt mới không làm hỏng những trường hợp trước đó đã chạy đúng? || Bạn cần giữ một tệp khoảng 25–40 ca kiểm thử chuẩn (Evals) gồm cả câu hỏi dễ, câu hỏi gài bẫy và đáp án kỳ vọng. Mỗi lần đổi prompt hoặc đổi mô hình, chạy tự động toàn bộ bộ này để chấm điểm trước khi đẩy lên web.
 faq: Chi phí API cho một AI Agent chạy thực tế mỗi tháng khoảng bao nhiêu? || Với các tác vụ xử lý văn bản, phân loại hoặc CSKH bằng mô hình gọn nhẹ (như gpt-4o-mini hoặc Gemini Flash) ở mức 100 lượt/ngày, tiền API thường chỉ từ 50.000đ đến 150.000đ/tháng. Chi phí chỉ tăng vọt nếu bạn dùng mô hình quá lớn cho mọi bước hoặc gửi lịch sử chat quá dài.

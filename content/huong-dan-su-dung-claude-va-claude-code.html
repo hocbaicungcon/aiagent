@@ -1,0 +1,98 @@
+slug: huong-dan-su-dung-claude-va-claude-code
+title: Hướng dẫn sử dụng Claude và Claude Code từ A đến Z: Projects, Artifacts và CLI
+description: Hướng dẫn thực hành Claude AI và Claude Code CLI: tạo Projects, dựng Artifacts trực quan, cài đặt Claude Code, viết CLAUDE.md và chạy quy trình lập trình trên terminal.
+category: Tutorials
+keyword: hướng dẫn sử dụng claude, cách dùng claude ai, claude projects, claude artifacts, hướng dẫn claude code cli
+published: 2026-12-30
+updated: 2026-12-30
+read: 11
+image: /images/huong-dan-su-dung-claude-va-claude-code.jpg
+image_alt: Sử dụng Claude Projects, Artifacts và Claude Code CLI trong lập trình và soạn thảo
+image_caption: Claude kết hợp Artifacts trực quan trên web và Claude Code CLI giúp tăng tốc cả công việc văn phòng lẫn viết code.
+faq: Claude Web/Desktop khác gì so với Claude Code CLI? || Claude Web và Claude Desktop là giao diện trò chuyện, phân tích tài liệu dài qua Projects, hiển thị Artifacts trực quan và kết nối MCP. Claude Code CLI là tác nhân lập trình chạy trực tiếp trong terminal, tự đọc toàn bộ kho mã nguồn, sửa nhiều tệp, chạy lệnh kiểm thử và tạo Pull Request.
+faq: Claude Code Artifacts là gì, có giống Artifacts trên Claude.ai không? || Cả hai đều tạo nội dung trực quan tương tác thay vì chữ thuần. Trên Claude.ai, Artifacts hiển thị ngay khung bên phải để xem sơ đồ, giao diện React/HTML. Trong Claude Code CLI, bạn có thể yêu cầu Claude đóng gói diff PR, log lỗi hoặc dashboard từ phiên terminal thành một trang web tương tác riêng tư tại claude.ai để dễ đọc và chia sẻ.
+faq: Tệp CLAUDE.md dùng để làm gì và nên viết dài bao nhiêu? || CLAUDE.md là tệp hướng dẫn đặt ở gốc dự án để Claude Code tự đọc khi mở phiên làm việc, chứa lệnh build/test, cấu trúc thư mục và quy tắc bắt buộc. Nên giữ gọn trong khoảng 50–150 dòng những quy tắc thật sự quan trọng, tránh nhồi tài liệu quá dài gây tốn ngữ cảnh.
+faq: Cài Claude Code CLI có cần Node.js hay dùng bộ cài native? || Anthropic khuyến nghị dùng bộ cài native qua shell (curl cho macOS/Linux/WSL hoặc PowerShell trên Windows) để tự động cập nhật mượt và không phụ thuộc phiên bản Node.js cục bộ.
+faq: Dùng Claude Code có tốn nhiều chi phí API hoặc hết hạn mức nhanh không? || Có thể tốn nhanh nếu bạn để agent đọc toàn bộ repo lớn liên tục hoặc chạy vòng lặp không giới hạn. Hãy luôn viết CLAUDE.md rõ ràng, chạy lệnh /clear giữa các tác vụ độc lập và dùng cờ --max-turns khi chạy tự động qua cờ -p.
+
+<p><strong>Hướng dẫn sử dụng Claude và Claude Code</strong> giúp bạn khai thác đúng thế mạnh nổi tiếng của Anthropic: viết tiếng Việt mạch lạc, đọc hiểu tài liệu rất dài mà ít bỏ sót chi tiết, và sửa mã nguồn nhiều tệp chuẩn xác. Dù bạn làm văn phòng (dùng <strong>Claude Projects</strong>, <strong>Artifacts</strong>) hay lập trình (dùng <strong>Claude Code CLI</strong>), bạn đều có thể áp dụng ngay theo quy trình dưới đây.</p>
+
+<h2 id="chon-dung-cong-cu-claude">Chọn đúng công cụ trong hệ sinh thái Claude</h2>
+<p>Anthropic cung cấp ba bề mặt làm việc chính với mức độ can thiệp khác nhau:</p>
+<table>
+<thead><tr><th>Công cụ</th><th>Chạy ở đâu</th><th>Thế mạnh nổi bật</th><th>Khi nào nên chọn</th></tr></thead>
+<tbody>
+<tr><td>Claude Web / App (<code>claude.ai</code>)</td><td>Trình duyệt, iOS, Android</td><td>Projects lưu tài liệu, Artifacts dựng giao diện/biểu đồ tức thì</td><td>Viết báo cáo, phân tích hợp đồng/PDF, dựng bản mẫu giao diện</td></tr>
+<tr><td>Claude Desktop</td><td>Ứng dụng macOS / Windows</td><td>Hỗ trợ kết nối máy chủ MCP cục bộ (file, Notion, DB)</td><td>Cần trợ lý đọc dữ liệu nội bộ qua MCP nhưng không dùng terminal</td></tr>
+<tr><td>Claude Code CLI (<code>claude</code>)</td><td>Terminal (macOS, Linux, Windows/WSL)</td><td>Đọc cả repository, sửa nhiều tệp, chạy shell/test, tạo Claude Code Artifacts</td><td>Lập trình, tái cấu trúc code, viết test, tự động hóa CI/CD</td></tr>
+</tbody>
+</table>
+
+{{fig:claude-workflow|Hai luồng thực hành chuẩn với Claude: Projects + Artifacts trên Web/Desktop hoặc Claude Code CLI + CLAUDE.md trong terminal.}}
+
+<h2 id="thuc-hanh-projects-artifacts">Phần 1: Thực hành Claude Projects và Artifacts trên Web</h2>
+<p>Nếu bạn dùng Claude cho nghiên cứu tài liệu, lập kế hoạch hoặc viết nội dung, <strong>Projects</strong> và <strong>Artifacts</strong> là hai tính năng giúp tăng tốc rõ rệt nhất:</p>
+<ol>
+<li><strong>Tạo Project riêng cho từng đầu việc:</strong> vào <em>Projects &rarr; New Project</em> trên <code>claude.ai</code>, tải lên 5–10 tài liệu PDF, bảng số liệu hoặc bài viết mẫu vào mục <em>Project Knowledge</em>, rồi điền chỉ dẫn chung ở ô <em>Set project instructions</em>.</li>
+<li><strong>Gọi Artifacts để ra kết quả trực quan:</strong> thay vì nhận một đoạn code dài trong khung chat, yêu cầu Claude xuất thành <strong>Artifact</strong> (sơ đồ Mermaid, bảng so sánh tương tác, ứng dụng React/HTML) để bấm chạy thử ngay ở khung bên phải.</li>
+</ol>
+<p>Copy mẫu prompt sau vào một Project đã nạp tài liệu sản phẩm để tạo ngay một trang so sánh gói dịch vụ tương tác:</p>
+<pre>Dựa trên tài liệu bảng giá trong Project Knowledge, hãy tạo một Artifact dạng trang web tương tác (HTML/React) giúp khách hàng tự chọn gói dịch vụ phù hợp.
+
+Yêu cầu:
+- Cho phép chọn quy mô nhân sự (dưới 10, 10–50, trên 50) và nhu cầu chính.
+- Tự động gợi ý đúng tên gói, liệt kê 3 quyền lợi cốt lõi và 2 giới hạn cần lưu ý theo đúng tài liệu (không tự thêm tính năng ngoài tài liệu).
+- Giao diện tiếng Việt sạch sẽ, có nút sao chép tóm tắt cấu hình đã chọn.</pre>
+<p>Để viết câu lệnh theo đúng kỹ thuật XML tags và ví dụ ít mẫu (few-shot) mà mô hình Claude phản hồi chính xác nhất, xem thêm bài <a href="/prompt-engineering-claude-a-z-huong-dan-toan-dien-tu-anthropic/">Prompt Engineering với Claude từ A đến Z</a>.</p>
+
+<h2 id="cai-dat-claude-code">Phần 2: Cài đặt Claude Code CLI (chuẩn Native)</h2>
+<p>Để sử dụng Claude như một kỹ sư phần mềm ngay trong terminal, Anthropic khuyến nghị cài đặt bản native thay vì cài qua npm cũ:</p>
+<p><strong>Trên macOS, Linux hoặc WSL:</strong></p>
+<pre>curl -fsSL https://claude.ai/install.sh | bash
+claude --version</pre>
+<p><strong>Trên Windows (PowerShell):</strong></p>
+<pre>irm https://claude.ai/install.ps1 | iex
+claude --version</pre>
+<p>Sau khi cài xong, di chuyển vào thư mục dự án và đăng nhập bằng tài khoản Claude Pro/Max hoặc tài khoản Anthropic Console:</p>
+<pre>cd duong-dan/toi/du-an
+claude auth login
+claude</pre>
+
+<h2 id="thiet-lap-claude-md">Bước quan trọng: Tạo tệp CLAUDE.md ở gốc dự án</h2>
+<p>Mỗi khi khởi chạy <code>claude</code> trong một thư mục, agent sẽ tự tìm và đọc tệp <code>CLAUDE.md</code>. Đây là nơi bạn ghi những quy chuẩn ngắn gọn để Claude không đoán mò lệnh test hay phá hỏng kiến trúc sẵn có:</p>
+<pre># CLAUDE.md
+
+## Lệnh kiểm tra bắt buộc
+- Chạy test: `pytest -q`
+- Kiểm tra định dạng: `ruff check .`
+
+## Kiến trúc &amp; Quy ước
+- Toàn bộ logic API nằm trong `app/services/`, route chỉ nhận request và gọi service.
+- Không sửa trực tiếp các file migration đã phát hành trong `migrations/`.
+- Mọi thay đổi ở tầng xử lý dữ liệu phải giữ nguyên schema đầu ra hoặc cập nhật cả test tương ứng.
+
+## Quy tắc làm việc
+- Trước khi sửa hơn 3 tệp, trình bày ngắn kế hoạch và đợi xác nhận.
+- Chỉ báo cáo đã hoàn thành sau khi chạy `pytest -q` và thấy tất cả test pass.</pre>
+
+<h2 id="lenh-thuc-hanh-hang-ngay">Các lệnh Claude Code dùng hằng ngày &amp; Claude Code Artifacts</h2>
+<p>Khi đã vào phiên làm việc trong terminal, bốn thao tác dưới đây chiếm 90% nhu cầu thực tế:</p>
+<ul>
+<li><strong>Làm việc tương tác theo từng bước (<code>claude</code>):</strong> gõ yêu cầu cụ thể kèm đường dẫn tệp. Dùng lệnh gạch chéo <code>/clear</code> khi chuyển sang một tính năng khác hẳn để làm sạch ngữ cảnh cũ và tiết kiệm token.</li>
+<li><strong>Tiếp tục phiên gần nhất (<code>claude -c</code>):</strong> mở lại cuộc trò chuyện trước đó trong cùng thư mục dự án mà không mất mạch suy luận.</li>
+<li><strong>Chạy không tương tác trong script/CI (<code>claude -p</code>):</strong> dùng chế độ Print Mode kết hợp giới hạn vòng lặp để tự động rà lỗi hoặc sinh báo cáo JSON:</li>
+</ul>
+<pre>claude -p "Kiểm tra git diff hiện tại, liệt kê các rủi ro bảo mật hoặc edge case bị sót" --max-turns 3 --output-format json</pre>
+<ul>
+<li><strong>Tạo Claude Code Artifacts ngay từ terminal:</strong> khi kết quả phân tích PR, log lỗi hoặc so sánh phương án quá dài khó đọc trong cửa sổ dòng lệnh, bạn chỉ cần gõ yêu cầu trực tiếp bằng ngôn ngữ tự nhiên trong phiên chat:</li>
+</ul>
+<pre>Tạo một artifact tổng hợp toàn bộ thay đổi của nhánh hiện tại so với main, chú thích từng file đã sửa, các test đã chạy và những điểm cần người duyệt kiểm tra kỹ.</pre>
+<p>Claude sẽ đóng gói ngữ cảnh phiên terminal thành một trang web tương tác riêng tư trên <code>claude.ai</code> để bạn xem dễ dàng hoặc chia sẻ cho đồng đội duyệt PR.</p>
+
+<h2 id="kiem-soat-quyen-chi-phi">Kiểm soát quyền hạn, MCP và chi phí sử dụng</h2>
+<div class="callout"><p><strong>Nguyên tắc an toàn:</strong> luôn để Claude Code hỏi duyệt trước khi chạy lệnh shell có khả năng thay đổi hệ thống hoặc push Git; không cấp quyền tự động chạy mọi lệnh trên thư mục nhạy cảm.</p></div>
+<ul>
+<li><strong>Kết nối công cụ ngoài qua MCP:</strong> nếu muốn Claude Desktop hoặc Claude Code đọc trực tiếp dữ liệu từ cơ sở dữ liệu nội bộ hay hệ thống quản lý công việc, bạn có thể làm theo bài <a href="/huong-dan-viet-mcp-server-dau-tien-ket-noi-claude-cursor/">hướng dẫn viết MCP Server đầu tiên kết nối Claude</a>.</li>
+<li><strong>Tách việc nhỏ, xóa ngữ cảnh đúng lúc:</strong> mỗi đoạn chat càng dài thì mỗi lượt gửi tiếp theo càng tốn nhiều token lịch sử. Chia theo từng đầu việc nhỏ và dùng <code>/clear</code> giúp phản hồi vừa nhanh vừa chính xác hơn.</li>
+<li><strong>Đối chiếu với công cụ cùng nhóm:</strong> nếu bạn muốn so sánh cách vận hành terminal agent giữa các hãng, hãy đọc thêm <a href="/huong-dan-su-dung-codex-openai/">hướng dẫn OpenAI Codex</a> và <a href="/huong-dan-su-dung-antigravity-google/">hướng dẫn Google Antigravity</a>.</li>
+</ul>

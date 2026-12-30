@@ -1,0 +1,85 @@
+slug: huong-dan-su-dung-antigravity-google
+title: Hướng dẫn sử dụng Google Antigravity từ A đến Z: App, IDE Extensions và agy CLI
+description: Hướng dẫn thực hành Google Antigravity cho người mới và lập trình viên: cài đặt, chọn mô hình Gemini 4 Neon/Carbon/Hydrogen/Orchestrator, dùng App, IDE Extensions, agy CLI, Skills và MCP.
+category: Tutorials
+keyword: hướng dẫn sử dụng antigravity, google antigravity là gì, cách dùng antigravity, agy cli, antigravity ide
+published: 2026-12-30
+updated: 2026-12-30
+read: 11
+image: /images/huong-dan-su-dung-antigravity-google.jpg
+image_alt: Môi trường làm việc Google Antigravity trên desktop App, IDE Extensions và agy CLI
+image_caption: Google Antigravity tích hợp agent lập kế hoạch, sửa nhiều tệp và kiểm thử trực tiếp trong một không gian.
+faq: Google Antigravity là gì, khác gì Gemini trên web? || Gemini trên web là trợ lý trò chuyện và nghiên cứu văn bản; còn Google Antigravity là nền tảng phát triển phần mềm và tác vụ nhiều bước tích hợp agent (gồm Antigravity App, Antigravity IDE / IDE Extensions và agy CLI) có khả năng đọc sửa kho mã nguồn, chạy lệnh terminal, kiểm thử trình duyệt và điều phối nhiều subagent song song.
+faq: Gói miễn phí của Google Antigravity dùng được những bề mặt và mô hình nào? || Người dùng tài khoản Google cá nhân miễn phí có thể tải và sử dụng Antigravity App, Antigravity IDE, tiện ích mở rộng IDE và agy CLI với mô hình Gemini 4 Hydrogen (theo hạn mức định kỳ). Các mô hình suy luận sâu như Gemini 4 Neon, Gemini 4 Carbon hoặc Orchestrator yêu cầu gói trả phí như Google AI Pro, Google AI Ultra, Team Standard/Premium hoặc Pay-As-You-Go.
+faq: Tài khoản Google Workspace công ty nên dùng bề mặt nào? || Các tài khoản Google Workspace, Team (Gemini for business), Pay-As-You-Go và Gemini Enterprise sử dụng Antigravity App, agy CLI hoặc tiện ích mở rộng IDE chính thức (như VS Code, JetBrains); phiên bản Antigravity IDE độc lập chỉ hỗ trợ tài khoản Google cá nhân.
+faq: Làm sao để Antigravity không tự ý chạy lệnh nguy hiểm trên máy? || Trong phần Settings của Antigravity App (hoặc cấp từng Project), bạn đặt Tool Execution Policy sang request-review hoặc strict, bật Terminal Sandbox, và giới hạn Internet Access Policy / Browser Allowlist chỉ cho phép các tên miền cần thiết.
+faq: Kỹ năng (SKILL.md) và MCP trong Antigravity có tác dụng gì? || Tệp SKILL.md giúp đóng gói quy trình chuẩn cho agent tự đọc và làm theo đúng từng bước (như kiểm tra chất lượng, deploy, phân tích dữ liệu), còn MCP kết nối Antigravity với cơ sở dữ liệu, công cụ kiểm thử trình duyệt hay dịch vụ ngoài qua chuẩn chung.
+
+<p><strong>Hướng dẫn sử dụng Google Antigravity</strong> giúp bạn làm chủ nền tảng làm việc lấy tác nhân AI làm trung tâm (AI-first development platform) của Google. Thay vì chỉ gợi ý từng dòng code rời rạc, Antigravity cho phép agent lập kế hoạch, chỉnh sửa nhiều tệp, chạy lệnh kiểm thử trong sandbox, mở trình duyệt kiểm tra giao diện và chạy nhiều subagent song song trên cùng một không gian làm việc.</p>
+
+<h2 id="antigravity-la-gi">3 bề mặt của Google Antigravity: chọn đúng nơi để bắt đầu</h2>
+<p>Tất cả các bề mặt của Antigravity dùng chung cấu hình, máy chủ MCP và kỹ năng (Skills), nhưng phục vụ thói quen làm việc khác nhau:</p>
+<table>
+<thead><tr><th>Bề mặt</th><th>Cách hoạt động</th><th>Điểm mạnh thực tế</th><th>Đối tượng phù hợp</th></tr></thead>
+<tbody>
+<tr><td>Antigravity App</td><td>Ứng dụng desktop độc lập</td><td>Quản lý nhiều dự án, tách luồng subagent song song, khung Auxiliary Pane xem Artifacts, Files Changed, Terminal và lịch hẹn <code>/schedule</code></td><td>Điều phối tác vụ lớn, kiểm thử đa bước, theo dõi nhiều việc cùng lúc</td></tr>
+<tr><td>Antigravity IDE &amp; Extensions</td><td>IDE độc lập hoặc plugin cho VS Code, JetBrains, Android Studio, Visual Studio, Zed, Xcode, Eclipse</td><td>Gợi ý dòng lệnh Tab / Tab-to-Jump, sửa nhanh tại chỗ (<code>⌘+I</code> / <code>Ctrl+I</code>), xem Diff trực tiếp trong file đang mở</td><td>Lập trình viên muốn giữ nguyên trình soạn thảo quen thuộc nhưng có AI hỗ trợ sâu</td></tr>
+<tr><td>Antigravity CLI (<code>agy</code>)</td><td>Giao diện dòng lệnh nhẹ trong terminal</td><td>Khởi chạy nhanh ngay tại thư mục repo, kiểm tra hạn mức bằng <code>/usage</code>, đồng bộ lịch sử hội thoại qua <code>@conversation</code></td><td>Người thích thao tác nhanh bằng bàn phím hoặc làm việc qua SSH/terminal</td></tr>
+</tbody>
+</table>
+
+{{fig:antigravity-workflow|Quy trình thực hành chuẩn trên Google Antigravity: chọn bề mặt, chọn mô hình phù hợp, nạp ngữ cảnh và kiểm soát thực thi qua Planning Mode &amp; Sandbox.}}
+
+<h2 id="cai-dat-va-dang-nhap">Bước 1: Cài đặt và đăng nhập đúng loại tài khoản</h2>
+<ol>
+<li>Truy cập trang chính thức <strong>antigravity.google</strong> để tải bộ cài phù hợp cho macOS, Windows hoặc Linux (chọn Antigravity App, tiện ích mở rộng cho IDE bạn đang dùng, hoặc cài đặt <code>agy</code> CLI).</li>
+<li>Khi mở lần đầu, chọn phương thức đăng nhập phù hợp:
+<ul>
+<li><strong>Tài khoản Google cá nhân:</strong> dùng được trên cả Antigravity App, Antigravity IDE độc lập, IDE Extensions và <code>agy</code> CLI.</li>
+<li><strong>Google Workspace / Team Standard &amp; Team Premium / Pay-As-You-Go:</strong> dùng trên Antigravity App, IDE Extensions và <code>agy</code> CLI (lưu ý dùng nút đăng nhập Google Workspace / Enterprise SSO / Google Cloud project theo hướng dẫn quản trị của công ty).</li>
+</ul>
+</li>
+<li>Mở thư mục dự án (Project) có sẵn Git sạch sẽ để bắt đầu phiên làm việc đầu tiên.</li>
+</ol>
+
+<h2 id="chon-mo-hinh-phu-hop">Bước 2: Chọn đúng mô hình (Neon, Carbon, Hydrogen, Orchestrator)</h2>
+<p>Trong thanh chọn mô hình (Model Selector) của Antigravity, bạn sẽ gặp bốn tên gọi đặc trưng. Hiểu đúng vai trò từng mô hình giúp tiết kiệm hạn mức mà vẫn ra kết quả chuẩn:</p>
+<table>
+<thead><tr><th>Tên mô hình</th><th>Vai trò chính</th><th>Điều kiện gói</th><th>Khi nào nên chọn</th></tr></thead>
+<tbody>
+<tr><td>Gemini 4 Hydrogen</td><td>Mô hình phản hồi nhanh, nhẹ</td><td>Có sẵn trên mọi gói (kể cả Free và Starter)</td><td>Hỏi đáp nhanh, sửa lỗi nhỏ, viết hàm ngắn, đổi tên biến</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>Mô hình frontier cân bằng giữa tốc độ và chất lượng</td><td>Gói trả phí (Google AI Pro/Ultra, Team, PAYG, Enterprise)</td><td>Viết tính năng trọn vẹn, rà soát code, phân tích tài liệu kỹ thuật</td></tr>
+<tr><td>Gemini 4 Neon</td><td>Mô hình suy luận flagship (hỗ trợ Low, Medium, High, Extra thinking)</td><td>Gói trả phí (Google AI Pro/Ultra, Team, PAYG, Enterprise)</td><td>Kiến trúc hệ thống phức tạp, gỡ lỗi khó nhiều lớp, lập kế hoạch lớn</td></tr>
+<tr><td>Orchestrator</td><td>Ghép mô hình lập kế hoạch (Neon/Carbon) với mô hình thực thi nhanh (Hydrogen)</td><td>Theo gói hỗ trợ mô hình điều phối</td><td>Tác vụ dài nhiều bước vừa cần thiết kế chắc vừa cần chỉnh sửa nhiều tệp nhanh</td></tr>
+</tbody>
+</table>
+
+<h2 id="thuc-hanh-antigravity-app">Bước 3: Thực hành điều phối tác vụ trong Antigravity App</h2>
+<p>Antigravity App phát huy sức mạnh rõ nhất khi bạn giao cho agent một nhiệm vụ trọn gói thay vì hỏi từng câu vụn vặt:</p>
+<ol>
+<li><strong>Dùng <code>@</code> để ghim đúng ngữ cảnh:</strong> trong khung chat, gõ <code>@</code> để gắn chính xác tệp, thư mục, phiên terminal hoặc công cụ MCP liên quan thay vì bắt agent tự đoán tìm trong cả kho mã nguồn lớn.</li>
+<li><strong>Bật <code>/plan</code> cho việc nhiều bước:</strong> với những thay đổi đụng từ 3 tệp trở lên, hãy bắt đầu bằng lệnh <code>/plan</code> (Planning Mode) để agent lập bản kế hoạch rõ ràng, bạn duyệt xong rồi mới chuyển sang bước thực thi.</li>
+<li><strong>Theo dõi ở khung bên phải (Auxiliary Pane):</strong> quan sát các tệp đang thay đổi (<em>Files Changed</em>), tiến trình các subagent con (<em>Subagents</em>), nhật ký lệnh (<em>Terminals</em>) và bản báo cáo/tài liệu kết quả (<em>Artifacts</em>).</li>
+<li><strong>Hẹn lịch chạy tự động bằng <code>/schedule</code>:</strong> khi có đầu việc lặp lại định kỳ (như kiểm tra báo cáo hằng tuần hoặc quét lỗi định kỳ), bạn có thể tạo lịch hẹn ngay trong mục <em>Scheduled Tasks</em>.</li>
+</ol>
+<p>Mẫu yêu cầu rõ ràng để bạn thử ngay trong một dự án web hoặc API:</p>
+<pre>/plan Đọc @src/routes/ và @tests/api.test.ts. Hãy bổ sung kiểm tra dữ liệu đầu vào cho endpoint tạo đơn hàng (bắt buộc có mã sản phẩm, số lượng &gt; 0, số điện thoại hợp lệ), chạy lại bộ test và tóm tắt các tệp đã chỉnh sửa.</pre>
+
+<h2 id="thuc-hanh-ide-va-cli">Bước 4: Tăng tốc viết code với IDE Extensions và agy CLI</h2>
+<p>Khi muốn tự tay gõ code nhưng có AI hỗ trợ tức thì, kết hợp ba thao tác trên IDE Extension (hoặc Antigravity IDE):</p>
+<ul>
+<li><strong>Tab / Supercomplete &amp; Tab-to-Jump:</strong> nhấn <code>Tab</code> để nhận gợi ý hoàn chỉnh khối code, tự thêm dòng <code>import</code> thiếu hoặc nhảy con trỏ tới vị trí cần sửa kế tiếp.</li>
+<li><strong>Lệnh nội tuyến (<code>⌘+I</code> trên macOS / <code>Ctrl+I</code> trên Windows/Linux):</strong> bôi đen một hàm bất kỳ, nhấn phím tắt và gõ yêu cầu ngắn gọn như <em>"Tách phần kiểm tra điều kiện thành helper riêng và viết docstring"</em>.</li>
+<li><strong>Dùng <code>agy</code> trong terminal:</strong> chạy lệnh <code>agy</code> tại thư mục dự án khi bạn muốn hỏi nhanh, chạy lệnh sửa lỗi, kiểm tra hạn mức bằng <code>/usage</code> hoặc thoát nhanh bằng <code>/exit</code>. Cấu hình CLI nằm tập trung tại <code>~/.gemini/antigravity-cli/settings.json</code>.</li>
+</ul>
+<pre>cd duong-dan/toi/du-an
+agy</pre>
+<p>Bên trong giao diện <code>agy</code>, gõ <code>/help</code> để xem danh sách lệnh gạch chéo mới nhất và <code>/usage</code> để theo dõi hạn mức theo gói hiện tại.</p>
+
+<h2 id="mo-rong-va-bao-mat">Bước 5: Mở rộng bằng Skills, MCP và khóa an toàn Sandbox</h2>
+<div class="callout"><p><strong>Khuyến nghị bảo mật khi làm dự án thật:</strong> vào <em>Settings</em> (toàn cục hoặc riêng từng Project) để bật <strong>Terminal Sandbox</strong>, đặt <strong>Tool Execution Policy</strong> ở chế độ <code>request-review</code> hoặc <code>proceed-in-sandbox</code>, và giữ chính sách đọc tệp ngoài workspace ở mức <code>ask</code> hoặc <code>deny</code>.</p></div>
+<ul>
+<li><strong>Chuẩn hóa quy tắc dự án bằng Rules &amp; Skills (<code>SKILL.md</code>):</strong> đặt quy tắc mã nguồn trong thư mục cấu hình của dự án và cài các kỹ năng từ tab <strong>Plugins / Marketplace</strong> để agent tuân thủ đúng chuẩn của đội ngũ (ví dụ kiểm tra bảo mật, quy tắc giao diện, thao tác cloud).</li>
+<li><strong>Kết nối hệ thống ngoài qua MCP:</strong> cài đặt máy chủ MCP để agent tra cứu tài liệu hoặc cơ sở dữ liệu có kiểm soát — xem thêm bài <a href="/giao-thuc-mcp-ung-dung-doanh-nghiep/">giao thức MCP và ứng dụng cho doanh nghiệp</a>.</li>
+<li><strong>So sánh để chọn đúng công cụ:</strong> nếu bạn muốn tận dụng tốt hơn mảng nghiên cứu tài liệu văn phòng của Google, xem thêm <a href="/huong-dan-su-dung-gemini-tu-a-den-z/">hướng dẫn Google Gemini</a>; nếu muốn đối chiếu phong cách agent terminal từ OpenAI và Anthropic, xem thêm <a href="/huong-dan-su-dung-codex-openai/">OpenAI Codex</a> và <a href="/huong-dan-su-dung-claude-va-claude-code/">Claude Code</a>.</li>
+</ul>
