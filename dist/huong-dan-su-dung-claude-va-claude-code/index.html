@@ -64,6 +64,8 @@
 <li><strong>Tạo Project riêng cho từng đầu việc:</strong> vào <em>Projects &rarr; New Project</em> trên <code>claude.ai</code>, tải lên 5–10 tài liệu PDF, bảng số liệu hoặc bài viết mẫu vào mục <em>Project Knowledge</em>, rồi điền chỉ dẫn chung ở ô <em>Set project instructions</em>.</li>
 <li><strong>Gọi Artifacts để ra kết quả trực quan:</strong> thay vì nhận một đoạn code dài trong khung chat, yêu cầu Claude xuất thành <strong>Artifact</strong> (sơ đồ Mermaid, bảng so sánh tương tác, ứng dụng React/HTML) để bấm chạy thử ngay ở khung bên phải.</li>
 </ol>
+
+<figure class="figure figure-ui"><img src="/images/guides/claude-projects-artifacts-ui.png" alt="Giao diện Claude Projects và Artifacts với mũi tên chỉ vào Project Knowledge, khung nhập yêu cầu, khung chạy thử bên phải và nút Publish Artifact" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Làm việc với Claude Projects &amp;amp; Artifacts: ① Nạp tài liệu vào Project Knowledge, ② Nút Copy/Publish Artifact, ③ Yêu cầu tạo giao diện tương tác, ④ Chạy thử trực tiếp ở khung phải.</figcaption></figure>
 <p>Copy mẫu prompt sau vào một Project đã nạp tài liệu sản phẩm để tạo ngay một trang so sánh gói dịch vụ tương tác:</p>
 <pre>Dựa trên tài liệu bảng giá trong Project Knowledge, hãy tạo một Artifact dạng trang web tương tác (HTML/React) giúp khách hàng tự chọn gói dịch vụ phù hợp.
 
@@ -116,6 +118,8 @@ claude</pre>
 </ul>
 <pre>Tạo một artifact tổng hợp toàn bộ thay đổi của nhánh hiện tại so với main, chú thích từng file đã sửa, các test đã chạy và những điểm cần người duyệt kiểm tra kỹ.</pre>
 <p>Claude sẽ đóng gói ngữ cảnh phiên terminal thành một trang web tương tác riêng tư trên <code>claude.ai</code> để bạn xem dễ dàng hoặc chia sẻ cho đồng đội duyệt PR.</p>
+
+<figure class="figure figure-ui"><img src="/images/guides/claude-code-cli-ui.png" alt="Màn hình terminal Claude Code CLI với mũi tên chỉ vào CLAUDE.md, các lệnh /clear/-c/-p, kết quả pytest và link Claude Code Artifact" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Thực hành Claude Code CLI trên terminal: ① Đọc CLAUDE.md, ② Dùng /clear, -c và -p, ③ Sửa nhiều tệp &amp;amp; chạy pytest xác nhận, ④ Xuất Claude Code Artifact tóm tắt PR.</figcaption></figure>
 
 <h2 id="kiem-soat-quyen-chi-phi">Kiểm soát quyền hạn, MCP và chi phí sử dụng</h2>
 <div class="callout"><p><strong>Nguyên tắc an toàn:</strong> luôn để Claude Code hỏi duyệt trước khi chạy lệnh shell có khả năng thay đổi hệ thống hoặc push Git; không cấp quyền tự động chạy mọi lệnh trên thư mục nhạy cảm.</p></div>

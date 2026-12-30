@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity | AI Agent Việt Nam</title>
+<meta name="description" content="Cách dùng Gemini Gem phân loại bài tập lẻ và dùng Google Antigravity quét 1.063 đề thi HSG Toán 10–11–12 (22.556 câu), lọc trùng, kiểm định 0 lỗi và gộp thành 3 tuyển tập PDF theo chuyên đề.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity | AI Agent Việt Nam">
+<meta property="og:description" content="Cách dùng Gemini Gem phân loại bài tập lẻ và dùng Google Antigravity quét 1.063 đề thi HSG Toán 10–11–12 (22.556 câu), lọc trùng, kiểm định 0 lỗi và gộp thành 3 tuyển tập PDF theo chuyên đề.">
+<meta property="og:url" content="https://aiagent.vn/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai/">
+<meta property="og:image" content="https://aiagent.vn/og/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity", "description": "Cách dùng Gemini Gem phân loại bài tập lẻ và dùng Google Antigravity quét 1.063 đề thi HSG Toán 10–11–12 (22.556 câu), lọc trùng, kiểm định 0 lỗi và gộp thành 3 tuyển tập PDF theo chuyên đề.", "inLanguage": "vi-VN", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://aiagent.vn/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai/", "image": "https://aiagent.vn/og/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai.png", "keywords": "phân loại bài tập bằng ai, xây dựng ngân hàng đề thi, lọc trùng câu hỏi latex, tuyển tập chuyên đề toán ai, antigravity cho giáo viên", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity", "item": "https://aiagent.vn/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tại sao nên lọc trùng câu hỏi khi gom nhiều đề thi thử và đề học sinh giỏi?", "acceptedAnswer": {"@type": "Answer", "text": "Kho đề tổng hợp từ nhiều trường và nhiều năm thường lặp lại các câu kinh điển (đặc biệt ở phần câu hỏi mức độ nhận biết hoặc đề thi thử dùng lại ngân hàng cũ). Lọc trùng giúp tuyển tập gọn hơn, tránh mất thời gian giảng đi giảng lại cùng một câu và có file log riêng để đối chiếu khi cần."}}, {"@type": "Question", "name": "Nếu chỉ có 20–40 câu trong 1 tệp Word hoặc PDF thì có cần mở Antigravity không?", "acceptedAnswer": {"@type": "Answer", "text": "Không nhất thiết. Với 1 đến 3 đề lẻ, bạn chỉ cần tạo một Gem trên Google Gemini chứa sẵn bảng mã chuyên đề của tổ bộ môn, dán đề vào để AI gắn nhãn chuyên đề và xuất bảng ma trận trong chưa đầy 1 phút."}}, {"@type": "Question", "name": "Khi biên dịch hàng trăm file LaTeX sang PDF có hay gặp lỗi thiếu gói hình vẽ không?", "acceptedAnswer": {"@type": "Answer", "text": "Có, đặc biệt với hình học phẳng/không gian dùng các thư viện TikZ mở rộng như angles, quotes, intersections hoặc through. Trong Antigravity, agent tự đọc log lỗi biên dịch của xelatex, bổ sung gói còn thiếu vào template chung và chạy lại cho đến khi sạch lỗi."}}, {"@type": "Question", "name": "Ngoài gom tuyển tập PDF, có thể dùng Antigravity để tạo phiếu bài tập cho học sinh tự luyện không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Bạn có thể yêu cầu agent tạo hoặc chỉnh sửa công cụ sinh phiếu bài tập tùy chỉnh: chọn 1 dạng bài nhưng lặp lại nhiều lần trên cùng trang A4 để học sinh rèn phản xạ, đồng thời chỉnh kích cỡ hình vẽ và chữ cái phù hợp lứa tuổi."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Automation</nav>
+<header class="article-head"><span class="kicker">Automation</span><h1>Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity</h1>
+<p class="lede">Cách dùng Gemini Gem phân loại bài tập lẻ và dùng Google Antigravity quét 1.063 đề thi HSG Toán 10–11–12 (22.556 câu), lọc trùng, kiểm định 0 lỗi và gộp thành 3 tuyển tập PDF theo chuyên đề.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-30">30/12/2026</time></span><span>Cập nhật <time datetime="2026-12-30">30/12/2026</time></span><span>10 phút đọc</span></div></header>
+<figure class="figure figure-img hero-fig"><img src="/images/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai.jpg" alt="Phân loại hàng nghìn câu hỏi bài tập theo chuyên đề và mức độ nhận thức bằng AI" width="960" height="600" loading="eager" fetchpriority="high" decoding="async"><figcaption>Từ kho đề rời rạc sang tuyển tập PDF theo chuyên đề có mục lục nhảy trang và thống kê mức độ tự động.</figcaption></figure>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#gemini-cho-de-le">Luồng 1: Dùng Gemini Gem phân loại nhanh 1–3 đề lẻ (20–50 câu)</a></li><li><a href="#case-study-1063-de">Luồng 2: Minh họa phiên thực tế xử lý 1.063 đề thi HSG trên Antigravity</a></li><li><a href="#bang-ket-qua-thuc-te">Số liệu thực tế đạt được từ bộ 3 tuyển tập</a></li><li><a href="#mau-lenh-phan-loai">Mẫu câu lệnh phân loại &amp; xuất tuyển tập dùng ngay</a></li><li><a href="#phieu-bai-tap-tuy-chinh">Mở rộng: Sinh phiếu bài tập lặp dạng bài cho học sinh rèn luyện</a></li></ol></nav>
+<article class="prose">
+<p><strong>Phân loại bài tập và xây dựng tuyển tập chuyên đề</strong> là công việc ngốn nhiều thời gian nhất của giáo viên dạy ôn thi hoặc bồi dưỡng học sinh giỏi. Nếu chỉ có một hai đề kiểm tra, bạn có thể ngồi gắn nhãn bằng tay; nhưng khi kho tài liệu lên tới vài trăm đề qua nhiều năm, việc phân loại thủ công gần như bất khả thi. Kết hợp đúng <strong>Google Gemini</strong> (cho đề lẻ) và <strong>Google Antigravity</strong> (cho cả kho đề hàng nghìn câu) giúp biến đống tệp rời rạc thành bộ tuyển tập sạch sẽ chỉ sau vài lượt lệnh.</p>
+
+<h2 id="gemini-cho-de-le">Luồng 1: Dùng Gemini Gem phân loại nhanh 1–3 đề lẻ (20–50 câu)</h2>
+<p>Khi vừa tải về 1–2 đề thi thử mới và muốn nhặt nhanh vài câu thuộc chuyên đề đang dạy trên lớp, hãy dùng <strong>Gems</strong> trên Google Gemini:</p>
+<ol>
+<li>Tạo một Gem mới đặt tên <em>"Phân loại câu hỏi theo ma trận tổ"</em> (xem hướng dẫn tạo Gem trong bài <a href="/huong-dan-su-dung-gemini-tu-a-den-z/">Hướng dẫn Google Gemini A–Z</a>).</li>
+<li>Trong phần <em>Knowledge</em> của Gem, tải lên bảng danh mục chuyên đề của khối (ví dụ 20 chuyên đề Toán 12) và định nghĩa 4 mức độ: Nhận biết (NB), Thông hiểu/Trung bình (TB), Vận dụng (VD), Vận dụng cao (VDC).</li>
+<li>Mỗi lần có đề mới, đính kèm PDF/ảnh vào Gem và yêu cầu xuất ra bảng gồm: <code>Số câu | Dạng thức (TN/ĐS/TLN/TL) | Chuyên đề | Mức độ | Ý tưởng giải 1 dòng</code>.</li>
+</ol>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 350" role="img" aria-label="Quy trình 4 bước phân loại kho bài tập lớn và xuất tuyển tập PDF theo chuyên đề" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-phan-loai-bai-tap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="12" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="43.0" r="17" class="dot "/><text x="52" y="48.0" class="t num " text-anchor="middle">1</text><text x="86" y="39" class="t " text-anchor="start">Gom thư mục đề &amp; bảng mã</text><text x="86" y="59" class="s " text-anchor="start">Tập hợp file .tex cùng bảng chuyên đề và 4 mức độ</text><rect x="20" y="100" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="131.0" r="17" class="dot a"/><text x="52" y="136.0" class="t num a" text-anchor="middle">2</text><text x="86" y="127" class="t a" text-anchor="start">Tách câu &amp; lọc trùng tuyệt đối</text><text x="86" y="147" class="s a" text-anchor="start">Gắn nhãn loại câu, mức độ và lưu log câu trùng lặp</text><path d="M255.0 76 L255.0 97" class="arr" marker-end="url(#ah-phan-loai-bai-tap)"/><rect x="20" y="188" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="219.0" r="17" class="dot "/><text x="52" y="224.0" class="t num " text-anchor="middle">3</text><text x="86" y="215" class="t " text-anchor="start">Kiểm định &amp; biên dịch song song</text><text x="86" y="235" class="s " text-anchor="start">Chạy QA cú pháp và biên dịch nhiều luồng xelatex (0 lỗi)</text><path d="M255.0 164 L255.0 185" class="arr" marker-end="url(#ah-phan-loai-bai-tap)"/><rect x="20" y="276" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="307.0" r="17" class="dot a"/><text x="52" y="312.0" class="t num a" text-anchor="middle">4</text><text x="86" y="303" class="t a" text-anchor="start">Gộp tuyển tập PDF theo khối</text><text x="86" y="323" class="s a" text-anchor="start">Xuất 1 PDF hoàn chỉnh kèm bảng thống kê &amp; mục lục nhảy trang</text><path d="M255.0 252 L255.0 273" class="arr" marker-end="url(#ah-phan-loai-bai-tap)"/></svg><figcaption>Quy trình 4 bước phân loại kho bài tập lớn trên Antigravity: chuẩn hóa thư mục, lọc trùng, biên dịch song song và gộp tuyển tập PDF hoàn chỉnh.</figcaption></figure>
+
+<h2 id="case-study-1063-de">Luồng 2: Minh họa phiên thực tế xử lý 1.063 đề thi HSG trên Antigravity</h2>
+<p>Khi cần xây dựng hẳn một bộ tuyển tập lớn cho cả 3 khối 10, 11, 12 từ kho đề thi học sinh giỏi đã chuyển sang LaTeX (<code>.tex</code>), dưới đây là quy trình thật qua 4 lượt trao đổi ngắn gọn trên Google Antigravity:</p>
+<ol>
+<li><strong>Lượt 1 – Giao thư mục &amp; yêu cầu phân loại:</strong> Giáo viên dùng ký tự <code>@</code> gắn thẳng thư mục chứa đề khối 12 và gõ: <em>"Sử dụng các đề thi HSG trong thư mục này, phân loại các câu hỏi theo từng chuyên đề."</em> Agent tự đọc cấu trúc bài, phân loại theo bảng ID chuyên đề, gắn nhãn dạng câu (<code>TN / Đ/S / TLN / TL</code>) và mức độ (<code>NB / TB / VD / VDC</code>).</li>
+<li><strong>Lượt 2 – Yêu cầu xuất PDF &amp; tự vá lỗi biên dịch:</strong> Giáo viên gõ tiếp: <em>"Tạo file PDF cho anh."</em> Antigravity chạy song song 6 luồng <code>xelatex</code> cho 20 file chuyên đề đầu tiên. Ở bước này, 16/20 file biên dịch sạch, riêng 4 chuyên đề hình học báo thiếu thư viện TikZ (<code>angles,quotes</code>, <code>intersections</code>, <code>through</code>). Agent tự đọc log lỗi, bổ sung các gói TikZ vào template và biên dịch lại đạt <strong>0 lỗi</strong> trên cả 20 file (4.241 trang).</li>
+<li><strong>Lượt 3 – Gom thành 1 file PDF duy nhất &amp; lọc trùng:</strong> Khi bổ sung đủ 681 đề khối 12, giáo viên yêu cầu: <em>"Tất cả các đề khối 12 anh chuyển xong rồi, em làm lại nhé, file PDF em gom thành 1 thôi."</em> Agent tự động lọc bỏ 114 câu trùng tuyệt đối (lưu danh sách vào <code>duplicates_log.csv</code> để kiểm chứng), chia 30 phần biên dịch song song rồi gộp thành 1 PDF duy nhất có trang bìa thống kê và mục lục bấm nhảy trang.</li>
+<li><strong>Lượt 4 – Mở rộng đồng bộ cho cả 3 khối 10, 11, 12:</strong> Với câu lệnh cuối <em>"Anh đã tex hóa xong. Em làm thành 3 tuyển tập cho 3 khối nhé"</em>, Antigravity áp dụng cùng quy trình chuẩn cho trọn bộ <strong>1.063 đề thi</strong>.</li>
+</ol>
+
+<h2 id="bang-ket-qua-thuc-te">Số liệu thực tế đạt được từ bộ 3 tuyển tập</h2>
+<p>Toàn bộ 69 tệp <code>.tex</code> phân loại đạt <strong>0 lỗi kiểm định cú pháp</strong> và biên dịch thành 3 tuyển tập PDF hoàn chỉnh:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Khối lớp</th><th>Số đề gốc</th><th>Câu gốc</th><th>Câu trùng đã lọc</th><th>Câu duy nhất</th><th>Số chuyên đề</th><th>Số trang PDF</th><th>Dung lượng</th></tr></thead>
+<tbody>
+<tr><td><strong>Khối 10</strong></td><td>171 đề</td><td>2.987</td><td>26</td><td><strong>2.961</strong></td><td>21 chuyên đề</td><td>1.516 trang</td><td>9,45 MB</td></tr>
+<tr><td><strong>Khối 11</strong></td><td>205 đề</td><td>3.398</td><td>26</td><td><strong>3.372</strong></td><td>23 chuyên đề</td><td>1.901 trang</td><td>12,11 MB</td></tr>
+<tr><td><strong>Khối 12</strong></td><td>687 đề</td><td>16.171</td><td>239</td><td><strong>15.932</strong></td><td>25 chuyên đề</td><td>9.671 trang</td><td>58,74 MB</td></tr>
+<tr><td><strong>Tổng cộng</strong></td><td><strong>1.063 đề</strong></td><td><strong>22.556</strong></td><td><strong>291</strong></td><td><strong>22.265</strong></td><td><strong>69 chuyên đề</strong></td><td><strong>13.088 trang</strong></td><td><strong>80,30 MB</strong></td></tr>
+</tbody>
+</table></div>
+<p>Mỗi cuốn tuyển tập PDF đều có sẵn: trang bìa thống kê tỷ lệ câu theo dạng thức và mức độ, bảng phân bổ chuyên đề, mục lục liên kết bấm tới thẳng từng tiểu chuyên đề, đánh số liên tục (<code>Bài 1</code> đến <code>Bài 15.932</code> ở khối 12) kèm lời giải chi tiết.</p>
+
+<h2 id="mau-lenh-phan-loai">Mẫu câu lệnh phân loại &amp; xuất tuyển tập dùng ngay</h2>
+<p>Dù kho đề của bạn mới có 30 đề hay 500 đề, bạn có thể áp dụng mẫu lệnh dưới đây trong Antigravity App (bật <code>/plan</code> ở bước đầu để duyệt bảng danh sách chuyên đề trước khi chạy):</p>
+<pre>/plan Quét toàn bộ file đề trong @thu-muc-de-thi/khoi-12/ và đối chiếu bảng chuyên đề trong @bang-chuyen-de.md.
+
+Thực hiện lần lượt 4 việc:
+1. Tách từng câu hỏi độc lập, giữ nguyên đáp án và lời giải chi tiết đi kèm.
+2. Phân loại mỗi câu theo [Chuyên đề] &rarr; [Tiểu chuyên đề] &rarr; [Dạng câu: TN/DS/TLN/TL] &rarr; [Mức độ: NB/TB/VD/VDC].
+3. Lọc bỏ các câu trùng lặp tuyệt đối và ghi danh sách câu trùng vào file duplicates_log.csv để đối chiếu.
+4. Chạy kiểm tra cú pháp và biên dịch thành 1 file PDF tổng hợp theo chuyên đề có trang thống kê đầu sách và mục lục liên kết.</pre>
+
+<h2 id="phieu-bai-tap-tuy-chinh">Mở rộng: Sinh phiếu bài tập lặp dạng bài cho học sinh rèn luyện</h2>
+<p>Ngoài tuyển tập đề lớn, trong một phiên làm việc khác trên công cụ dạy học cá nhân, giáo viên dùng Antigravity để nâng cấp tính năng <strong>tạo phiếu bài tập tùy chỉnh</strong>: cho phép chọn <strong>1 dạng bài</strong> nhưng <strong>nhân bản lặp lại nhiều lần</strong> trong cùng một phiếu (ví dụ phiếu luyện nhận dạng chữ cái hoặc tìm và khoanh số), đồng thời có thanh chỉnh <strong>kích cỡ hình và chữ</strong> phù hợp từng lứa tuổi học sinh.</p>
+<div class="callout"><p><strong>Kinh nghiệm kiểm lỗi trực quan:</strong> Khi thấy nút tăng số lần lặp đã hiện nhưng bản in xem trước vẫn chỉ hiển thị 1 bài, giáo viên chụp ảnh màn hình gửi vào chat. Antigravity kiểm tra và phát hiện ngay bảng bài cỡ 100% chiếm gần hết chiều cao trang A4 đẩy các bài sau sang trang kế tiếp — sau đó tự thu gọn khoảng đệm để hiển thị đúng toàn bộ phiếu.</p></div>
+<p>Khi đã có ngân hàng câu hỏi sạch theo chuyên đề, bước tiếp theo là bốc đề theo ma trận và dàn trang thành tập đề ôn tập gọn nhẹ để in phát cho lớp. Đọc tiếp bài <a href="/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/">Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity</a>.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Tại sao nên lọc trùng câu hỏi khi gom nhiều đề thi thử và đề học sinh giỏi?</summary><p>Kho đề tổng hợp từ nhiều trường và nhiều năm thường lặp lại các câu kinh điển (đặc biệt ở phần câu hỏi mức độ nhận biết hoặc đề thi thử dùng lại ngân hàng cũ). Lọc trùng giúp tuyển tập gọn hơn, tránh mất thời gian giảng đi giảng lại cùng một câu và có file log riêng để đối chiếu khi cần.</p></details><details><summary>Nếu chỉ có 20–40 câu trong 1 tệp Word hoặc PDF thì có cần mở Antigravity không?</summary><p>Không nhất thiết. Với 1 đến 3 đề lẻ, bạn chỉ cần tạo một Gem trên Google Gemini chứa sẵn bảng mã chuyên đề của tổ bộ môn, dán đề vào để AI gắn nhãn chuyên đề và xuất bảng ma trận trong chưa đầy 1 phút.</p></details><details><summary>Khi biên dịch hàng trăm file LaTeX sang PDF có hay gặp lỗi thiếu gói hình vẽ không?</summary><p>Có, đặc biệt với hình học phẳng/không gian dùng các thư viện TikZ mở rộng như angles, quotes, intersections hoặc through. Trong Antigravity, agent tự đọc log lỗi biên dịch của xelatex, bổ sung gói còn thiếu vào template chung và chạy lại cho đến khi sạch lỗi.</p></details><details><summary>Ngoài gom tuyển tập PDF, có thể dùng Antigravity để tạo phiếu bài tập cho học sinh tự luyện không?</summary><p>Có. Bạn có thể yêu cầu agent tạo hoặc chỉnh sửa công cụ sinh phiếu bài tập tùy chỉnh: chọn 1 dạng bài nhưng lặp lại nhiều lần trên cùng trang A4 để học sinh rèn phản xạ, đồng thời chỉnh kích cỡ hình vẽ và chữ cái phù hợp lứa tuổi.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/"><small>Automation</small><strong>Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity</strong></a><a href="/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/"><small>Tutorials</small><strong>Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity</strong></a><a href="/huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Gemini và Antigravity cho giáo viên: Lộ trình thực chiến từ A đến Z</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

@@ -44,6 +44,11 @@ ORDER = [
     "huong-dan-su-dung-claude-va-claude-code",
     "huong-dan-su-dung-antigravity-google",
     "huong-dan-su-dung-grok-ai",
+    "huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien",
+    "soan-giao-an-khbd-5512-bang-gemini-va-antigravity",
+    "phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai",
+    "soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity",
+    "chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai",
     "json-prompt-la-gi",
     "9-prompt-bat-tu-duy-phan-bien",
     "300-prompt-mau-cua-openai",
@@ -113,6 +118,15 @@ CLUSTERS = {
         "huong-dan-su-dung-claude-va-claude-code",
         "huong-dan-su-dung-antigravity-google",
         "huong-dan-su-dung-grok-ai",
+    },
+    "education": {
+        "huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien",
+        "soan-giao-an-khbd-5512-bang-gemini-va-antigravity",
+        "phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai",
+        "soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity",
+        "chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai",
+        "huong-dan-su-dung-gemini-tu-a-den-z",
+        "huong-dan-su-dung-antigravity-google",
     },
 }
 
@@ -199,7 +213,19 @@ def render_figs(body):
         name, _, cap = m.group(1).partition("|")
         return f'<figure class="figure">{FIGS[name.strip()]()}<figcaption>{e(cap.strip())}</figcaption></figure>'
 
+    def sub_ui(m):
+        parts = [p.strip() for p in m.group(1).split("|")]
+        name = parts[0]
+        alt = parts[1] if len(parts) > 1 else ""
+        cap = parts[2] if len(parts) > 2 else alt
+        return (
+            f'<figure class="figure figure-ui">'
+            f'<img src="/images/guides/{e(name)}.png" alt="{e(alt)}" width="1200" height="720" loading="lazy" decoding="async">'
+            f'<figcaption>{e(cap)}</figcaption></figure>'
+        )
+
     body = re.sub(r"\{\{fig:(.*?)\}\}", sub, body)
+    body = re.sub(r"\{\{ui:(.*?)\}\}", sub_ui, body)
     return re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', body, flags=re.S)
 
 

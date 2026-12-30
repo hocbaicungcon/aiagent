@@ -57,6 +57,8 @@ docker run -d --name n8n-agent \
 <h2 id="lap-rap-nodes">Bước 3. Lắp ráp từng Node trên canvas n8n</h2>
 <p>Tạo một Workflow mới, đặt tên là <code>Lead_Qualifier_Agent</code> và nối lần lượt các Node sau từ trái sang phải:</p>
 
+{{ui:n8n-ui|Giao diện canvas n8n nối 4 node Webhook, AI Agent, Tools Google Sheets và Telegram kèm kết quả JSON Output|Bố cục luồng n8n Lead_Qualifier_Agent: ① Node Webhook nhận form, ② Tool Google Sheets &amp; JSON Parser, ③ AI Agent + Memory, ④ Ghi CRM &amp; báo Telegram.}}
+
 <h3>Node 1: Webhook (Nhận yêu cầu từ website)</h3>
 <ul>
 <li><strong>HTTP Method:</strong> chọn <code>POST</code>.</li>

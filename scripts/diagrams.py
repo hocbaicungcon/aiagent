@@ -577,6 +577,75 @@ def f_grok_workflow():
     )
 
 
+def f_giao_vien_roadmap():
+    n = "giao-vien-roadmap"
+    inner = box(135, 12, 290, 54, "Đầu vào của giáo viên", ["SGK, đề PDF, bảng điểm, mẫu phiếu"], "a")
+    inner += arrow(n, [(280, 68), (280, 88), (135, 88), (135, 108)])
+    inner += arrow(n, [(280, 68), (280, 88), (425, 88), (425, 108)])
+    inner += box(20, 110, 230, 86, "Google Gemini (trên web)", ["xử lý nhanh 1–3 tệp, không cài đặt", "Canvas chỉnh từng đoạn & Gems"], "b")
+    inner += box(310, 110, 230, 86, "Google Antigravity (cục bộ)", ["xử lý cả thư mục hàng trăm tệp", "vẽ TikZ, xuất .docx / .pdf hàng loạt"], "")
+    inner += arrow(n, [(135, 198), (135, 216), (280, 216), (280, 232)])
+    inner += arrow(n, [(425, 198), (425, 216), (280, 216), (280, 232)])
+    inner += box(120, 234, 320, 56, "Kiểm duyệt chuyên môn & Đưa lên lớp", ["đối chiếu đáp án, thông tin trường và phát bài"], "a")
+    return svg(n, "Lộ trình chọn công cụ cho giáo viên: Google Gemini xử lý nhanh trên web và Google Antigravity xử lý hàng loạt trên máy", 302, inner)
+
+
+def f_giao_an_5512():
+    return vflow(
+        "giao-an-5512",
+        "Quy trình 4 bước soạn Kế hoạch bài dạy chuẩn Công văn 5512 bằng Gemini và Antigravity",
+        [
+            ("Nạp 2 tệp PDF gốc", "SGK bài học + file Yêu cầu cần đạt để không bịa ví dụ"),
+            ("Chốt khung 5512 & tích hợp", "4 hoạt động + Năng lực số (CV 3456) & An toàn mạng (CV 6206)"),
+            ("Biên tập hoặc xuất .docx chuẩn", "Sửa trên Gemini Canvas hoặc xuất Word (OMML + đồ thị TikZ)"),
+            ("Rà soát mục tiêu & hành chính", "Đối chiếu số trang SGK, tên trường/tổ và bỏ ghi chú thừa"),
+        ],
+        accent={0, 2},
+    )
+
+
+def f_phan_loai_bai_tap():
+    return vflow(
+        "phan-loai-bai-tap",
+        "Quy trình 4 bước phân loại kho bài tập lớn và xuất tuyển tập PDF theo chuyên đề",
+        [
+            ("Gom thư mục đề & bảng mã", "Tập hợp file .tex cùng bảng chuyên đề và 4 mức độ"),
+            ("Tách câu & lọc trùng tuyệt đối", "Gắn nhãn loại câu, mức độ và lưu log câu trùng lặp"),
+            ("Kiểm định & biên dịch song song", "Chạy QA cú pháp và biên dịch nhiều luồng xelatex (0 lỗi)"),
+            ("Gộp tuyển tập PDF theo khối", "Xuất 1 PDF hoàn chỉnh kèm bảng thống kê & mục lục nhảy trang"),
+        ],
+        accent={1, 3},
+    )
+
+
+def f_soan_de_thi():
+    return vflow(
+        "soan-de-thi",
+        "Quy trình 4 bước soạn đề thi và đóng tập đề ôn tập tiết kiệm giấy",
+        [
+            ("Lập ma trận & lọc đề gốc", "Chốt cấu trúc 4 phần (TN/ĐS/TLN/TL), bỏ mã đề hoán vị"),
+            ("Chuyển mô hình nhẹ khi chạy lô", "Dùng Gemini 4 Hydrogen để xử lý hàng loạt nhanh và tiết kiệm"),
+            ("Dàn trang in tiết kiệm giấy", "Cỡ chữ 11pt, lề 1cm, hình cạnh chữ, tự chia 4/2/1 cột"),
+            ("Tách tập Đề & Đáp án nhanh", "Phần đầu in phát học sinh, phần sau có link nhảy trang lời giải"),
+        ],
+        accent={0, 2},
+    )
+
+
+def f_pdf_latex_word():
+    return vflow(
+        "pdf-latex-word",
+        "Quy trình 4 bước chuyển đề thi PDF sang LaTeX và Word giữ nguyên công thức",
+        [
+            ("Tách trang PDF & chạy song song", "Chuyển PDF thành ảnh PNG rồi chia wave subagent tạo .tex"),
+            ("Kiểm định QA & biên dịch xelatex", "Rà cú pháp, escape ký tự đặc biệt và biên dịch 0 lỗi"),
+            ("Render TikZ & xuất .docx (OMML)", "Đổi hình vẽ thành PNG 300 DPI, chuyển công thức sang Word Equation"),
+            ("Chụp màn hình vá lỗi trình bày", "Gửi ảnh lỗi bảng/phương án để agent chuẩn hóa OpenXML"),
+        ],
+        accent={1, 3},
+    )
+
+
 FIGS = {
     "vong-lap": f_vong_lap, "chatbot-agent": f_chatbot_agent, "mcp-kien-truc": f_mcp_kien_truc, "mcp-mxn": f_mcp_mxn,
     "luong-tu-dong": f_luong_tu_dong, "luong-email": f_luong_email, "bay-buoc": f_bay_buoc, "cay-quyet-dinh": f_cay_quyet_dinh,
@@ -592,6 +661,11 @@ FIGS = {
     "gemini-workflow": f_gemini_workflow, "chatgpt-workflow": f_chatgpt_workflow,
     "codex-workflow": f_codex_workflow, "claude-workflow": f_claude_workflow,
     "antigravity-workflow": f_antigravity_workflow, "grok-workflow": f_grok_workflow,
+    "giao-vien-roadmap": f_giao_vien_roadmap,
+    "giao-an-5512": f_giao_an_5512,
+    "phan-loai-bai-tap": f_phan_loai_bai_tap,
+    "soan-de-thi": f_soan_de_thi,
+    "pdf-latex-word": f_pdf_latex_word,
 }
 
 

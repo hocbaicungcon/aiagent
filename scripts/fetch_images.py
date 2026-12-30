@@ -39,6 +39,11 @@ QUERIES = {
     "huong-dan-su-dung-claude-va-claude-code": ["developer", "monitor", "coding"],
     "huong-dan-su-dung-antigravity-google": ["software", "desk", "laptop"],
     "huong-dan-su-dung-grok-ai": ["news", "analytics", "phone"],
+    "huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien": ["teacher", "classroom", "education"],
+    "soan-giao-an-khbd-5512-bang-gemini-va-antigravity": ["lesson", "notebook", "teacher"],
+    "phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai": ["mathematics", "library", "books"],
+    "soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity": ["exam", "paper", "pen"],
+    "chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai": ["document", "typing", "desk"],
     "json-prompt-la-gi": ["code", "script", "computer"],
     "9-prompt-bat-tu-duy-phan-bien": ["thinking", "brainstorm", "notebook"],
     "300-prompt-mau-cua-openai": ["writing", "keyboard", "desk"],
@@ -94,6 +99,8 @@ def main():
 
     for slug in build.ORDER:
         dest = OUT_DIR / f"{slug}.jpg"
+        if dest.exists():
+            continue
         queries = QUERIES[slug] + ["technology", "workspace", "computer"]
         picked = None
         for q in queries:

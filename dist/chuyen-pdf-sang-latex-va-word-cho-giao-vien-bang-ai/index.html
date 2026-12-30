@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity | AI Agent Việt Nam</title>
+<meta name="description" content="Quy trình thực chiến chuyển đề thi PDF sang LaTeX (minh họa 135 trang đề BGD gồm 198 câu) và từ LaTeX sang Word (.docx) giữ nguyên công thức OMML và hình vẽ TikZ bằng Gemini và Antigravity.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity | AI Agent Việt Nam">
+<meta property="og:description" content="Quy trình thực chiến chuyển đề thi PDF sang LaTeX (minh họa 135 trang đề BGD gồm 198 câu) và từ LaTeX sang Word (.docx) giữ nguyên công thức OMML và hình vẽ TikZ bằng Gemini và Antigravity.">
+<meta property="og:url" content="https://aiagent.vn/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/">
+<meta property="og:image" content="https://aiagent.vn/og/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini & Antigravity", "description": "Quy trình thực chiến chuyển đề thi PDF sang LaTeX (minh họa 135 trang đề BGD gồm 198 câu) và từ LaTeX sang Word (.docx) giữ nguyên công thức OMML và hình vẽ TikZ bằng Gemini và Antigravity.", "inLanguage": "vi-VN", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://aiagent.vn/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/", "image": "https://aiagent.vn/og/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai.png", "keywords": "chuyển pdf sang latex, chuyển latex sang word omml, chuyển đề thi pdf sang word toán, giữ nguyên công thức toán khi chuyển word, gemini chuyển ảnh sang latex", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini & Antigravity", "item": "https://aiagent.vn/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Chuyển từ LaTeX sang Word (.docx) có giữ lại được công thức để thầy cô sửa trực tiếp trong Word không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Nếu chuyển đổi qua Pandoc kết hợp tiền xử lý các macro LaTeX đặc thù, công thức toán sẽ trở thành Word Equation (OMML) gốc — bạn bấm đúp vào bất kỳ công thức nào trong Word để chỉnh sửa trực tiếp như gõ tay, không bị biến thành ảnh mờ."}}, {"@type": "Question", "name": "Các hình vẽ TikZ và bảng biến thiên (tkz-tab) trong file .tex chuyển sang Word bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Antigravity lọc các khối hình vẽ TikZ/tkz-tab đang hoạt động, biên dịch riêng từng hình bằng pdflatex + pdftoppm thành ảnh PNG độ phân giải cao (300 DPI) rồi nhúng vào đúng vị trí câu hỏi trong tệp .docx."}}, {"@type": "Question", "name": "Nếu file PDF đề thi dày hơn 100 trang gồm nhiều mã đề thì nên dùng Gemini hay Antigravity?", "acceptedAnswer": {"@type": "Answer", "text": "Với đề ngắn 1–3 trang, tải thẳng lên Google Gemini để lấy mã LaTeX rất nhanh. Với bộ đề dày hàng trăm trang (ví dụ 135 trang gồm nhiều mã đề), nên dùng Antigravity để agent tự tách ảnh từng trang, chia nhiều đợt subagent chạy song song và tự chạy kiểm định cú pháp xelatex sau khi ghép xong."}}, {"@type": "Question", "name": "Khi mở file Word sau chuyển đổi thấy bị mất bảng hoặc phương án A, B, C, D dính sát nhau thì làm sao?", "acceptedAnswer": {"@type": "Answer", "text": "Chụp một ảnh màn hình đúng câu bị lỗi và gửi vào khung chat Antigravity kèm yêu cầu kiểm tra lại. Agent sẽ soi ra macro LaTeX bị trình chuyển đổi bỏ qua (như tabular lồng ngoặc hay \\makebox), sửa script rồi chuẩn hóa lại bảng OpenXML trên toàn bộ các file."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Automation</nav>
+<header class="article-head"><span class="kicker">Automation</span><h1>Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity</h1>
+<p class="lede">Quy trình thực chiến chuyển đề thi PDF sang LaTeX (minh họa 135 trang đề BGD gồm 198 câu) và từ LaTeX sang Word (.docx) giữ nguyên công thức OMML và hình vẽ TikZ bằng Gemini và Antigravity.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-30">30/12/2026</time></span><span>Cập nhật <time datetime="2026-12-30">30/12/2026</time></span><span>11 phút đọc</span></div></header>
+<figure class="figure figure-img hero-fig"><img src="/images/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai.jpg" alt="Chuyển đổi đề thi từ PDF sang mã LaTeX và tệp Word có công thức toán học chỉnh sửa được" width="960" height="600" loading="eager" fetchpriority="high" decoding="async"><figcaption>Chia đợt subagent để chuyển đề PDF lớn sang LaTeX và kết hợp chụp ảnh báo lỗi để xuất file Word sạch công thức OMML.</figcaption></figure>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#chang-1-pdf-sang-latex">Chặng 1: Chuyển đề thi PDF sang LaTeX sạch lỗi biên dịch</a></li><li><a href="#chang-2-latex-sang-word">Chặng 2: Chuyển từ LaTeX sang Word (.docx) vẫn sửa được công thức</a></li><li><a href="#ky-thuat-chup-anh-sua-loi">Kỹ thuật "chụp ảnh màn hình báo lỗi" khi file Word chưa đẹp</a></li><li><a href="#5-loi-thuong-gap">5 lỗi hay gặp khi chuyển PDF – LaTeX – Word và cách xử lý nhanh</a></li></ol></nav>
+<article class="prose">
+<p><strong>Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức</strong> là bài toán "nhức đầu" kinh điển của giáo viên các môn Toán, Vật lý, Hóa học. Dùng phần mềm OCR thông thường rất hay gãy phân số, mất dấu tích phân hoặc biến cả bảng biến thiên thành đống ký tự vỡ. Kết hợp hợp lý <strong>Google Gemini</strong> cho các đề lẻ và <strong>Google Antigravity</strong> cho các bộ đề lớn giúp bạn làm sạch quy trình hai chiều này mà không cần gõ lại từ đầu.</p>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 350" role="img" aria-label="Quy trình 4 bước chuyển đề thi PDF sang LaTeX và Word giữ nguyên công thức" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-pdf-latex-word" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="12" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="43.0" r="17" class="dot "/><text x="52" y="48.0" class="t num " text-anchor="middle">1</text><text x="86" y="39" class="t " text-anchor="start">Tách trang PDF &amp; chạy song song</text><text x="86" y="59" class="s " text-anchor="start">Chuyển PDF thành ảnh PNG rồi chia wave subagent tạo .tex</text><rect x="20" y="100" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="131.0" r="17" class="dot a"/><text x="52" y="136.0" class="t num a" text-anchor="middle">2</text><text x="86" y="127" class="t a" text-anchor="start">Kiểm định QA &amp; biên dịch xelatex</text><text x="86" y="147" class="s a" text-anchor="start">Rà cú pháp, escape ký tự đặc biệt và biên dịch 0 lỗi</text><path d="M255.0 76 L255.0 97" class="arr" marker-end="url(#ah-pdf-latex-word)"/><rect x="20" y="188" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="219.0" r="17" class="dot "/><text x="52" y="224.0" class="t num " text-anchor="middle">3</text><text x="86" y="215" class="t " text-anchor="start">Render TikZ &amp; xuất .docx (OMML)</text><text x="86" y="235" class="s " text-anchor="start">Đổi hình vẽ thành PNG 300 DPI, chuyển công thức sang Word Equation</text><path d="M255.0 164 L255.0 185" class="arr" marker-end="url(#ah-pdf-latex-word)"/><rect x="20" y="276" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="307.0" r="17" class="dot a"/><text x="52" y="312.0" class="t num a" text-anchor="middle">4</text><text x="86" y="303" class="t a" text-anchor="start">Chụp màn hình vá lỗi trình bày</text><text x="86" y="323" class="s a" text-anchor="start">Gửi ảnh lỗi bảng/phương án để agent chuẩn hóa OpenXML</text><path d="M255.0 252 L255.0 273" class="arr" marker-end="url(#ah-pdf-latex-word)"/></svg><figcaption>Quy trình khép kín 4 bước chuyển đề thi từ PDF sang LaTeX sạch lỗi rồi xuất ra Word (.docx) giữ nguyên công thức OMML và ảnh TikZ 300 DPI.</figcaption></figure>
+
+<h2 id="chang-1-pdf-sang-latex">Chặng 1: Chuyển đề thi PDF sang LaTeX sạch lỗi biên dịch</h2>
+<p>Tùy độ dày của tài liệu PDF, bạn chọn một trong hai cách làm:</p>
+<ul>
+<li><strong>Đề ngắn 1–3 trang (dùng Google Gemini):</strong> Tải ảnh chụp hoặc tệp PDF đề lên Gemini, dán kèm mẫu cấu trúc câu hỏi bạn muốn nhận (ví dụ bọc trong môi trường <code>ex</code> hoặc dùng <code>$...$</code> chuẩn), sau đó copy kết quả kiểm tra nhanh.</li>
+<li><strong>Bộ đề lớn nhiều mã đề (minh họa phiên thực tế trên Antigravity):</strong> Trong một phiên chuyển đổi bộ đề tham khảo và đề thi chính thức THPT gồm <strong>135 trang PDF</strong> (tổng cộng <strong>9 đề / 4 mã đề</strong> tương đương <strong>198 câu hỏi</strong>), giáo viên chỉ đưa đường dẫn tệp PDF và yêu cầu: <em>"Chuyển toàn bộ các mã đề sang LaTeX."</em></li>
+</ul>
+<p>Cách Antigravity tự xử lý bộ đề 135 trang đó rất đáng học để áp dụng lại:</p>
+<ol>
+<li><strong>Tách trang &amp; trích văn bản:</strong> Thay vì đọc một file PDF 135 trang quá nặng dễ bỏ sót, agent tự xuất 135 trang sang ảnh PNG (150 DPI) và trích văn bản thô từng trang để đối chiếu chéo.</li>
+<li><strong>Chạy song song theo từng đợt (Wave):</strong> Agent chia 9 đề thành 3 đợt, mỗi đợt giao 3 đề cho 3 subagent chạy song song — nhờ vậy vừa nhanh vừa không bị lẫn ngữ cảnh giữa mã đề 0101 và 0102.</li>
+<li><strong>Kiểm định tự động sau chuyển đổi:</strong> Toàn bộ 198 câu hỏi được chạy qua script kiểm tra cú pháp (phát hiện thiếu dấu ngoặc, lỗi môi trường) và biên dịch thử toàn bộ bằng <code>xelatex</code> trước khi báo hoàn thành.</li>
+</ol>
+
+<h2 id="chang-2-latex-sang-word">Chặng 2: Chuyển từ LaTeX sang Word (.docx) vẫn sửa được công thức</h2>
+<p>Nhiều giáo viên soạn đề bằng LaTeX nhưng đồng nghiệp trong tổ chuyên môn lại chỉ dùng Microsoft Word để góp ý và chỉnh sửa. Nếu xuất PDF rồi chuyển ngược sang Word bằng công cụ online, công thức sẽ biến thành ảnh hoặc lệch phông. Thay vào đó, hãy xem cách Antigravity xử lý <strong>4 mã đề <code>.tex</code> (mã 0111–0444, mỗi đề 22 câu hỏi + 22 lời giải)</strong> sang Word trong một phiên làm việc thật:</p>
+<ol>
+<li><strong>Tiền xử lý mã nguồn:</strong> Agent lọc bỏ các dòng chú thích (<code>%</code>), chuẩn hóa macro tiếng Việt và tách riêng các khối hình vẽ <code>tikzpicture</code> / <code>tkz-tab</code> đang hoạt động.</li>
+<li><strong>Render hình vẽ độ nét cao:</strong> Biên dịch từng hình TikZ bằng <code>pdflatex</code> + <code>pdftoppm</code> thành ảnh PNG 300 DPI (mỗi mã đề có 11 hình sắc nét) để nhúng đúng vị trí vào Word.</li>
+<li><strong>Xuất Word Equation (OMML):</strong> Chuyển phần nội dung qua Pandoc kèm bộ lọc giữ công thức toán học thành <strong>OMML gốc</strong> của Word — mỗi tệp <code>.docx</code> đầu ra chứa <strong>346–348 công thức OMML</strong> chỉnh sửa trực tiếp được.</li>
+</ol>
+
+<h2 id="ky-thuat-chup-anh-sua-loi">Kỹ thuật "chụp ảnh màn hình báo lỗi" khi file Word chưa đẹp</h2>
+<p>Ở lần xuất đầu tiên, khi mở file Word kiểm tra, giáo viên phát hiện hai lỗi hiển thị ở một số câu: bảng giá trị ở Câu 6 bị mất chỉ còn một vạch ngang và các phương án A, B, C, D dính sát vào nhau. Thay vì mở script ra mò code, giáo viên chỉ làm đúng một việc: <strong>chụp ảnh màn hình câu bị lỗi, dán vào chat Antigravity</strong> và gõ 2 dòng:</p>
+<pre>1. Kiểm tra lại các câu trong ảnh
+2. Chuẩn hoá trình bày (giãn khoảng cách giữa các phương án, căn giữa hình/bảng)</pre>
+<p>Nhìn từ ảnh chụp, Antigravity tự truy ngược vào file <code>.tex</code> gốc và sửa triệt để cả hai vấn đề trên toàn bộ 4 tệp Word:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lỗi hiển thị nhìn thấy trong Word</th><th>Nguyên nhân gốc agent tìm ra</th><th>Cách agent tự vá trên cả 4 tệp <code>.docx</code></th></tr></thead>
+<tbody>
+<tr><td>Câu 6 mất bảng giá trị, chỉ còn 1 vạch ngang</td><td>Cú pháp <code>\begin{tabular}{|*{5}{c|}}</code> chưa mở rộng hết ngoặc lồng và lệnh <code>\makebox[1.5cm]{...}</code> trong ô bị Pandoc bỏ qua.</td><td>Cập nhật hàm mở rộng bảng và gỡ bỏ vỏ <code>\makebox</code>, khôi phục đủ bảng 2×5 có viền đen rõ nét và căn giữa.</td></tr>
+<tr><td>Phương án A, B, C, D dính sát, hình lệch lề</td><td>Văn bản trơn không giữ được khoảng chia cột đều khi sang <code>.docx</code>.</td><td>Chuẩn hóa OpenXML: đặt bảng lựa chọn rộng 100% trang, tự chia 4 cột (<code>1×4</code>) hoặc 2 cột (<code>2×2</code>), căn giữa toàn bộ 11 hình và bảng.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="5-loi-thuong-gap">5 lỗi hay gặp khi chuyển PDF – LaTeX – Word và cách xử lý nhanh</h2>
+<ol>
+<li><strong>Lỗi ký tự <code>&amp;</code> trong tên Sở/Phòng GD&amp;ĐT làm gãy biên dịch LaTeX:</strong> Nhắc agent tự động đổi thành <code>GD\&amp;ĐT</code> trong bước tiền xử lý.</li>
+<li><strong>File PDF scan ảnh mờ khiến nhận dạng nhầm số mũ và chỉ số dưới:</strong> Yêu cầu xuất trang PDF ra ảnh độ phân giải tối thiểu 150–200 DPI trước khi đọc và luôn đối chiếu lại các biểu thức lũy thừa, tích phân.</li>
+<li><strong>Đề Word mở lên thấy công thức bị biến thành chữ thường hoặc ảnh chụp:</strong> Yêu cầu rõ trong prompt: <em>"Chuyển toàn bộ công thức sang Word Equation (OMML) chỉnh sửa trực tiếp được, không xuất công thức thành ảnh."</em></li>
+<li><strong>Hình vẽ TikZ có chữ tiếng Việt bị lỗi phông khi render rời:</strong> Chỉ định biên dịch khối TikZ với gói tiếng Việt UTF-8 hoặc <code>xelatex</code> trước khi đổi sang PNG 300 DPI.</li>
+<li><strong>Tài liệu <code>.md</code> dán vào Google Docs bị dính thẻ HTML:</strong> Nếu cần bản trung gian để dán Google Docs, yêu cầu xuất kèm một bản Markdown thuần chỉ dùng <code>$...$</code> và <code>$$...$$</code>, cấm dùng thẻ HTML như <code>&lt;br&gt;</code> hay <code>&lt;table&gt;</code>.</li>
+</ol>
+<p>Quay lại trang tổng quan để xem đủ lộ trình phối hợp 6 tác vụ cho giáo viên: <a href="/huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien/">Hướng dẫn sử dụng Gemini và Antigravity cho giáo viên từ A đến Z</a>.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Chuyển từ LaTeX sang Word (.docx) có giữ lại được công thức để thầy cô sửa trực tiếp trong Word không?</summary><p>Có. Nếu chuyển đổi qua Pandoc kết hợp tiền xử lý các macro LaTeX đặc thù, công thức toán sẽ trở thành Word Equation (OMML) gốc — bạn bấm đúp vào bất kỳ công thức nào trong Word để chỉnh sửa trực tiếp như gõ tay, không bị biến thành ảnh mờ.</p></details><details><summary>Các hình vẽ TikZ và bảng biến thiên (tkz-tab) trong file .tex chuyển sang Word bằng cách nào?</summary><p>Antigravity lọc các khối hình vẽ TikZ/tkz-tab đang hoạt động, biên dịch riêng từng hình bằng pdflatex + pdftoppm thành ảnh PNG độ phân giải cao (300 DPI) rồi nhúng vào đúng vị trí câu hỏi trong tệp .docx.</p></details><details><summary>Nếu file PDF đề thi dày hơn 100 trang gồm nhiều mã đề thì nên dùng Gemini hay Antigravity?</summary><p>Với đề ngắn 1–3 trang, tải thẳng lên Google Gemini để lấy mã LaTeX rất nhanh. Với bộ đề dày hàng trăm trang (ví dụ 135 trang gồm nhiều mã đề), nên dùng Antigravity để agent tự tách ảnh từng trang, chia nhiều đợt subagent chạy song song và tự chạy kiểm định cú pháp xelatex sau khi ghép xong.</p></details><details><summary>Khi mở file Word sau chuyển đổi thấy bị mất bảng hoặc phương án A, B, C, D dính sát nhau thì làm sao?</summary><p>Chụp một ảnh màn hình đúng câu bị lỗi và gửi vào khung chat Antigravity kèm yêu cầu kiểm tra lại. Agent sẽ soi ra macro LaTeX bị trình chuyển đổi bỏ qua (như tabular lồng ngoặc hay \makebox), sửa script rồi chuẩn hóa lại bảng OpenXML trên toàn bộ các file.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai/"><small>Automation</small><strong>Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity</strong></a><a href="/huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Gemini và Antigravity cho giáo viên: Lộ trình thực chiến từ A đến Z</strong></a><a href="/soan-giao-an-khbd-5512-bang-gemini-va-antigravity/"><small>Tutorials</small><strong>Soạn giáo án (KHBD) chuẩn Công văn 5512 bằng Gemini và Antigravity</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,64 @@
+slug: phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai
+title: Phân loại bài tập và xây dựng tuyển tập chuyên đề bằng Gemini và Antigravity
+description: Cách dùng Gemini Gem phân loại bài tập lẻ và dùng Google Antigravity quét 1.063 đề thi HSG Toán 10–11–12 (22.556 câu), lọc trùng, kiểm định 0 lỗi và gộp thành 3 tuyển tập PDF theo chuyên đề.
+category: Automation
+keyword: phân loại bài tập bằng ai, xây dựng ngân hàng đề thi, lọc trùng câu hỏi latex, tuyển tập chuyên đề toán ai, antigravity cho giáo viên
+published: 2026-12-30
+updated: 2026-12-30
+read: 10
+image: /images/phan-loai-bai-tap-va-xay-dung-ngan-hang-de-bang-ai.jpg
+image_alt: Phân loại hàng nghìn câu hỏi bài tập theo chuyên đề và mức độ nhận thức bằng AI
+image_caption: Từ kho đề rời rạc sang tuyển tập PDF theo chuyên đề có mục lục nhảy trang và thống kê mức độ tự động.
+faq: Tại sao nên lọc trùng câu hỏi khi gom nhiều đề thi thử và đề học sinh giỏi? || Kho đề tổng hợp từ nhiều trường và nhiều năm thường lặp lại các câu kinh điển (đặc biệt ở phần câu hỏi mức độ nhận biết hoặc đề thi thử dùng lại ngân hàng cũ). Lọc trùng giúp tuyển tập gọn hơn, tránh mất thời gian giảng đi giảng lại cùng một câu và có file log riêng để đối chiếu khi cần.
+faq: Nếu chỉ có 20–40 câu trong 1 tệp Word hoặc PDF thì có cần mở Antigravity không? || Không nhất thiết. Với 1 đến 3 đề lẻ, bạn chỉ cần tạo một Gem trên Google Gemini chứa sẵn bảng mã chuyên đề của tổ bộ môn, dán đề vào để AI gắn nhãn chuyên đề và xuất bảng ma trận trong chưa đầy 1 phút.
+faq: Khi biên dịch hàng trăm file LaTeX sang PDF có hay gặp lỗi thiếu gói hình vẽ không? || Có, đặc biệt với hình học phẳng/không gian dùng các thư viện TikZ mở rộng như angles, quotes, intersections hoặc through. Trong Antigravity, agent tự đọc log lỗi biên dịch của xelatex, bổ sung gói còn thiếu vào template chung và chạy lại cho đến khi sạch lỗi.
+faq: Ngoài gom tuyển tập PDF, có thể dùng Antigravity để tạo phiếu bài tập cho học sinh tự luyện không? || Có. Bạn có thể yêu cầu agent tạo hoặc chỉnh sửa công cụ sinh phiếu bài tập tùy chỉnh: chọn 1 dạng bài nhưng lặp lại nhiều lần trên cùng trang A4 để học sinh rèn phản xạ, đồng thời chỉnh kích cỡ hình vẽ và chữ cái phù hợp lứa tuổi.
+
+<p><strong>Phân loại bài tập và xây dựng tuyển tập chuyên đề</strong> là công việc ngốn nhiều thời gian nhất của giáo viên dạy ôn thi hoặc bồi dưỡng học sinh giỏi. Nếu chỉ có một hai đề kiểm tra, bạn có thể ngồi gắn nhãn bằng tay; nhưng khi kho tài liệu lên tới vài trăm đề qua nhiều năm, việc phân loại thủ công gần như bất khả thi. Kết hợp đúng <strong>Google Gemini</strong> (cho đề lẻ) và <strong>Google Antigravity</strong> (cho cả kho đề hàng nghìn câu) giúp biến đống tệp rời rạc thành bộ tuyển tập sạch sẽ chỉ sau vài lượt lệnh.</p>
+
+<h2 id="gemini-cho-de-le">Luồng 1: Dùng Gemini Gem phân loại nhanh 1–3 đề lẻ (20–50 câu)</h2>
+<p>Khi vừa tải về 1–2 đề thi thử mới và muốn nhặt nhanh vài câu thuộc chuyên đề đang dạy trên lớp, hãy dùng <strong>Gems</strong> trên Google Gemini:</p>
+<ol>
+<li>Tạo một Gem mới đặt tên <em>"Phân loại câu hỏi theo ma trận tổ"</em> (xem hướng dẫn tạo Gem trong bài <a href="/huong-dan-su-dung-gemini-tu-a-den-z/">Hướng dẫn Google Gemini A–Z</a>).</li>
+<li>Trong phần <em>Knowledge</em> của Gem, tải lên bảng danh mục chuyên đề của khối (ví dụ 20 chuyên đề Toán 12) và định nghĩa 4 mức độ: Nhận biết (NB), Thông hiểu/Trung bình (TB), Vận dụng (VD), Vận dụng cao (VDC).</li>
+<li>Mỗi lần có đề mới, đính kèm PDF/ảnh vào Gem và yêu cầu xuất ra bảng gồm: <code>Số câu | Dạng thức (TN/ĐS/TLN/TL) | Chuyên đề | Mức độ | Ý tưởng giải 1 dòng</code>.</li>
+</ol>
+
+{{fig:phan-loai-bai-tap|Quy trình 4 bước phân loại kho bài tập lớn trên Antigravity: chuẩn hóa thư mục, lọc trùng, biên dịch song song và gộp tuyển tập PDF hoàn chỉnh.}}
+
+<h2 id="case-study-1063-de">Luồng 2: Minh họa phiên thực tế xử lý 1.063 đề thi HSG trên Antigravity</h2>
+<p>Khi cần xây dựng hẳn một bộ tuyển tập lớn cho cả 3 khối 10, 11, 12 từ kho đề thi học sinh giỏi đã chuyển sang LaTeX (<code>.tex</code>), dưới đây là quy trình thật qua 4 lượt trao đổi ngắn gọn trên Google Antigravity:</p>
+<ol>
+<li><strong>Lượt 1 – Giao thư mục &amp; yêu cầu phân loại:</strong> Giáo viên dùng ký tự <code>@</code> gắn thẳng thư mục chứa đề khối 12 và gõ: <em>"Sử dụng các đề thi HSG trong thư mục này, phân loại các câu hỏi theo từng chuyên đề."</em> Agent tự đọc cấu trúc bài, phân loại theo bảng ID chuyên đề, gắn nhãn dạng câu (<code>TN / Đ/S / TLN / TL</code>) và mức độ (<code>NB / TB / VD / VDC</code>).</li>
+<li><strong>Lượt 2 – Yêu cầu xuất PDF &amp; tự vá lỗi biên dịch:</strong> Giáo viên gõ tiếp: <em>"Tạo file PDF cho anh."</em> Antigravity chạy song song 6 luồng <code>xelatex</code> cho 20 file chuyên đề đầu tiên. Ở bước này, 16/20 file biên dịch sạch, riêng 4 chuyên đề hình học báo thiếu thư viện TikZ (<code>angles,quotes</code>, <code>intersections</code>, <code>through</code>). Agent tự đọc log lỗi, bổ sung các gói TikZ vào template và biên dịch lại đạt <strong>0 lỗi</strong> trên cả 20 file (4.241 trang).</li>
+<li><strong>Lượt 3 – Gom thành 1 file PDF duy nhất &amp; lọc trùng:</strong> Khi bổ sung đủ 681 đề khối 12, giáo viên yêu cầu: <em>"Tất cả các đề khối 12 anh chuyển xong rồi, em làm lại nhé, file PDF em gom thành 1 thôi."</em> Agent tự động lọc bỏ 114 câu trùng tuyệt đối (lưu danh sách vào <code>duplicates_log.csv</code> để kiểm chứng), chia 30 phần biên dịch song song rồi gộp thành 1 PDF duy nhất có trang bìa thống kê và mục lục bấm nhảy trang.</li>
+<li><strong>Lượt 4 – Mở rộng đồng bộ cho cả 3 khối 10, 11, 12:</strong> Với câu lệnh cuối <em>"Anh đã tex hóa xong. Em làm thành 3 tuyển tập cho 3 khối nhé"</em>, Antigravity áp dụng cùng quy trình chuẩn cho trọn bộ <strong>1.063 đề thi</strong>.</li>
+</ol>
+
+<h2 id="bang-ket-qua-thuc-te">Số liệu thực tế đạt được từ bộ 3 tuyển tập</h2>
+<p>Toàn bộ 69 tệp <code>.tex</code> phân loại đạt <strong>0 lỗi kiểm định cú pháp</strong> và biên dịch thành 3 tuyển tập PDF hoàn chỉnh:</p>
+<table>
+<thead><tr><th>Khối lớp</th><th>Số đề gốc</th><th>Câu gốc</th><th>Câu trùng đã lọc</th><th>Câu duy nhất</th><th>Số chuyên đề</th><th>Số trang PDF</th><th>Dung lượng</th></tr></thead>
+<tbody>
+<tr><td><strong>Khối 10</strong></td><td>171 đề</td><td>2.987</td><td>26</td><td><strong>2.961</strong></td><td>21 chuyên đề</td><td>1.516 trang</td><td>9,45 MB</td></tr>
+<tr><td><strong>Khối 11</strong></td><td>205 đề</td><td>3.398</td><td>26</td><td><strong>3.372</strong></td><td>23 chuyên đề</td><td>1.901 trang</td><td>12,11 MB</td></tr>
+<tr><td><strong>Khối 12</strong></td><td>687 đề</td><td>16.171</td><td>239</td><td><strong>15.932</strong></td><td>25 chuyên đề</td><td>9.671 trang</td><td>58,74 MB</td></tr>
+<tr><td><strong>Tổng cộng</strong></td><td><strong>1.063 đề</strong></td><td><strong>22.556</strong></td><td><strong>291</strong></td><td><strong>22.265</strong></td><td><strong>69 chuyên đề</strong></td><td><strong>13.088 trang</strong></td><td><strong>80,30 MB</strong></td></tr>
+</tbody>
+</table>
+<p>Mỗi cuốn tuyển tập PDF đều có sẵn: trang bìa thống kê tỷ lệ câu theo dạng thức và mức độ, bảng phân bổ chuyên đề, mục lục liên kết bấm tới thẳng từng tiểu chuyên đề, đánh số liên tục (<code>Bài 1</code> đến <code>Bài 15.932</code> ở khối 12) kèm lời giải chi tiết.</p>
+
+<h2 id="mau-lenh-phan-loai">Mẫu câu lệnh phân loại &amp; xuất tuyển tập dùng ngay</h2>
+<p>Dù kho đề của bạn mới có 30 đề hay 500 đề, bạn có thể áp dụng mẫu lệnh dưới đây trong Antigravity App (bật <code>/plan</code> ở bước đầu để duyệt bảng danh sách chuyên đề trước khi chạy):</p>
+<pre>/plan Quét toàn bộ file đề trong @thu-muc-de-thi/khoi-12/ và đối chiếu bảng chuyên đề trong @bang-chuyen-de.md.
+
+Thực hiện lần lượt 4 việc:
+1. Tách từng câu hỏi độc lập, giữ nguyên đáp án và lời giải chi tiết đi kèm.
+2. Phân loại mỗi câu theo [Chuyên đề] &rarr; [Tiểu chuyên đề] &rarr; [Dạng câu: TN/DS/TLN/TL] &rarr; [Mức độ: NB/TB/VD/VDC].
+3. Lọc bỏ các câu trùng lặp tuyệt đối và ghi danh sách câu trùng vào file duplicates_log.csv để đối chiếu.
+4. Chạy kiểm tra cú pháp và biên dịch thành 1 file PDF tổng hợp theo chuyên đề có trang thống kê đầu sách và mục lục liên kết.</pre>
+
+<h2 id="phieu-bai-tap-tuy-chinh">Mở rộng: Sinh phiếu bài tập lặp dạng bài cho học sinh rèn luyện</h2>
+<p>Ngoài tuyển tập đề lớn, trong một phiên làm việc khác trên công cụ dạy học cá nhân, giáo viên dùng Antigravity để nâng cấp tính năng <strong>tạo phiếu bài tập tùy chỉnh</strong>: cho phép chọn <strong>1 dạng bài</strong> nhưng <strong>nhân bản lặp lại nhiều lần</strong> trong cùng một phiếu (ví dụ phiếu luyện nhận dạng chữ cái hoặc tìm và khoanh số), đồng thời có thanh chỉnh <strong>kích cỡ hình và chữ</strong> phù hợp từng lứa tuổi học sinh.</p>
+<div class="callout"><p><strong>Kinh nghiệm kiểm lỗi trực quan:</strong> Khi thấy nút tăng số lần lặp đã hiện nhưng bản in xem trước vẫn chỉ hiển thị 1 bài, giáo viên chụp ảnh màn hình gửi vào chat. Antigravity kiểm tra và phát hiện ngay bảng bài cỡ 100% chiếm gần hết chiều cao trang A4 đẩy các bài sau sang trang kế tiếp — sau đó tự thu gọn khoảng đệm để hiển thị đúng toàn bộ phiếu.</p></div>
+<p>Khi đã có ngân hàng câu hỏi sạch theo chuyên đề, bước tiếp theo là bốc đề theo ma trận và dàn trang thành tập đề ôn tập gọn nhẹ để in phát cho lớp. Đọc tiếp bài <a href="/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/">Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity</a>.</p>

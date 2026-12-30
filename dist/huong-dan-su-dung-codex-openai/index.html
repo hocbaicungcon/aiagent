@@ -93,6 +93,8 @@ approval_policy = "on-request"
 network_access = false</pre>
 <p>Với cấu hình trên, Codex chỉ được ghi file bên trong thư mục dự án hiện tại, không tự ra ngoài mạng và sẽ xin phép trước những lệnh cần đặc quyền.</p>
 
+<figure class="figure figure-ui"><img src="/images/guides/codex-cli-ui.png" alt="Màn hình terminal OpenAI Codex CLI với mũi tên chỉ vào AGENTS.md, lệnh codex, diff xanh đỏ và hộp xác nhận duyệt thay đổi" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Quy trình chạy Codex CLI trên terminal: ① Tự đọc AGENTS.md &amp;amp; Sandbox, ② Giao việc kèm lệnh test, ③ Xem diff &amp;amp; kết quả test, ④ Xác nhận trước khi ghi vào repo.</figcaption></figure>
+
 <h2 id="thuc-hanh-tac-vu-that">Bước 3: Thực hành 3 tác vụ thực tế bằng Codex CLI</h2>
 <p>Khi mới làm quen trên một dự án thật, hãy đi từ mức an toàn nhất (chỉ đọc) đến sửa code và tự động hóa:</p>
 
@@ -114,6 +116,8 @@ network_access = false</pre>
 <li>Mô tả rõ yêu cầu công việc, chỉ rõ các tệp tham chiếu và tiêu chí hoàn thành (ví dụ: toàn bộ test phải xanh).</li>
 <li>Theo dõi tiến trình container thực thi, đọc lại phần <strong>Diff &amp; Test logs</strong> ngay trên giao diện rồi bấm tạo <strong>Pull Request</strong> về GitHub.</li>
 </ol>
+
+<figure class="figure figure-ui"><img src="/images/guides/codex-cloud-ui.png" alt="Giao diện OpenAI Codex Cloud trên web với mũi tên chỉ vào chọn GitHub Repo, giao tác vụ nền, log test và nút Create Pull Request" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Giao diện Codex Cloud: ① Chọn kho GitHub &amp;amp; nhánh, ② Giao tác vụ chạy nền, ③ Theo dõi container chạy test, ④ Xem diff và bấm Create Pull Request.</figcaption></figure>
 
 <h2 id="loi-thuong-gap">Lỗi thường gặp khi dùng coding agent và cách khắc phục</h2>
 <ul>

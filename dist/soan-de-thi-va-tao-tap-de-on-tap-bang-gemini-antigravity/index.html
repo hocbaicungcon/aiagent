@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2036">
+<title>Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity | AI Agent Việt Nam</title>
+<meta name="description" content="Hướng dẫn dùng Gemini lập ma trận và soạn đề kiểm tra 4 phần, sau đó dùng Antigravity lọc bỏ mã đề hoán vị và xuất tập PDF ôn tập cỡ chữ 11pt gói gọn 3 trang/đề để tiết kiệm giấy in.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://aiagent.vn/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AI Agent Việt Nam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity | AI Agent Việt Nam">
+<meta property="og:description" content="Hướng dẫn dùng Gemini lập ma trận và soạn đề kiểm tra 4 phần, sau đó dùng Antigravity lọc bỏ mã đề hoán vị và xuất tập PDF ôn tập cỡ chữ 11pt gói gọn 3 trang/đề để tiết kiệm giấy in.">
+<meta property="og:url" content="https://aiagent.vn/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/">
+<meta property="og:image" content="https://aiagent.vn/og/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity | AI Agent Việt Nam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aiagent.vn/og/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity", "description": "Hướng dẫn dùng Gemini lập ma trận và soạn đề kiểm tra 4 phần, sau đó dùng Antigravity lọc bỏ mã đề hoán vị và xuất tập PDF ôn tập cỡ chữ 11pt gói gọn 3 trang/đề để tiết kiệm giấy in.", "inLanguage": "vi-VN", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://aiagent.vn/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/", "image": "https://aiagent.vn/og/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity.png", "keywords": "soạn đề thi bằng gemini, tạo tập đề ôn tập tiết kiệm giấy, lọc mã đề hoán vị latex, ma trận đề thi ai, antigravity cho giáo viên", "author": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}, "publisher": {"@type": "Organization", "name": "AI Agent Việt Nam", "url": "https://aiagent.vn"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://aiagent.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://aiagent.vn/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity", "item": "https://aiagent.vn/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Làm sao để AI ra đề thi không bị lệch mức độ khó hoặc trùng ý giữa các câu?", "acceptedAnswer": {"@type": "Answer", "text": "Hãy tách việc ra đề thành 2 bước: bước 1 yêu cầu Gemini lập bảng ma trận chi tiết (từng câu thuộc chuyên đề nào, dạng nào, mức độ NB/TB/VD/VDC) để bạn duyệt trước; bước 2 mới sinh câu hỏi theo đúng từng ô của ma trận đã duyệt."}}, {"@type": "Question", "name": "Khi chuyển nhiều file PDF đề thi về làm tập ôn tập, làm sao tránh chuyển trùng các mã đề hoán vị?", "acceptedAnswer": {"@type": "Answer", "text": "Trong Antigravity, bạn chỉ cần ghi rõ yêu cầu \"đề nào có nhiều mã đề hoán vị của cùng một trường/kỳ thi thì chỉ giữ lại 1 mã gốc\". Agent sẽ đối chiếu nội dung câu hỏi giữa các mã trước khi chuyển sang LaTeX."}}, {"@type": "Question", "name": "Tại sao nên tách riêng phần đề ở đầu tập và phần đáp án/lời giải ở cuối tập?", "acceptedAnswer": {"@type": "Answer", "text": "Khi tách phần đề gọn vào các trang đầu (ví dụ mỗi đề vừa khít 3 trang), thầy cô có thể chọn in đúng dải trang đó để phát rời trên lớp mà không lộ đáp án. Phần sau gồm bảng đáp án nhanh có link nhảy trang và lời giải chi tiết dùng để gửi file PDF cho học sinh tự đối chiếu."}}, {"@type": "Question", "name": "Mẹo nào giúp tiết kiệm hạn mức mô hình AI khi chuyển nhiều đề thi cùng lúc?", "acceptedAnswer": {"@type": "Answer", "text": "Sau khi dùng mô hình mạnh (như Gemini 4 Neon hoặc Carbon) để thiết kế khung template và quy tắc ở lượt đầu, bạn có thể chuyển bộ chọn mô hình sang Gemini 4 Hydrogen ở các lượt chuyển đổi hàng loạt để chạy nhanh và tiết kiệm hạn mức hơn."}}]}</script>
+</head>
+<body>
+<div class="topbar">Học AI Agent bằng tiếng Việt — <span>áp dụng vào công việc thật.</span></div>
+<header class="wrap nav">
+<a class="brand" href="/" aria-label="AI Agent Việt Nam, về trang chủ"><span class="brandmark"><img src="/assets/logo.svg" alt="" width="38" height="38"></span><span>aiagent<span style="color:#4a86e8">.vn</span></span></a>
+<nav class="navlinks" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href="/#explore">Tài nguyên</a><a href="/about/">Giới thiệu</a></nav>
+</header>
+<main class="narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Tutorials</nav>
+<header class="article-head"><span class="kicker">Tutorials</span><h1>Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity</h1>
+<p class="lede">Hướng dẫn dùng Gemini lập ma trận và soạn đề kiểm tra 4 phần, sau đó dùng Antigravity lọc bỏ mã đề hoán vị và xuất tập PDF ôn tập cỡ chữ 11pt gói gọn 3 trang/đề để tiết kiệm giấy in.</p>
+<div class="meta"><span>Đăng ngày <time datetime="2026-12-30">30/12/2026</time></span><span>Cập nhật <time datetime="2026-12-30">30/12/2026</time></span><span>10 phút đọc</span></div></header>
+<figure class="figure figure-img hero-fig"><img src="/images/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity.jpg" alt="Soạn đề thi theo ma trận 4 phần và dàn trang tập đề ôn tập tiết kiệm giấy in trên khổ A4" width="960" height="600" loading="eager" fetchpriority="high" decoding="async"><figcaption>Phối hợp Gemini soạn câu hỏi theo ma trận và Antigravity dàn trang tiết kiệm giấy giúp giảm gần một nửa lượng giấy in phát lớp.</figcaption></figure>
+<nav class="toc" aria-label="Mục lục"><strong>Nội dung bài viết</strong><ol><li><a href="#gemini-ma-tran-de">Chặng 1: Lập ma trận và soạn đề mới trên Google Gemini</a></li><li><a href="#case-study-tap-de-on-tap">Chặng 2: Minh họa phiên thực tế gom 10 đề ôn tập tiết kiệm giấy trên Antigravity</a></li><li><a href="#ky-thuat-tiet-kiem-giay">4 kỹ thuật dàn trang giúp tập đề gọn và đẹp khi in phát lớp</a></li><li><a href="#mau-lenh-dong-tap">Mẫu lệnh đóng tập đề ôn tập trên Antigravity</a></li></ol></nav>
+<article class="prose">
+<p><strong>Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy</strong> là hai việc đi liền nhau vào mỗi đợt kiểm tra giữa kỳ, cuối kỳ. Nếu <strong>Google Gemini</strong> giúp bạn lập ma trận và soạn mới từng câu hỏi bám chuẩn cấu trúc 4 phần, thì <strong>Google Antigravity</strong> giải quyết khâu tốn công nhất của giáo viên: gom đề từ nhiều nguồn, loại bỏ các mã đề hoán vị trùng nhau và dàn trang A4 sao cho gọn giấy nhất khi photo phát lớp.</p>
+
+<h2 id="gemini-ma-tran-de">Chặng 1: Lập ma trận và soạn đề mới trên Google Gemini</h2>
+<p>Khi cần soạn một đề kiểm tra mới bám chuẩn cấu trúc thi hiện hành (gồm 4 dạng thức: Trắc nghiệm 4 lựa chọn, Đúng/Sai, Trả lời ngắn và Tự luận), đừng yêu cầu AI viết cả đề ngay trong một lượt. Hãy dùng chế độ <strong>Canvas</strong> trên Gemini theo quy trình 2 bước:</p>
+<ol>
+<li><strong>Bước 1 – Chốt bảng ma trận:</strong> Đính kèm đề cương ôn tập của tổ chuyên môn và yêu cầu Gemini lập bảng phân bổ số câu theo từng chương và 4 mức độ nhận thức. Kiểm tra lại số điểm từng phần trước khi sinh câu hỏi.</li>
+<li><strong>Bước 2 – Sinh câu hỏi &amp; kiểm tra đáp số:</strong> Yêu cầu Gemini viết từng phần vào Canvas kèm lời giải chi tiết bên dưới. Sau đó bôi đen từng câu khó trong Canvas để yêu cầu thử lại đáp án bằng một cách giải khác nhằm phát hiện sớm lỗi tính toán hoặc thiếu điều kiện.</li>
+</ol>
+<pre>Hãy lập bảng ma trận đề kiểm tra [Giữa kỳ / Cuối kỳ] môn [Tên môn] lớp [Khối], thời gian [90] phút theo cấu trúc 4 phần:
+- Phần I: 12 câu Trắc nghiệm nhiều lựa chọn (3,0 điểm).
+- Phần II: 4 câu Trắc nghiệm Đúng/Sai, mỗi câu 4 ý a, b, c, d (4,0 điểm).
+- Phần III: 6 câu Trả lời ngắn (3,0 điểm).
+- Tỷ lệ mức độ: 40% Nhận biết, 30% Thông hiểu, 30% Vận dụng.
+
+Dựa trên đề cương đính kèm, trình bày bảng ma trận trước trong Canvas để tôi duyệt rồi mới soạn đề chi tiết.</pre>
+
+<figure class="figure"><svg class="dg" viewBox="0 0 560 350" role="img" aria-label="Quy trình 4 bước soạn đề thi và đóng tập đề ôn tập tiết kiệm giấy" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-soan-de-thi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ahead"/></marker></defs><rect x="20" y="12" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="43.0" r="17" class="dot a"/><text x="52" y="48.0" class="t num a" text-anchor="middle">1</text><text x="86" y="39" class="t a" text-anchor="start">Lập ma trận &amp; lọc đề gốc</text><text x="86" y="59" class="s a" text-anchor="start">Chốt cấu trúc 4 phần (TN/ĐS/TLN/TL), bỏ mã đề hoán vị</text><rect x="20" y="100" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="131.0" r="17" class="dot "/><text x="52" y="136.0" class="t num " text-anchor="middle">2</text><text x="86" y="127" class="t " text-anchor="start">Chuyển mô hình nhẹ khi chạy lô</text><text x="86" y="147" class="s " text-anchor="start">Dùng Gemini 4 Hydrogen để xử lý hàng loạt nhanh và tiết kiệm</text><path d="M255.0 76 L255.0 97" class="arr" marker-end="url(#ah-soan-de-thi)"/><rect x="20" y="188" width="470" height="62" rx="14" class="box a"/><circle cx="52" cy="219.0" r="17" class="dot a"/><text x="52" y="224.0" class="t num a" text-anchor="middle">3</text><text x="86" y="215" class="t a" text-anchor="start">Dàn trang in tiết kiệm giấy</text><text x="86" y="235" class="s a" text-anchor="start">Cỡ chữ 11pt, lề 1cm, hình cạnh chữ, tự chia 4/2/1 cột</text><path d="M255.0 164 L255.0 185" class="arr" marker-end="url(#ah-soan-de-thi)"/><rect x="20" y="276" width="470" height="62" rx="14" class="box "/><circle cx="52" cy="307.0" r="17" class="dot "/><text x="52" y="312.0" class="t num " text-anchor="middle">4</text><text x="86" y="303" class="t " text-anchor="start">Tách tập Đề &amp; Đáp án nhanh</text><text x="86" y="323" class="s " text-anchor="start">Phần đầu in phát học sinh, phần sau có link nhảy trang lời giải</text><path d="M255.0 252 L255.0 273" class="arr" marker-end="url(#ah-soan-de-thi)"/></svg><figcaption>Quy trình 4 bước từ lập ma trận/lọc đề gốc đến dàn trang 11pt tiết kiệm giấy và tách tập đề – đáp án rõ ràng.</figcaption></figure>
+
+<h2 id="case-study-tap-de-on-tap">Chặng 2: Minh họa phiên thực tế gom 10 đề ôn tập tiết kiệm giấy trên Antigravity</h2>
+<p>Trong một phiên chuẩn bị tài liệu ôn tập cuối học kỳ 1 môn Toán 12, giáo viên có một thư mục chứa 5 tệp PDF từ các trường khác nhau (trong đó có tệp chứa nhiều mã đề hoán vị chung một kỳ thi). Toàn bộ quy trình trên Antigravity chỉ cần <strong>3 lượt lệnh ngắn</strong>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lượt lệnh của giáo viên</th><th>Hành động thực tế của Antigravity</th><th>Kết quả kiểm chứng</th></tr></thead>
+<tbody>
+<tr><td><strong>Lượt 1: Chuyển &amp; lọc mã hoán vị</strong><br><code>@hk1_toan12 chuyển sang latex đi em, đề nào nhiều mã đề hoán vị thì chỉ chuyển 1 mã</code></td><td>Quét toàn bộ 5 tệp PDF, tự nhận diện các mã đề tráo thứ tự câu của cùng một trường để chỉ giữ 1 mã gốc, rồi giao cho các subagent chuyển song song sang <code>.tex</code>.</td><td>Xuất sạch <strong>10 tệp <code>.tex</code></strong> (tổng <strong>233 câu</strong>: 128 TN, 42 Đ/S, 58 TLN, 5 TL; phân mức NB 91, TB 74, VD 57, VDC 11). Chạy kiểm định cú pháp và biên dịch thử đạt <strong>0 lỗi</strong>.</td></tr>
+<tr><td><strong>Lượt 2: Đổi mô hình tiết kiệm hạn mức</strong><br><code>đổi sang model thấp em nhé</code></td><td>Chuyển sang mô hình nhẹ (như <strong>Gemini 4 Hydrogen</strong>) cho các bước chạy lặp và tinh chỉnh giao diện hàng loạt.</td><td>Giữ nguyên ngữ cảnh các tệp <code>.tex</code> vừa xuất, chạy nhanh hơn và tiết kiệm hạn mức tài khoản.</td></tr>
+<tr><td><strong>Lượt 3: Đóng tập PDF tiết kiệm giấy</strong><br><code>Tạo 1 file PDF tổng hợp các đề, đánh số là ĐỀ ÔN TẬP SỐ 6,7,8... in sao cho tiết kiệm giấy, cỡ chữ 11pt</code></td><td>Thiết kế lại bố cục LaTeX: lề 1,0 cm, chữ Times New Roman 11pt, tự đưa hình TikZ sang cột phải cạnh đề, chia phương án 4/2/1 cột theo độ dài thực tế, gom toàn bộ đề lên đầu tập và đẩy đáp án xuống cuối.</td><td>Xuất tập PDF <strong>79 trang (714 KB)</strong>: trọn bộ <strong>10 đề gói gọn trong 32 trang đầu</strong> (mỗi đề đúng <strong>3 trang</strong> không lẻ dòng), trang 33–79 là Bảng đáp án nhanh có link bấm nhảy trang + Lời giải chi tiết.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ky-thuat-tiet-kiem-giay">4 kỹ thuật dàn trang giúp tập đề gọn và đẹp khi in phát lớp</h2>
+<p>Khi nhìn lại kết quả từ phiên làm việc trên, lý do 10 đề dài 233 câu có thể gói gọn sạch đẹp vào 32 trang A4 nằm ở 4 quy tắc dàn trang bạn nên nhắc thẳng trong câu lệnh gửi Antigravity:</p>
+<ul>
+<li><strong>Cỡ chữ 11pt và lề gọn:</strong> Đặt <code>margin=1.0cm</code>, khoảng cách đoạn nhỏ và bỏ các trang bìa thừa; đặt tên đề và số trang ở chân trang để học sinh không làm lẫn đề khi phát rời từng tờ.</li>
+<li><strong>Đặt hình vẽ cạnh chữ:</strong> Thay vì để một đồ thị hoặc hình không gian chiếm cả chiều ngang làm tốn 8–10 dòng trắng hai bên, yêu cầu đưa hình TikZ đơn lẻ vào cột bên phải (chiếm khoảng 25% bề rộng trang) song song với lời dẫn bài toán.</li>
+<li><strong>Chia cột phương án tự động (4 / 2 / 1 cột):</strong> Các phương án ngắn như số nguyên hoặc biểu thức nhỏ xếp 4 cột trên 1 hàng; phương án trung bình xếp 2 cột; chỉ phương án rất dài mới xuống từng dòng.</li>
+<li><strong>Tách cụm Đề và cụm Lời giải + tự kiểm tra ảnh trang:</strong> Toàn bộ 10 đề nằm liên tiếp ở phần đầu để in phát bài thi thử, phần sau có bảng đáp án nhanh gắn siêu liên kết nhảy thẳng tới lời giải. Ở lượt rà soát cuối, agent còn tự chuyển trang PDF ra ảnh để kiểm tra trực quan và chỉnh lại vị trí nhãn <em>"Mặt đất"</em> ở một câu hình học không bị chạm chữ.</li>
+</ul>
+
+<h2 id="mau-lenh-dong-tap">Mẫu lệnh đóng tập đề ôn tập trên Antigravity</h2>
+<pre>Từ các file đề trong @thu-muc-de-on-tap/:
+1. Nếu có nhiều mã đề hoán vị của cùng một trường, chỉ giữ lại 1 mã đại diện.
+2. Đóng thành 1 file PDF tổng hợp đánh số ĐỀ ÔN TẬP SỐ 01, 02...
+3. Định dạng tiết kiệm giấy: khổ A4, phông Times New Roman cỡ chữ 11pt, lề trái/phải/trên 1.0cm, đặt hình minh họa vào cột phải cạnh nội dung câu hỏi, tự động chia 4/2/1 cột cho phương án A B C D.
+4. Sắp xếp toàn bộ các đề ở phần đầu để in phát học sinh (cố gắng thu gọn để mỗi đề không bị lẻ vài dòng sang trang mới); phần sau gồm Bảng đáp án nhanh có link nhảy trang và Lời giải chi tiết.
+5. Biên dịch kiểm tra không lỗi và soát lại ảnh các trang có hình vẽ để tránh chữ đè lên hình.</pre>
+<p>Còn nếu đầu vào của bạn là các tệp đề thi PDF hoặc ảnh scan chưa có mã nguồn LaTeX, hay bạn cần xuất ngược từ LaTeX sang Word để đồng nghiệp trong tổ cùng sửa, hãy xem tiếp bài cuối cùng trong cụm hướng dẫn: <a href="/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/">Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức</a>.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Câu hỏi thường gặp</h2><details><summary>Làm sao để AI ra đề thi không bị lệch mức độ khó hoặc trùng ý giữa các câu?</summary><p>Hãy tách việc ra đề thành 2 bước: bước 1 yêu cầu Gemini lập bảng ma trận chi tiết (từng câu thuộc chuyên đề nào, dạng nào, mức độ NB/TB/VD/VDC) để bạn duyệt trước; bước 2 mới sinh câu hỏi theo đúng từng ô của ma trận đã duyệt.</p></details><details><summary>Khi chuyển nhiều file PDF đề thi về làm tập ôn tập, làm sao tránh chuyển trùng các mã đề hoán vị?</summary><p>Trong Antigravity, bạn chỉ cần ghi rõ yêu cầu &quot;đề nào có nhiều mã đề hoán vị của cùng một trường/kỳ thi thì chỉ giữ lại 1 mã gốc&quot;. Agent sẽ đối chiếu nội dung câu hỏi giữa các mã trước khi chuyển sang LaTeX.</p></details><details><summary>Tại sao nên tách riêng phần đề ở đầu tập và phần đáp án/lời giải ở cuối tập?</summary><p>Khi tách phần đề gọn vào các trang đầu (ví dụ mỗi đề vừa khít 3 trang), thầy cô có thể chọn in đúng dải trang đó để phát rời trên lớp mà không lộ đáp án. Phần sau gồm bảng đáp án nhanh có link nhảy trang và lời giải chi tiết dùng để gửi file PDF cho học sinh tự đối chiếu.</p></details><details><summary>Mẹo nào giúp tiết kiệm hạn mức mô hình AI khi chuyển nhiều đề thi cùng lúc?</summary><p>Sau khi dùng mô hình mạnh (như Gemini 4 Neon hoặc Carbon) để thiết kế khung template và quy tắc ở lượt đầu, bạn có thể chuyển bộ chọn mô hình sang Gemini 4 Hydrogen ở các lượt chuyển đổi hàng loạt để chạy nhanh và tiết kiệm hạn mức hơn.</p></details></section>
+<aside class="related" aria-labelledby="related-title"><h2 id="related-title">Đọc tiếp cùng chủ đề</h2><div class="related-grid"><a href="/huong-dan-su-dung-gemini-va-antigravity-cho-giao-vien/"><small>Tutorials</small><strong>Hướng dẫn sử dụng Gemini và Antigravity cho giáo viên: Lộ trình thực chiến từ A đến Z</strong></a><a href="/soan-giao-an-khbd-5512-bang-gemini-va-antigravity/"><small>Tutorials</small><strong>Soạn giáo án (KHBD) chuẩn Công văn 5512 bằng Gemini và Antigravity</strong></a><a href="/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/"><small>Automation</small><strong>Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức bằng Gemini &amp; Antigravity</strong></a></div></aside>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Cần triển khai AI Agent cho công việc của bạn?</h2><p>Mô tả quy trình bạn muốn tự động hóa, chúng tôi sẽ giúp chọn hướng đi phù hợp và thử nghiệm với quy mô nhỏ trước.</p><a class="btn" href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></section>
+</main>
+<footer class="wrap footer"><div>© 2026 aiagent.vn · Cổng kiến thức AI Agent bằng tiếng Việt</div>
+<nav aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="/bai-viet/">Tất cả bài viết</a><a href="/about/">Giới thiệu</a><a href="tel:0375839806">Liên hệ Mr Phương · 0375 839 806</a></nav></footer>
+<script>
+(function(){
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    var wrap=document.createElement('div');
+    wrap.className='pre-wrap';
+    pre.parentNode.insertBefore(wrap,pre);
+    wrap.appendChild(pre);
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.textContent='Sao chép';
+    btn.addEventListener('click',function(){
+      var txt=pre.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+      function done(){
+        btn.textContent='Đã sao chép ✓';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Sao chép';btn.classList.remove('ok');},1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,62 @@
+slug: soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity
+title: Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy bằng Gemini và Antigravity
+description: Hướng dẫn dùng Gemini lập ma trận và soạn đề kiểm tra 4 phần, sau đó dùng Antigravity lọc bỏ mã đề hoán vị và xuất tập PDF ôn tập cỡ chữ 11pt gói gọn 3 trang/đề để tiết kiệm giấy in.
+category: Tutorials
+keyword: soạn đề thi bằng gemini, tạo tập đề ôn tập tiết kiệm giấy, lọc mã đề hoán vị latex, ma trận đề thi ai, antigravity cho giáo viên
+published: 2026-12-30
+updated: 2026-12-30
+read: 10
+image: /images/soan-de-thi-va-tao-tap-de-on-tap-bang-gemini-antigravity.jpg
+image_alt: Soạn đề thi theo ma trận 4 phần và dàn trang tập đề ôn tập tiết kiệm giấy in trên khổ A4
+image_caption: Phối hợp Gemini soạn câu hỏi theo ma trận và Antigravity dàn trang tiết kiệm giấy giúp giảm gần một nửa lượng giấy in phát lớp.
+faq: Làm sao để AI ra đề thi không bị lệch mức độ khó hoặc trùng ý giữa các câu? || Hãy tách việc ra đề thành 2 bước: bước 1 yêu cầu Gemini lập bảng ma trận chi tiết (từng câu thuộc chuyên đề nào, dạng nào, mức độ NB/TB/VD/VDC) để bạn duyệt trước; bước 2 mới sinh câu hỏi theo đúng từng ô của ma trận đã duyệt.
+faq: Khi chuyển nhiều file PDF đề thi về làm tập ôn tập, làm sao tránh chuyển trùng các mã đề hoán vị? || Trong Antigravity, bạn chỉ cần ghi rõ yêu cầu "đề nào có nhiều mã đề hoán vị của cùng một trường/kỳ thi thì chỉ giữ lại 1 mã gốc". Agent sẽ đối chiếu nội dung câu hỏi giữa các mã trước khi chuyển sang LaTeX.
+faq: Tại sao nên tách riêng phần đề ở đầu tập và phần đáp án/lời giải ở cuối tập? || Khi tách phần đề gọn vào các trang đầu (ví dụ mỗi đề vừa khít 3 trang), thầy cô có thể chọn in đúng dải trang đó để phát rời trên lớp mà không lộ đáp án. Phần sau gồm bảng đáp án nhanh có link nhảy trang và lời giải chi tiết dùng để gửi file PDF cho học sinh tự đối chiếu.
+faq: Mẹo nào giúp tiết kiệm hạn mức mô hình AI khi chuyển nhiều đề thi cùng lúc? || Sau khi dùng mô hình mạnh (như Gemini 4 Neon hoặc Carbon) để thiết kế khung template và quy tắc ở lượt đầu, bạn có thể chuyển bộ chọn mô hình sang Gemini 4 Hydrogen ở các lượt chuyển đổi hàng loạt để chạy nhanh và tiết kiệm hạn mức hơn.
+
+<p><strong>Soạn đề thi và xuất tập đề ôn tập tiết kiệm giấy</strong> là hai việc đi liền nhau vào mỗi đợt kiểm tra giữa kỳ, cuối kỳ. Nếu <strong>Google Gemini</strong> giúp bạn lập ma trận và soạn mới từng câu hỏi bám chuẩn cấu trúc 4 phần, thì <strong>Google Antigravity</strong> giải quyết khâu tốn công nhất của giáo viên: gom đề từ nhiều nguồn, loại bỏ các mã đề hoán vị trùng nhau và dàn trang A4 sao cho gọn giấy nhất khi photo phát lớp.</p>
+
+<h2 id="gemini-ma-tran-de">Chặng 1: Lập ma trận và soạn đề mới trên Google Gemini</h2>
+<p>Khi cần soạn một đề kiểm tra mới bám chuẩn cấu trúc thi hiện hành (gồm 4 dạng thức: Trắc nghiệm 4 lựa chọn, Đúng/Sai, Trả lời ngắn và Tự luận), đừng yêu cầu AI viết cả đề ngay trong một lượt. Hãy dùng chế độ <strong>Canvas</strong> trên Gemini theo quy trình 2 bước:</p>
+<ol>
+<li><strong>Bước 1 – Chốt bảng ma trận:</strong> Đính kèm đề cương ôn tập của tổ chuyên môn và yêu cầu Gemini lập bảng phân bổ số câu theo từng chương và 4 mức độ nhận thức. Kiểm tra lại số điểm từng phần trước khi sinh câu hỏi.</li>
+<li><strong>Bước 2 – Sinh câu hỏi &amp; kiểm tra đáp số:</strong> Yêu cầu Gemini viết từng phần vào Canvas kèm lời giải chi tiết bên dưới. Sau đó bôi đen từng câu khó trong Canvas để yêu cầu thử lại đáp án bằng một cách giải khác nhằm phát hiện sớm lỗi tính toán hoặc thiếu điều kiện.</li>
+</ol>
+<pre>Hãy lập bảng ma trận đề kiểm tra [Giữa kỳ / Cuối kỳ] môn [Tên môn] lớp [Khối], thời gian [90] phút theo cấu trúc 4 phần:
+- Phần I: 12 câu Trắc nghiệm nhiều lựa chọn (3,0 điểm).
+- Phần II: 4 câu Trắc nghiệm Đúng/Sai, mỗi câu 4 ý a, b, c, d (4,0 điểm).
+- Phần III: 6 câu Trả lời ngắn (3,0 điểm).
+- Tỷ lệ mức độ: 40% Nhận biết, 30% Thông hiểu, 30% Vận dụng.
+
+Dựa trên đề cương đính kèm, trình bày bảng ma trận trước trong Canvas để tôi duyệt rồi mới soạn đề chi tiết.</pre>
+
+{{fig:soan-de-thi|Quy trình 4 bước từ lập ma trận/lọc đề gốc đến dàn trang 11pt tiết kiệm giấy và tách tập đề – đáp án rõ ràng.}}
+
+<h2 id="case-study-tap-de-on-tap">Chặng 2: Minh họa phiên thực tế gom 10 đề ôn tập tiết kiệm giấy trên Antigravity</h2>
+<p>Trong một phiên chuẩn bị tài liệu ôn tập cuối học kỳ 1 môn Toán 12, giáo viên có một thư mục chứa 5 tệp PDF từ các trường khác nhau (trong đó có tệp chứa nhiều mã đề hoán vị chung một kỳ thi). Toàn bộ quy trình trên Antigravity chỉ cần <strong>3 lượt lệnh ngắn</strong>:</p>
+<table>
+<thead><tr><th>Lượt lệnh của giáo viên</th><th>Hành động thực tế của Antigravity</th><th>Kết quả kiểm chứng</th></tr></thead>
+<tbody>
+<tr><td><strong>Lượt 1: Chuyển &amp; lọc mã hoán vị</strong><br><code>@hk1_toan12 chuyển sang latex đi em, đề nào nhiều mã đề hoán vị thì chỉ chuyển 1 mã</code></td><td>Quét toàn bộ 5 tệp PDF, tự nhận diện các mã đề tráo thứ tự câu của cùng một trường để chỉ giữ 1 mã gốc, rồi giao cho các subagent chuyển song song sang <code>.tex</code>.</td><td>Xuất sạch <strong>10 tệp <code>.tex</code></strong> (tổng <strong>233 câu</strong>: 128 TN, 42 Đ/S, 58 TLN, 5 TL; phân mức NB 91, TB 74, VD 57, VDC 11). Chạy kiểm định cú pháp và biên dịch thử đạt <strong>0 lỗi</strong>.</td></tr>
+<tr><td><strong>Lượt 2: Đổi mô hình tiết kiệm hạn mức</strong><br><code>đổi sang model thấp em nhé</code></td><td>Chuyển sang mô hình nhẹ (như <strong>Gemini 4 Hydrogen</strong>) cho các bước chạy lặp và tinh chỉnh giao diện hàng loạt.</td><td>Giữ nguyên ngữ cảnh các tệp <code>.tex</code> vừa xuất, chạy nhanh hơn và tiết kiệm hạn mức tài khoản.</td></tr>
+<tr><td><strong>Lượt 3: Đóng tập PDF tiết kiệm giấy</strong><br><code>Tạo 1 file PDF tổng hợp các đề, đánh số là ĐỀ ÔN TẬP SỐ 6,7,8... in sao cho tiết kiệm giấy, cỡ chữ 11pt</code></td><td>Thiết kế lại bố cục LaTeX: lề 1,0 cm, chữ Times New Roman 11pt, tự đưa hình TikZ sang cột phải cạnh đề, chia phương án 4/2/1 cột theo độ dài thực tế, gom toàn bộ đề lên đầu tập và đẩy đáp án xuống cuối.</td><td>Xuất tập PDF <strong>79 trang (714 KB)</strong>: trọn bộ <strong>10 đề gói gọn trong 32 trang đầu</strong> (mỗi đề đúng <strong>3 trang</strong> không lẻ dòng), trang 33–79 là Bảng đáp án nhanh có link bấm nhảy trang + Lời giải chi tiết.</td></tr>
+</tbody>
+</table>
+
+<h2 id="ky-thuat-tiet-kiem-giay">4 kỹ thuật dàn trang giúp tập đề gọn và đẹp khi in phát lớp</h2>
+<p>Khi nhìn lại kết quả từ phiên làm việc trên, lý do 10 đề dài 233 câu có thể gói gọn sạch đẹp vào 32 trang A4 nằm ở 4 quy tắc dàn trang bạn nên nhắc thẳng trong câu lệnh gửi Antigravity:</p>
+<ul>
+<li><strong>Cỡ chữ 11pt và lề gọn:</strong> Đặt <code>margin=1.0cm</code>, khoảng cách đoạn nhỏ và bỏ các trang bìa thừa; đặt tên đề và số trang ở chân trang để học sinh không làm lẫn đề khi phát rời từng tờ.</li>
+<li><strong>Đặt hình vẽ cạnh chữ:</strong> Thay vì để một đồ thị hoặc hình không gian chiếm cả chiều ngang làm tốn 8–10 dòng trắng hai bên, yêu cầu đưa hình TikZ đơn lẻ vào cột bên phải (chiếm khoảng 25% bề rộng trang) song song với lời dẫn bài toán.</li>
+<li><strong>Chia cột phương án tự động (4 / 2 / 1 cột):</strong> Các phương án ngắn như số nguyên hoặc biểu thức nhỏ xếp 4 cột trên 1 hàng; phương án trung bình xếp 2 cột; chỉ phương án rất dài mới xuống từng dòng.</li>
+<li><strong>Tách cụm Đề và cụm Lời giải + tự kiểm tra ảnh trang:</strong> Toàn bộ 10 đề nằm liên tiếp ở phần đầu để in phát bài thi thử, phần sau có bảng đáp án nhanh gắn siêu liên kết nhảy thẳng tới lời giải. Ở lượt rà soát cuối, agent còn tự chuyển trang PDF ra ảnh để kiểm tra trực quan và chỉnh lại vị trí nhãn <em>"Mặt đất"</em> ở một câu hình học không bị chạm chữ.</li>
+</ul>
+
+<h2 id="mau-lenh-dong-tap">Mẫu lệnh đóng tập đề ôn tập trên Antigravity</h2>
+<pre>Từ các file đề trong @thu-muc-de-on-tap/:
+1. Nếu có nhiều mã đề hoán vị của cùng một trường, chỉ giữ lại 1 mã đại diện.
+2. Đóng thành 1 file PDF tổng hợp đánh số ĐỀ ÔN TẬP SỐ 01, 02...
+3. Định dạng tiết kiệm giấy: khổ A4, phông Times New Roman cỡ chữ 11pt, lề trái/phải/trên 1.0cm, đặt hình minh họa vào cột phải cạnh nội dung câu hỏi, tự động chia 4/2/1 cột cho phương án A B C D.
+4. Sắp xếp toàn bộ các đề ở phần đầu để in phát học sinh (cố gắng thu gọn để mỗi đề không bị lẻ vài dòng sang trang mới); phần sau gồm Bảng đáp án nhanh có link nhảy trang và Lời giải chi tiết.
+5. Biên dịch kiểm tra không lỗi và soát lại ảnh các trang có hình vẽ để tránh chữ đè lên hình.</pre>
+<p>Còn nếu đầu vào của bạn là các tệp đề thi PDF hoặc ảnh scan chưa có mã nguồn LaTeX, hay bạn cần xuất ngược từ LaTeX sang Word để đồng nghiệp trong tổ cùng sửa, hãy xem tiếp bài cuối cùng trong cụm hướng dẫn: <a href="/chuyen-pdf-sang-latex-va-word-cho-giao-vien-bang-ai/">Chuyển đề thi PDF sang LaTeX và Word (.docx) giữ nguyên công thức</a>.</p>
